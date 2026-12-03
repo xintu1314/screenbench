@@ -2450,6 +2450,7 @@ function applyCam() {
   zoom = cam.z;
   railEl.style.transform = `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`;
   railEl.style.setProperty('--z', cam.z);
+  document.body.classList.toggle('is-zoom-low', cam.z < 0.56);
   let g = 24 * cam.z;
   while (g < 12) g *= 4;
   stageEl.style.setProperty('--grid', `${g}px`);
