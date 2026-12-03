@@ -223,12 +223,41 @@ body.is-panning .bezel iframe,body.is-space-pan .bezel iframe{pointer-events:non
 .gcard:active .gcard-stage{transform:translateY(-1px) scale(.988)}
 @keyframes rise-blur{0%{opacity:0;transform:translate3d(0,10px,0)}}
 
-/* Frameless floating UI screen — zero heavy black hardware bezel */
-.mini-dev{width:210px;height:454px;flex:none;transition:transform .42s var(--ease)}
-.gcard:hover .mini-dev{transform:translateY(-2px) scale(1.014)}
-.mini-bezel{width:390px;height:844px;padding:0;border-radius:42px;background:#fff;overflow:hidden;box-shadow:0 0 0 1.5px rgba(17,17,19,.075),0 26px 54px -20px rgba(15,17,22,.22),0 8px 18px -10px rgba(15,17,22,.1);transform:scale(.53846);transform-origin:0 0;transition:box-shadow .38s var(--ease)}
-.gcard:hover .mini-bezel{box-shadow:0 0 0 1.5px rgba(17,17,19,.1),0 34px 66px -20px rgba(15,17,22,.28),0 10px 22px -10px rgba(15,17,22,.12)}
-.mini-bezel iframe,.mini-bezel img.preview-shot{display:block;width:390px;height:844px;border:0;border-radius:42px;background:#fff;pointer-events:none;object-fit:cover;user-select:none;-webkit-user-drag:none}
+/* Sleek ultra-thin Titanium iPhone 16 Pro frame */
+.mini-dev{width:214px;height:452px;flex:none;transition:transform .42s var(--ease)}
+.gcard:hover .mini-dev{transform:translateY(-3px) scale(1.015)}
+.mini-bezel{
+  position:relative;width:408px;height:862px;padding:9px;border-radius:55px;
+  background:linear-gradient(155deg,#1d1e22 0%,#09090b 45%,#17181c 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,255,255,.16),
+    0 0 0 3px #d9dce2,
+    0 0 0 4.5px rgba(17,17,19,.18),
+    0 28px 58px -18px rgba(15,17,22,.28),
+    0 10px 22px -10px rgba(15,17,22,.14);
+  transform:scale(.52451);transform-origin:0 0;
+  transition:box-shadow .38s var(--ease);
+}
+.mini-bezel::before,.mini-bezel::after{content:"";position:absolute;width:3.5px;border-radius:3px;background:linear-gradient(180deg,#e4e6eb,#a5a9b3 50%,#d5d8df);box-shadow:0 0 0 1px rgba(17,17,19,.16);pointer-events:none}
+.mini-bezel::before{left:-7px;top:172px;height:46px;box-shadow:0 0 0 1px rgba(17,17,19,.16),0 62px 0 0 #b8bcc5,0 62px 0 1px rgba(17,17,19,.16)}
+.mini-bezel::after{right:-7px;top:222px;height:78px}
+.gcard:hover .mini-bezel{
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,255,255,.22),
+    0 0 0 3px #e1e3e8,
+    0 0 0 4.5px rgba(17,17,19,.22),
+    0 36px 68px -18px rgba(15,17,22,.34),
+    0 12px 26px -10px rgba(15,17,22,.16);
+}
+body.is-dark .mini-bezel{
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,255,255,.2),
+    0 0 0 3px #52555f,
+    0 0 0 4.5px rgba(0,0,0,.6),
+    0 30px 60px -16px rgba(0,0,0,.78);
+}
+body.is-dark .mini-bezel::before,body.is-dark .mini-bezel::after{background:linear-gradient(180deg,#686b76,#3d4048 50%,#5a5d68)}
+.mini-bezel iframe,.mini-bezel img.preview-shot{display:block;width:390px;height:844px;border:0;border-radius:46px;background:#fff;pointer-events:none;object-fit:cover;user-select:none;-webkit-user-drag:none}
 .bezel img.preview-shot{display:block;width:390px;height:844px;border:0;border-radius:46px;background:#fff;object-fit:cover;user-select:none;-webkit-user-drag:none}
 
 /* Floating Liquid Glass Hover Dock */
