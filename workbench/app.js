@@ -798,6 +798,11 @@ function render() {
     $('#applyBtn').textContent = state.style === ds.id
       ? (en ? 'Applied' : '已应用')
       : (en ? 'Apply Style' : '应用风格');
+    const dv = $('#detailVotes');
+    if (dv) {
+      dv.dataset.voteFor = ds.id;
+      dv.innerHTML = voteButtonsInnerHtml(ds.id);
+    }
     renderRail(detailData.screens, {
       isProject: false,
       styleId: ds.id,
@@ -1403,6 +1408,7 @@ function renderGallery() {
               <div class="gcard-title"><b>${esc(titlePrimary)}</b>${s.tier === 'pro' ? '<span class="gcard-pro-pill">PRO</span>' : ''}</div>
               <div class="gcard-scene">${esc(sceneTxt)} · ${esc(pagesLabel)}</div>
             </div>
+            <div class="gcard-meta-right">${voteButtonsHtml(s.id)}</div>
           </div>
         </article>`;
       })
@@ -1503,7 +1509,113 @@ async function copyStylePrompt(styleId, screenName = '') {
   );
 }
 
+let styleVoteCounts = {};
+let myStyleVotes = {};
+const VOTE_UP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+const VOTE_DOWN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
+
+function voteButtonsInnerHtml(styleId) {
+  const c = styleVoteCounts[styleId] || { up: 0, down: 0 };
+  const mine = myStyleVotes[styleId] || 0;
+  const en = typeof abLang !== 'undefined' && abLang === 'en';
+  return `<button type="button" class="vote-btn is-up${mine === 1 ? ' is-on' : ''}" data-vote-style="${esc(styleId)}" data-vote-dir="1" aria-pressed="${mine === 1}" title="${en ? 'Upvote' : '点赞'}">${VOTE_UP_SVG}<span>${c.up || 0}</span></button>` +
+    `<button type="button" class="vote-btn is-down${mine === -1 ? ' is-on' : ''}" data-vote-style="${esc(styleId)}" data-vote-dir="-1" aria-pressed="${mine === -1}" title="${en ? 'Downvote' : '点踩（点踩多将定期淘汰）'}">${VOTE_DOWN_SVG}<span>${c.down || 0}</span></button>`;
+}
+function voteButtonsHtml(styleId) {
+  return `<div class="vote-group" data-vote-for="${esc(styleId)}">${voteButtonsInnerHtml(styleId)}</div>`;
+}
+function syncVoteUI(styleId = null) {
+  const sel = styleId ? `.vote-group[data-vote-for="${CSS.escape(styleId)}"]` : '.vote-group[data-vote-for]';
+  document.querySelectorAll(sel).forEach((el) => {
+    const sid = el.dataset.voteFor;
+    if (sid) el.innerHTML = voteButtonsInnerHtml(sid);
+  });
+}
+async function fetchStyleVotes() {
+  if (!IS_PUBLIC_DEMO) return;
+  try {
+    const headers = authAccessToken ? { authorization: `Bearer ${authAccessToken}` } : {};
+    const res = await fetch('/api/pro/entitlement?route=votes', { headers });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data?.ok) {
+      styleVoteCounts = data.counts || {};
+      myStyleVotes = data.mine || {};
+      syncVoteUI();
+    }
+  } catch {}
+}
+async function castStyleVote(styleId, dir) {
+  const en = typeof abLang !== 'undefined' && abLang === 'en';
+  if (!IS_PUBLIC_DEMO) {
+    toast(en ? 'Voting is live on screenbench.dev' : '点赞/点踩将在官网在线版生效');
+    return;
+  }
+  if (!currentUser || !authAccessToken) {
+    toast(en ? 'Please sign in to vote on styles' : '请先登录后再点赞或点踩');
+    openAuthModal({
+      titleZh: '登录后参与风格投票',
+      titleEn: 'Sign in to vote on styles',
+      subZh: '登录账号即可点赞或点踩，点踩多的风格将定期淘汰。',
+      subEn: 'Sign in to upvote or downvote styles and help us curate the library.',
+    });
+    return;
+  }
+  const prevMine = myStyleVotes[styleId] || 0;
+  const prevCounts = { ...(styleVoteCounts[styleId] || { up: 0, down: 0 }) };
+  const nextVote = prevMine === dir ? 0 : dir;
+  const nextCounts = { ...prevCounts };
+  if (prevMine === 1) nextCounts.up = Math.max(0, nextCounts.up - 1);
+  if (prevMine === -1) nextCounts.down = Math.max(0, nextCounts.down - 1);
+  if (nextVote === 1) nextCounts.up += 1;
+  if (nextVote === -1) nextCounts.down += 1;
+
+  styleVoteCounts[styleId] = nextCounts;
+  if (nextVote === 0) delete myStyleVotes[styleId];
+  else myStyleVotes[styleId] = nextVote;
+  syncVoteUI(styleId);
+
+  try {
+    const res = await fetch('/api/pro/entitlement?route=votes', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${authAccessToken}` },
+      body: JSON.stringify({ styleId, vote: nextVote }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.ok) {
+      styleVoteCounts[styleId] = prevCounts;
+      if (prevMine === 0) delete myStyleVotes[styleId];
+      else myStyleVotes[styleId] = prevMine;
+      syncVoteUI(styleId);
+      if (res.status === 401) openAuthModal();
+      toast(data?.error || (en ? 'Vote failed' : '投票失败，请重试'));
+      return;
+    }
+    styleVoteCounts[styleId] = { up: data.up ?? nextCounts.up, down: data.down ?? nextCounts.down };
+    syncVoteUI(styleId);
+  } catch {
+    styleVoteCounts[styleId] = prevCounts;
+    if (prevMine === 0) delete myStyleVotes[styleId];
+    else myStyleVotes[styleId] = prevMine;
+    syncVoteUI(styleId);
+    toast(en ? 'Network error' : '网络异常，请稍后重试');
+  }
+}
+
+$('#detailVotes')?.addEventListener('click', (e) => {
+  const vb = e.target.closest('button[data-vote-style]');
+  if (!vb) return;
+  e.stopPropagation();
+  castStyleVote(vb.dataset.voteStyle, Number(vb.dataset.voteDir));
+});
+
 $('#grid').addEventListener('click', (e) => {
+  const voteBtn = e.target.closest('button[data-vote-style]');
+  if (voteBtn) {
+    e.stopPropagation();
+    castStyleVote(voteBtn.dataset.voteStyle, Number(voteBtn.dataset.voteDir));
+    return;
+  }
   const protoBtn = e.target.closest('button[data-proto-style]');
   if (protoBtn) {
     e.stopPropagation();
@@ -5065,7 +5177,10 @@ async function syncUserProfile(session) {
     cloudProjects = [];
     cloudActiveProject = null;
     cloudProjectsLoaded = false;
+    myStyleVotes = {};
+    syncVoteUI();
   }
+  fetchStyleVotes();
   if (currentUser && sbClient) {
     try {
       const { data } = await sbClient
@@ -5339,6 +5454,8 @@ $('#authLogoutBtn')?.addEventListener('click', async () => {
   if ($('#admList')) $('#admList').innerHTML = '';
   if ($('#adminModal')) $('#adminModal').hidden = true;
   if (IS_PUBLIC_DEMO) proUnlocked = false;
+  myStyleVotes = {};
+  syncVoteUI();
   renderAuthUi();
   toast(abLang === 'en' ? 'Signed out' : '已退出登录');
 });
@@ -5719,6 +5836,7 @@ applyZoom();
 applyWorkbenchLang(abLang);
 load().then(() => {
   applyWorkbenchLang(abLang);
+  fetchStyleVotes();
   const qs = new URLSearchParams(location.search);
   const targetStyle = qs.get('style') || (location.hash.startsWith('#style=') ? decodeURIComponent(location.hash.slice(7)) : '');
   const shareTok = qs.get('share') || (location.hash.startsWith('#share=') ? decodeURIComponent(location.hash.slice(7)) : '');

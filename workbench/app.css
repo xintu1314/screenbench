@@ -281,6 +281,23 @@ body.is-dark .mini-bezel::before,body.is-dark .mini-bezel::after{background:line
 .gcard-meta-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;padding-top:1px}
 .gcard-pcount{font-size:11px;font-weight:550;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 
+/* Minimal Upvote / Downvote Controls */
+.vote-group{display:inline-flex;align-items:center;gap:4px;flex:none}
+.vote-btn{display:inline-flex;align-items:center;gap:3.5px;height:26px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11.5px;font-weight:580;font-variant-numeric:tabular-nums;line-height:1;transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .16s var(--spring)}
+.vote-btn svg{width:12.5px;height:12.5px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vote-btn:hover{background:rgba(15,23,42,.05);color:var(--ink);border-color:var(--line-2)}
+.vote-btn.is-up.is-on{background:#111214;color:#fff;border-color:#111214}
+.vote-btn.is-up.is-on svg{fill:currentColor}
+.vote-btn.is-down.is-on{background:rgba(220,38,38,.1);color:#dc2626;border-color:rgba(220,38,38,.28)}
+.vote-btn.is-down.is-on svg{fill:currentColor}
+body.is-dark .vote-btn:hover{background:rgba(255,255,255,.08);color:#f4f4f2}
+body.is-dark .vote-btn.is-up.is-on{background:#f4f4f2;color:#111214;border-color:#f4f4f2}
+body.is-dark .vote-btn.is-down.is-on{background:rgba(248,113,113,.16);color:#f87171;border-color:rgba(248,113,113,.35)}
+.adm-vote-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:650}
+.adm-vote-pill.is-cull{background:rgba(220,38,38,.12);color:#dc2626}
+.adm-vote-pill.is-watch{background:rgba(217,119,6,.12);color:#b45309}
+.adm-vote-pill.is-ok{background:rgba(15,23,42,.06);color:#6e6e73}
+
 body.is-dark .gcard-stage{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--card-tint,#71717a) 14%,#191b20) 0%,#121317 100%);border-color:rgba(255,255,255,.06)}
 body.is-dark .gcard:hover .gcard-stage{border-color:rgba(255,255,255,.14);box-shadow:0 28px 54px -22px rgba(0,0,0,.75)}
 body.is-dark .mini-bezel{box-shadow:0 0 0 1.5px rgba(255,255,255,.12),0 26px 56px -18px rgba(0,0,0,.78)!important;background:#111!important}
