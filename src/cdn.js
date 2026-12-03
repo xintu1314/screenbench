@@ -7,19 +7,8 @@ export const ASSET_CDN_BASE = (
     : 'https://cdn.screenbench.dev/style-assets'
 ).replace(/\/+$/, '');
 
-export const CUTOUT_OVERRIDES = new Set([
-  'bento/balance-3d.png',
-  'bento/hourglass-3d.png',
-  'calm/orb-3d.png',
-  'crystal/suitcase-3d.png',
-  'crystal/vip-shield-3d.png',
-  'doodle/mascot-celebrate.png',
-  'doodle/mascot-duo.png',
-  'gamify/kettle-3d.png',
-  'gamify/trophy-3d.png',
-  'limeclub/camper-3d.png',
-  'sunny/shiba-3d.png',
-]);
+// All cutout PNGs are now hosted on Cloudflare R2 (`https://cdn.screenbench.dev/style-assets/...`).
+export const CUTOUT_OVERRIDES = new Set();
 
 export function rewriteAssetUrls(text, base = ASSET_CDN_BASE) {
   if (!text || !base) return text;
