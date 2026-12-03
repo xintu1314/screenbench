@@ -44,12 +44,14 @@
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
+<div class="sb-backdrop" id="sbBackdrop" hidden></div>
 <aside class="sb-sidebar" id="sbSidebar" aria-label="主导航">
   <div class="sb-side-head">
     <a href="https://screenbench.dev" target="_blank" rel="noopener" class="brand-link" aria-label="回到 ScreenBench 首页">
       <svg class="logo-svg" width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo-bg" x="4" y="4" width="92" height="92" rx="18"/><rect class="logo-fg" x="14" y="28" width="17" height="5" rx="1.8"/><rect class="logo-fg" x="20" y="31" width="5" height="38"/><rect class="logo-fg" x="14" y="67" width="17" height="5" rx="1.8"/><rect class="logo-fg" x="38" y="26" width="48" height="13.5"/><rect class="logo-fg" x="38" y="44" width="11.5" height="30"/><rect class="logo-fg" x="53.5" y="44" width='32.5' height="30"/></svg>
       <b>ScreenBench</b>
     </a>
+    <button class="sb-close-btn" id="sbCloseBtn" type="button" aria-label="关闭导航菜单">×</button>
   </div>
 
   <div class="sb-side-sec">
@@ -93,6 +95,15 @@
 </aside>
 
 <header class="top">
+  <div class="mob-bar-left">
+    <button class="mob-menu-btn" id="mobMenuBtn" type="button" aria-label="打开导航菜单" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+    <a href="/site/" class="mob-brand-link" aria-label="ScreenBench">
+      <svg class="logo-svg" width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo-bg" x="4" y="4" width="92" height="92" rx="18"/><rect class="logo-fg" x="14" y="28" width="17" height="5" rx="1.8"/><rect class="logo-fg" x="20" y="31" width="5" height="38"/><rect class="logo-fg" x="14" y="67" width="17" height="5" rx="1.8"/><rect class="logo-fg" x="38" y="26" width="48" height="13.5"/><rect class="logo-fg" x="38" y="44" width="11.5" height="30"/><rect class="logo-fg" x="53.5" y="44" width="32.5" height="30"/></svg>
+      <b>ScreenBench</b>
+    </a>
+  </div>
   <div class="center">
     <nav class="cats" id="cats" aria-label="风格分类"></nav>
     <div class="detail-bar" id="detailBar" hidden>

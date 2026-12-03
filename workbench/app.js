@@ -5683,8 +5683,27 @@ async function handlePayPalReturn() {
   }
 }
 
+function setMobNavOpen(open) {
+  document.body.classList.toggle('mob-nav-open', !!open);
+  const bd = $('#sbBackdrop');
+  const btn = $('#mobMenuBtn');
+  if (bd) bd.hidden = !open;
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+$('#mobMenuBtn')?.addEventListener('click', () => setMobNavOpen(!document.body.classList.contains('mob-nav-open')));
+$('#sbCloseBtn')?.addEventListener('click', () => setMobNavOpen(false));
+$('#sbBackdrop')?.addEventListener('click', () => setMobNavOpen(false));
+$('#sbSidebar')?.addEventListener('click', (e) => {
+  if (e.target.closest('button, a')) setMobNavOpen(false);
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('mob-nav-open')) setMobNavOpen(false);
+});
+
 function syncTopBarHeight() {
-  const h = $('.top')?.offsetHeight;
+  const top = $('.top');
+  if (!top) return;
+  const h = Math.ceil(top.getBoundingClientRect().bottom || top.offsetHeight);
   if (h) document.documentElement.style.setProperty('--top-h', `${h}px`);
 }
 if (typeof ResizeObserver !== 'undefined' && $('.top')) {
