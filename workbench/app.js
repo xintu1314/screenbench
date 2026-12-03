@@ -3949,6 +3949,40 @@ document.addEventListener('click', (e) => {
 
 /* ---------- Commercial Pro Interactive Prototype Player (#protoModal) ---------- */
 const PROTO_HOTSPOTS = {
+  bluepage: {
+    0: [
+      { x: 5, y: 15, w: 90, h: 17, to: 3, tr: 'push', label: '查看待办 → 小听助手' },
+      { x: 5, y: 37, w: 90, h: 17, to: 2, tr: 'push', label: '产品体验周会 → 会议纪要' },
+      { x: 5, y: 55, w: 90, h: 17, to: 2, tr: 'push', label: '新手引导评审 → 会议纪要' },
+      { x: 27, y: 89, w: 22, h: 9, to: 4, tr: 'fade', label: '搜索笔记' },
+      { x: 50, y: 86, w: 22, h: 12, to: 1, tr: 'sheet', label: '新建录音' },
+      { x: 74, y: 89, w: 22, h: 9, to: 5, tr: 'fade', label: '我的与设备' },
+    ],
+    1: [
+      { x: 4, y: 6, w: 14, h: 7, to: 0, tr: 'pop', label: '关闭 → 笔记首页' },
+      { x: 25, y: 86, w: 50, h: 10, to: 2, tr: 'zoom', label: '开始录音 → 会议纪要' },
+    ],
+    2: [
+      { x: 4, y: 6, w: 14, h: 7, to: 0, tr: 'pop', label: '返回 → 笔记首页' },
+      { x: 5, y: 88, w: 72, h: 9, to: 3, tr: 'sheet', label: '让小听整理这篇笔记 → AI 助手' },
+    ],
+    3: [
+      { x: 4, y: 6, w: 14, h: 7, to: 2, tr: 'pop', label: '返回 → 会议纪要' },
+      { x: 5, y: 14, w: 56, h: 7, to: 2, tr: 'pop', label: '产品体验周会 → 会议纪要' },
+      { x: 16, y: 68, w: 68, h: 7, to: 2, tr: 'fade', label: '生成纪要 / 提取决策' },
+    ],
+    4: [
+      { x: 5, y: 34, w: 90, h: 16, to: 2, tr: 'push', label: '产品体验周会 08:42 → 纪要' },
+      { x: 4, y: 89, w: 22, h: 9, to: 0, tr: 'fade', label: '笔记首页' },
+      { x: 50, y: 86, w: 22, h: 12, to: 1, tr: 'sheet', label: '新建录音' },
+      { x: 74, y: 89, w: 22, h: 9, to: 5, tr: 'fade', label: '我的与设备' },
+    ],
+    5: [
+      { x: 4, y: 89, w: 22, h: 9, to: 0, tr: 'fade', label: '笔记首页' },
+      { x: 27, y: 89, w: 22, h: 9, to: 4, tr: 'fade', label: '搜索笔记' },
+      { x: 50, y: 86, w: 22, h: 12, to: 1, tr: 'sheet', label: '新建录音' },
+    ],
+  },
   stillbill: {
     0: [
       { x: 80, y: 7, w: 15, h: 6, to: 4, tr: 'sheet', label: '+ 新增订阅' },
