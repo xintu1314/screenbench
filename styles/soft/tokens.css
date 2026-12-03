@@ -1,0 +1,40 @@
+:root{
+  --bg:#f7f3ee;--surface:#ffffff;--surface-2:#efe9e1;--ink:#2b2420;--muted:#8c8178;
+  --line:#ebe4da;--line-style:solid;
+  --accent:#ff6a3d;--accent-ink:#ffffff;--accent-text:#e8542a;
+  --tab-active:#2b2420;--tabbar-bg:rgba(255,255,255,.94);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","PingFang SC","Helvetica Neue",sans-serif;
+  --font-display:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;--font-heading:var(--font);--font-price:var(--font);
+  --display-weight:700;--display-size:30px;--title-size:22px;--display-tracking:-.02em;--display-case:none;
+  --heading-weight:600;--heading-size:17px;--heading-tracking:0;--heading-case:none;
+  --label-weight:500;--label-tracking:0;--label-case:none;
+  --strong-weight:600;--price-weight:700;
+  --radius:20px;--card-border:0;
+  --shadow:0 1px 2px rgba(43,36,32,.04),0 8px 24px rgba(43,36,32,.06);--shadow-sm:0 1px 3px rgba(43,36,32,.12);--shadow-lg:0 12px 28px rgba(255,106,61,.38);
+  --card-pad:14px;--pad:16px;--section-gap:26px;
+  --ph-1:linear-gradient(150deg,#ffd8b8,#ffb38a);--ph-2:linear-gradient(150deg,#f6e3c8,#e8c79b);
+  --ph-3:linear-gradient(150deg,#ffe6dc,#ffc4ad);--ph-4:linear-gradient(150deg,#e9e0d4,#d4c5b1);
+  --img-radius:16px;--thumb-radius:14px;
+  --btn-h:50px;--btn-radius:16px;--btn-line:transparent;--btn-bg:#efe9e1;--btn-size:16px;--btn-weight:600;--btn-tracking:0;--btn-case:none;
+  --chip-radius:999px;--chip-line:transparent;--chip-bg:#ffffff;--chip-active-bg:#2b2420;--chip-active-ink:#ffffff;
+  --seg-radius:14px;--input-radius:14px;--input-line:transparent;--input-bg:#ffffff;
+  --badge-bg:#ff6a3d;--badge-ink:#fff;--tag-radius:8px;--tag-border:0;--tag-bg:#fff1ea;--tag-ink:#e8542a;
+  --sheet-radius:28px;--fab-radius:20px;--check-radius:8px;
+  --icon-stroke:1.8;
+}
+/* 招牌：圆润白卡片浮在奶油底上，橙色只用于最重要的动作和价格 */
+.price{color:var(--accent-text)}
+.btn-sm{font-size:14px}
+.chip{box-shadow:var(--shadow-sm);font-weight:500}
+.chip.is-active{box-shadow:none}
+.tabbar{border-top:0;box-shadow:0 -1px 0 var(--line)}
+.bottom-bar{border-top:0;box-shadow:0 -1px 0 var(--line)}
+.tab.is-active{font-weight:600}
+.appbar-title{font-weight:600}
+.panel.is-list .list-item{border-bottom-color:#f2ede6}
+.stepper>button{background:#fff;border-color:var(--line)}
+.quick-ic{border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);color:var(--accent-text)}
+.opt-card{border-radius:16px}
+.opt-card.is-active{background:#fff5f0;border-color:var(--accent)}
+.cart-bar{background:#2b2420;color:#fff}
+.cart-bar .cart-cta{background:var(--accent);color:#fff}

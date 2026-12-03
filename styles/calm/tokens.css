@@ -1,0 +1,69 @@
+:root{
+  --bg:#eef7f7;--surface:#ffffff;--surface-2:#e5f3f2;--ink:#18211e;--muted:#6d807a;
+  --line:rgba(24,33,30,.08);--line-style:solid;
+  --accent:#1a1d1c;--accent-ink:#ffffff;--accent-text:#189e72;
+  --cart-bg:#1a1d1c;--cart-ink:#ffffff;
+  --tab-active:#ffffff;--tabbar-bg:rgba(255,255,255,.92);
+  --font:'Inter','Alibaba PuHuiTi 3.0',-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  --font-display:"New York","Iowan Old Style",Georgia,"Songti SC","STSong",serif;
+  --grain:.08;
+  --font-heading:var(--font-display);--font-price:var(--font);
+  --display-weight:600;--display-size:32px;--title-size:25px;--display-tracking:-.02em;--display-case:none;
+  --heading-weight:600;--heading-size:19px;--heading-tracking:-.01em;--heading-case:none;
+  --label-weight:500;--label-tracking:.03em;--label-case:none;
+  --strong-weight:600;--price-weight:600;
+  --radius:26px;--card-border:1px solid rgba(255,255,255,.85);
+  --shadow:0 14px 34px -12px rgba(24,118,92,.14),0 2px 8px rgba(24,118,92,.05);
+  --shadow-sm:0 4px 14px -4px rgba(24,118,92,.12);
+  --shadow-lg:0 14px 28px -8px rgba(26,29,28,.3);
+  --card-pad:16px;--pad:18px;--section-gap:24px;
+  --ph-1:linear-gradient(150deg,#b8f0db,#88d9f0);--ph-2:linear-gradient(150deg,#cdeee3,#a8e2f5);
+  --ph-3:linear-gradient(150deg,#d8f4ea,#bce7f7);--ph-4:linear-gradient(150deg,#e4f7f1,#d1eef9);
+  --img-radius:20px;--thumb-radius:18px;--opt-radius:20px;--opt-active-bg:#e2f6ef;--quick-radius:999px;
+  --btn-h:50px;--btn-radius:999px;--btn-line:rgba(24,33,30,.1);--btn-bg:#ffffff;--btn-size:15px;--btn-weight:600;--btn-tracking:0;--btn-case:none;
+  --chip-radius:999px;--chip-line:rgba(255,255,255,.8);--chip-bg:rgba(255,255,255,.78);--chip-active-bg:#82d6f4;--chip-active-ink:#14242b;
+  --seg-radius:999px;--input-radius:999px;--input-line:rgba(255,255,255,.9);--input-bg:rgba(255,255,255,.85);
+  --badge-bg:#2ec28b;--badge-ink:#fff;--tag-radius:999px;--tag-border:0;--tag-bg:#e2f6ef;--tag-ink:#148660;
+  --sheet-radius:30px;--fab-radius:50%;--check-radius:50%;
+  --icon-stroke:1.7;
+}
+/* 招牌：薄荷天蓝呼吸弥散光晕 + 浮空大圆角玻璃卡 + 悬浮白色胶囊底栏 */
+html,body{background:radial-gradient(120% 54% at 88% 4%,rgba(126,232,196,.68) 0%,transparent 62%),radial-gradient(110% 52% at 12% 16%,rgba(155,224,248,.62) 0%,transparent 64%),linear-gradient(180deg,#e4f7f3 0%,#eff9fa 48%,#f6fbfc 100%) fixed}
+.screen{background:transparent}
+.screen:has(.tabbar){padding-bottom:108px}
+.screen:has(.cart-bar){padding-bottom:172px}
+.statusbar{color:#123328}
+.icon-btn{background:rgba(255,255,255,.82);box-shadow:var(--shadow-sm);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.quick-ic{background:rgba(255,255,255,.88);box-shadow:var(--shadow-sm);color:#20a87b}
+.chip{box-shadow:var(--shadow-sm);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.chip.is-active{box-shadow:0 6px 16px -4px rgba(100,196,232,.5)}
+.search,.input{box-shadow:var(--shadow-sm);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn-primary{box-shadow:0 10px 24px -8px rgba(26,29,28,.35)}
+.detail-sheet{background:linear-gradient(180deg,#f5fbfb 0%,#eaf6f7 100%)}
+.cart-bar{bottom:96px;background:#1a1d1c;color:#fff}
+.cart-bar .cart-cta{background:#47ce9b;color:#0e2a20}
+/* 悬浮白色胶囊底栏（复刻图 1） */
+.tabbar{left:22px;right:22px;bottom:20px;padding:7px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.92);box-shadow:0 14px 36px -8px rgba(16,96,76,.18),0 2px 8px rgba(0,0,0,.05)}
+.tab{flex-direction:row;justify-content:center;gap:6px;height:42px;border-radius:999px;font-size:12px;font-weight:500;color:#6d807a;padding:0 6px}
+.tab span{display:none}
+.tab.is-active{background:#1a1d1c;color:#fff;flex:1.45;padding:0 14px}
+.tab.is-active span{display:inline}
+.tab .icon{width:20px;height:20px}
+
+/* AppBench Live Motion — 浮空云朵 / 社区飞牌 / 情绪声波 / 果冻点赞 */
+@keyframes abCloudDrift { 0%,100%{transform:translateY(0) rotate(-1.5deg) scale(1)} 50%{transform:translateY(-9px) rotate(2deg) scale(1.04)} }
+@keyframes abBadgeFloatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes abBadgeFloatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
+@keyframes abWavePulse { 0%,100%{transform:scaleY(.55);opacity:.65} 50%{transform:scaleY(1.18);opacity:1} }
+@keyframes abHeartJelly { 0%{transform:scale(1)} 28%{transform:scale(1.36,.78)} 56%{transform:scale(.86,1.22)} 100%{transform:scale(1)} }
+img[src*="cloud-3d.png"], img[src*="orb-3d.png"] { animation: abCloudDrift 2.8s ease-in-out infinite; }
+.calm-badge-a { animation: abBadgeFloatA 3.1s ease-in-out infinite; }
+.calm-badge-b { animation: abBadgeFloatB 3.5s ease-in-out infinite .4s; }
+.calm-deck-card { cursor:pointer; transition: transform .52s cubic-bezier(.34,1.56,.64,1), opacity .36s ease; }
+.calm-deck-card.is-fling { transform: translate(180px,-24px) rotate(14deg) scale(.92)!important; opacity:0!important; }
+.calm-like { transition: background .25s, color .25s, transform .3s cubic-bezier(.34,1.56,.64,1); }
+.calm-like.is-liked { background:#ffe8ec!important; color:#f43f5e!important; animation: abHeartJelly .56s cubic-bezier(.28,.84,.42,1); }
+.calm-wave i { transform-origin:bottom center; animation: abWavePulse 1.4s ease-in-out infinite; }
+.calm-wave i:nth-child(odd) { animation-delay:.18s; }
+.calm-wave i:nth-child(3n) { animation-delay:.36s; }
+.calm-wave i:nth-child(5) { animation-delay:.08s; }

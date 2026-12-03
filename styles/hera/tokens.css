@@ -1,0 +1,50 @@
+:root{
+  --bg:#f7f7f7;--surface:#ffffff;--surface-2:#f0f0f0;--ink:#111111;--muted:#888888;
+  --line:rgba(0,0,0,.07);--line-style:solid;
+  --accent:#111111;--accent-ink:#ffffff;--accent-text:#111111;
+  --cart-bg:#111111;--cart-ink:#ffffff;
+  --tab-active:#111111;--tabbar-bg:rgba(255,255,255,.96);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+  --font-display:var(--font);--font-heading:var(--font);--font-price:var(--font);
+  --display-weight:700;--display-size:30px;--title-size:24px;--display-tracking:-.03em;--display-case:none;
+  --heading-weight:650;--heading-size:17px;--heading-tracking:-.02em;--heading-case:none;
+  --label-weight:500;--label-tracking:.02em;--label-case:none;
+  --strong-weight:650;--price-weight:700;
+  --radius:26px;--card-border:0;
+  --shadow:0 14px 34px -18px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.03);
+  --shadow-sm:0 4px 16px -4px rgba(0,0,0,.09);
+  --shadow-lg:0 14px 30px -10px rgba(0,0,0,.35);
+  --card-pad:16px;--pad:20px;--section-gap:26px;
+  --ph-1:linear-gradient(150deg,#ffd1dc,#ffadc2);--ph-2:linear-gradient(150deg,#d8f1ff,#b2e2ff);
+  --ph-3:linear-gradient(150deg,#ffe4c4,#ffd099);--ph-4:linear-gradient(150deg,#e9e9e9,#d6d6d6);
+  --img-radius:26px;--thumb-radius:18px;--opt-radius:18px;--opt-active-bg:#111111;--quick-radius:999px;
+  --btn-h:54px;--btn-radius:999px;--btn-line:transparent;--btn-bg:#ffffff;--btn-size:15px;--btn-weight:600;--btn-tracking:-.01em;--btn-case:none;
+  --chip-radius:999px;--chip-line:transparent;--chip-bg:#ffffff;--chip-active-bg:#111111;--chip-active-ink:#ffffff;
+  --seg-radius:999px;--input-radius:999px;--input-line:transparent;--input-bg:#ffffff;
+  --badge-bg:#22b59b;--badge-ink:#ffffff;--tag-radius:999px;--tag-border:0;--tag-bg:#e8f8f5;--tag-ink:#148c77;
+  --sheet-radius:32px;--fab-radius:50%;--check-radius:50%;
+  --icon-stroke:1.8;
+}
+/* 招牌：纯净潮品（复刻图 2 Hera）— 大留白纯白画布 + 浮白圆按钮 + 居中圆角商品焦点 + 纯黑大胶囊 CTA */
+.icon-btn{background:#ffffff;box-shadow:var(--shadow-sm)}
+.quick-ic{background:#ffffff;box-shadow:var(--shadow-sm);color:#111}
+.btn{box-shadow:var(--shadow-sm)}
+.btn-primary{box-shadow:0 12px 26px -10px rgba(0,0,0,.4)}
+.chip{box-shadow:var(--shadow-sm)}
+.chip.is-active{box-shadow:none}
+.search,.input{box-shadow:var(--shadow-sm)}
+.stepper{background:#ffffff;padding:4px 6px;border-radius:999px;box-shadow:var(--shadow-sm);gap:12px}
+.stepper>button{border:0;background:transparent}
+.stepper>button:last-child{background:#111;color:#fff}
+.opt-card{border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow-sm)}
+.opt-card.is-active{background:#111;border-color:#111;color:#fff}
+.opt-card.is-active b,.opt-card.is-active span{color:#fff}
+.price.is-lg{font-size:28px;letter-spacing:-.03em}
+.detail-hero{margin:58px 24px 0;width:auto;border-radius:30px;box-shadow:0 24px 48px -18px rgba(0,0,0,.25)}
+.detail-hero::after{display:none}
+.screen:has(.detail-hero) .statusbar{color:#111;text-shadow:none}
+.float-bar{top:52px}
+.float-btn{background:#ffffff;color:#111;border:0;box-shadow:var(--shadow-sm)}
+.detail-sheet{margin-top:0;border-radius:0;background:transparent;padding-top:20px}
+.cart-bar .cart-cta{background:#22b59b;color:#fff}
+.tabbar,.bottom-bar{border-top:0;box-shadow:0 -1px 0 rgba(0,0,0,.05)}

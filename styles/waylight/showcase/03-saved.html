@@ -1,0 +1,81 @@
+<!-- title: 灵感收藏 -->
+<main class="page" style="padding:6px 13px 10px;gap:14px">
+  <div class="spread" style="padding:2px 4px">
+    <h1 style="font-size:21px;font-weight:600;color:#202b3b;letter-spacing:-0.02em">Saved places</h1>
+    <button class="wl-pill" type="button" style="height:36px;padding:0 12px;font-size:13px">
+      <span>12 pins</span>
+    </button>
+  </div>
+
+  <!-- Filter chips -->
+  <div class="row" style="gap:8px;overflow-x:auto">
+    <button class="chip is-active" type="button" style="height:34px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:500">All spots</button>
+    <button class="chip" type="button" style="height:34px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:500">Viewpoints</button>
+    <button class="chip" type="button" style="height:34px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:500">Cafés</button>
+    <button class="chip" type="button" style="height:34px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:500">Quiet walks</button>
+  </div>
+
+  <!-- Featured saved viewpoint sheet -->
+  <section class="wl-sheet" style="padding:16px 18px 18px;border-radius:32px">
+    <div style="position:relative;height:132px;border-radius:20px;overflow:hidden;margin-bottom:14px">
+      <img src="/style-assets/waylight/lisbon-rooftop.png" alt="Miradouro da Graça" style="width:100%;height:100%;object-fit:cover">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(179,196,210,0.28) 0%,rgba(43,62,90,0.62) 100%)"></div>
+      <span style="position:absolute;left:14px;top:12px;height:26px;padding:0 10px;border-radius:999px;background:rgba(219,227,238,0.86);font-size:11.5px;font-weight:500;color:#202b3b;display:inline-flex;align-items:center">Golden hour · 17:40</span>
+    </div>
+    <div class="spread" style="align-items:flex-end">
+      <div class="stack" style="--gap:4px">
+        <span style="font-size:11px;letter-spacing:0.9px;color:#465467;font-weight:500">MIRADOURO · ALFAMA</span>
+        <b style="font-size:20px;font-weight:600;color:#202b3b;letter-spacing:-0.02em">Santa Luzia Terrace</b>
+        <span style="font-size:13px;color:#465467">Azulejo tiles overlooking Tagus estuary</span>
+      </div>
+      <span class="wl-go-circle">
+        <img src="/style-assets/waylight/arrow-go.svg" width="12" height="11" alt="" style="width:12px;height:11px">
+      </span>
+    </div>
+  </section>
+
+  <!-- Compact saved list -->
+  <div class="stack" style="--gap:9px">
+    <div class="wl-glass row" style="padding:11px 14px;border-radius:24px;gap:12px">
+      <div style="width:54px;height:54px;border-radius:15px;overflow:hidden;position:relative;flex:none">
+        <img src="/style-assets/waylight/cafe-terrace.png" alt="" style="width:100%;height:100%;object-fit:cover">
+        <div style="position:absolute;inset:0;background:#a7b8cb;opacity:0.18"></div>
+      </div>
+      <div class="grow stack" style="--gap:2px">
+        <b style="font-size:15px;font-weight:600;color:#202b3b">Fábrica Coffee Roasters</b>
+        <span style="font-size:12.5px;color:#465467">Baixa · 6 min walk · Quiet courtyard</span>
+      </div>
+      <img src="/style-assets/waylight/nav-saved.svg" width="13" height="16" alt="" style="width:13px;height:16px">
+    </div>
+
+    <div class="wl-glass row" style="padding:13px 16px;border-radius:24px;gap:12px">
+      <div style="width:42px;height:42px;border-radius:14px;background:rgba(215,225,244,0.62);display:grid;place-items:center;flex:none">
+        <img src="/style-assets/waylight/it-tram.svg" width="15" height="20" alt="" style="width:15px;height:20px">
+      </div>
+      <div class="grow stack" style="--gap:2px">
+        <b style="font-size:15px;font-weight:600;color:#202b3b">Calçada de São Vicente</b>
+        <span style="font-size:12.5px;color:#465467">Early tram photo corner · Best at 08:30</span>
+      </div>
+      <img src="/style-assets/waylight/chev-next.svg" width="6" height="10" alt="" style="width:6px;height:10px;opacity:0.75">
+    </div>
+  </div>
+</main>
+
+<nav class="wl-dock">
+  <button class="wl-tab" type="button">
+    <img src="/style-assets/waylight/nav-pin.svg" width="15" height="17" alt="" style="width:15px;height:17px">
+    <span>Explore</span>
+  </button>
+  <button class="wl-tab" type="button">
+    <img src="/style-assets/waylight/nav-cal.svg" width="18" height="18" alt="" style="width:18px;height:18px">
+    <span>Trips</span>
+  </button>
+  <button class="wl-tab is-active" type="button">
+    <img src="/style-assets/waylight/nav-saved.svg" width="13" height="16" alt="" style="width:13px;height:16px">
+    <span>Saved</span>
+  </button>
+  <button class="wl-tab" type="button">
+    <img src="/style-assets/waylight/nav-person.svg" width="15" height="17" alt="" style="width:15px;height:17px">
+    <span>Profile</span>
+  </button>
+</nav>

@@ -1,0 +1,27 @@
+<!-- title: 变更审核 -->
+<header class="appbar" style="background:transparent">
+  <div class="appbar-left"><button class="icon-btn" style="background:#fff"><i data-icon="chevron-left"></i></button></div>
+  <div class="appbar-title">PR #142 审核</div>
+  <div class="appbar-right"><span class="diff-tag diff-add">+128</span></div>
+</header>
+<main class="page" style="gap:14px">
+  <div class="panel stack" style="--gap:8px">
+    <b style="font-size:16px">新增天气卡片弹簧动效</b>
+    <span class="t-caption">Cloud Agent 提交于 3 分钟前 · 3 个文件变更</span>
+  </div>
+  <div class="stack" style="--gap:8px">
+    <div class="tool-pill"><i data-icon="edit"></i><span class="grow" style="font-family:ui-monospace,monospace;font-size:12px">src/WeatherCard.tsx</span><span class="diff-tag diff-add">+84</span></div>
+    <div class="tool-pill"><i data-icon="edit"></i><span class="grow" style="font-family:ui-monospace,monospace;font-size:12px">src/motion.css</span><span class="diff-tag diff-add">+32</span></div>
+    <div class="tool-pill"><i data-icon="edit"></i><span class="grow" style="font-family:ui-monospace,monospace;font-size:12px">src/App.tsx</span><span class="diff-tag diff-add">+12</span></div>
+  </div>
+  <div class="panel stack" style="--gap:10px;background:#171716;color:#e5e5e3;font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.6">
+    <div style="color:#86efac">+ const spring = "cubic-bezier(.34,1.56,.64,1)";</div>
+    <div style="color:#86efac">+ export function WeatherCard({ city }) {</div>
+    <div style="color:#a1a1aa">    return &lt;div className="card"&gt;...&lt;/div&gt;;</div>
+    <div style="color:#86efac">+ }</div>
+  </div>
+  <div class="row" style="margin-top:auto;gap:10px">
+    <button class="btn grow" style="height:46px;background:#fff;border:1px solid var(--line)">要求修改</button>
+    <button class="btn btn-primary grow" style="height:46px">合并到 main</button>
+  </div>
+</main>

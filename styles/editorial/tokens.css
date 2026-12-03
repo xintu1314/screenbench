@@ -1,0 +1,43 @@
+:root{
+  --bg:#14120f;--surface:#1d1a16;--surface-2:#2a2620;--ink:#efe8dc;--muted:#998f82;
+  --line:rgba(239,232,220,.16);--line-style:solid;
+  --accent:#efe8dc;--accent-ink:#14120f;--accent-text:#d9b98c;
+  --tab-active:#efe8dc;--tabbar-bg:rgba(20,18,15,.88);
+  --font:'Inter','Alibaba PuHuiTi 3.0',-apple-system,"PingFang SC",sans-serif;
+  --font-display:"New York","Songti SC",Georgia,serif;
+  --grain:.14;
+  --font-heading:var(--font-display);--font-price:var(--font-display);
+  --display-weight:400;--display-size:40px;--title-size:28px;--display-tracking:-.02em;--display-case:none;
+  --heading-weight:400;--heading-size:19px;--heading-tracking:-.01em;--heading-case:none;
+  --label-weight:500;--label-tracking:.16em;--label-case:uppercase;
+  --strong-weight:400;--price-weight:400;
+  --radius:3px;--card-border:0;--shadow:none;--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 12px 30px rgba(0,0,0,.5);--card-pad:16px;
+  --pad:22px;--section-gap:40px;
+  --ph-1:linear-gradient(160deg,#3b3329,#211d18);--ph-2:linear-gradient(160deg,#4a3d2e,#2a231b);
+  --ph-3:linear-gradient(160deg,#2f2c27,#1a1815);--ph-4:linear-gradient(160deg,#5a4a36,#2e261d);
+  --img-radius:3px;--thumb-radius:3px;
+  --btn-h:50px;--btn-radius:2px;--btn-line:rgba(239,232,220,.3);--btn-bg:transparent;--btn-size:11px;--btn-weight:500;--btn-tracking:.18em;--btn-case:uppercase;
+  --chip-radius:999px;--chip-line:rgba(239,232,220,.25);--chip-bg:transparent;--chip-active-bg:#efe8dc;--chip-active-ink:#14120f;
+  --seg-radius:2px;--input-radius:2px;--input-line:rgba(239,232,220,.2);--input-bg:transparent;
+  --badge-bg:#d9b98c;--badge-ink:#14120f;--tag-radius:2px;--tag-border:1px solid rgba(217,185,140,.5);--tag-bg:transparent;--tag-ink:#d9b98c;
+  --sheet-radius:14px;--fab-radius:50%;--check-radius:2px;--tab-tracking:.12em;--tab-case:uppercase;
+  --icon-stroke:1.3;
+}
+/* 招牌：衬线大字 + 斜体强调 + 发丝线分隔的版面 */
+.t-display i,.t-title i,.t-heading i{font-style:italic;color:var(--accent-text)}
+.section-head{padding-top:14px;border-top:1px solid var(--line)}
+.card{background:transparent}
+.card-body{padding:14px 0 0}
+.panel{background:transparent;border:1px solid var(--line)}
+.list-title{font-family:var(--font-display);font-size:18px;letter-spacing:-.01em}
+.price.is-lg{font-size:30px}
+.appbar-title{font-size:18px}
+.tab{font-size:9px}
+.btn-primary{font-weight:600}
+.hero.is-overlay .hero-body{background:linear-gradient(180deg,transparent 0%,rgba(20,18,15,.45) 40%,rgba(20,18,15,.92) 100%)}
+.quick-ic{background:transparent;border:1px solid var(--line);border-radius:3px;color:var(--accent-text)}
+.opt-card{background:transparent;border-radius:3px}
+.opt-card.is-active{background:rgba(217,185,140,.12);border-color:var(--accent-text)}
+.cart-bar{background:#231f1a;color:#efe8dc;border:1px solid rgba(239,232,220,.2)}
+.cart-bar .cart-cta{background:#efe8dc;color:#14120f;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.stat-value{font-size:30px}

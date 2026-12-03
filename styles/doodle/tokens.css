@@ -1,0 +1,90 @@
+/* Playful Mascot — warm cream canvas, cute geometric SVG mascots, speech bubbles, fresh grass green + dark dock */
+:root {
+  --bg: #f8f7f1;
+  --surface: #f0efe7;
+  --surface-2: #e7e6dc;
+  --ink: #1e1f1e;
+  --ink-2: #575852;
+  --muted: #8c8d84;
+  --line: rgba(30,31,30,.08);
+  --accent: #45a659;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6f4e9;
+  --accent-text: #2f8a42;
+  --pad: 18px;
+  --card-pad: 16px;
+  --section-gap: 16px;
+  --radius: 22px;
+  --radius-btn: 999px;
+  --radius-chip: 999px;
+  --radius-input: 16px;
+  --card-border: 1px solid rgba(30,31,30,.05);
+  --line-style: solid;
+  --font: -apple-system, 'SF Pro Rounded', 'PingFang SC', sans-serif;
+  --font-display: 'Alibaba PuHuiTi 3.0', 'SF Pro Rounded', sans-serif;
+  --font-heading: 'Alibaba PuHuiTi 3.0', 'SF Pro Rounded', sans-serif;
+  --heading-weight: 700;
+  --display-weight: 800;
+  --title-size: 26px;
+  --heading-size: 16px;
+  --shadow: 0 8px 20px -12px rgba(30,31,30,.1);
+}
+
+.day-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.day-col { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 999px; font-size: 11px; color: var(--muted); }
+.day-col b { font-size: 13px; color: var(--ink); }
+.day-col.is-active { background: #1e1f1e; color: rgba(255,255,255,.7); }
+.day-col.is-active b { color: #fff; }
+
+.bubble {
+  position: relative; background: #ecefd6; color: #2b2d26;
+  padding: 12px 16px; border-radius: 22px;
+  font-size: 12px; font-weight: 600; line-height: 1.45; font-style: italic;
+}
+.bubble::after {
+  content: ''; position: absolute; left: 20px; bottom: -6px;
+  width: 14px; height: 14px; background: #ecefd6;
+  border-radius: 0 0 12px 0; transform: rotate(35deg);
+}
+
+.habit-row {
+  background: #f0efe7; border-radius: 20px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.habit-ic {
+  width: 40px; height: 40px; border-radius: 14px; background: #fff;
+  display: grid; place-items: center; color: #1e1f1e; flex: none;
+}
+
+.moe-dock {
+  position: sticky; bottom: 16px; z-index: 30;
+  margin: auto 18px 0; padding: 6px; border-radius: 999px;
+  background: #1e1f1e; color: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  box-shadow: 0 16px 32px -12px rgba(20,24,20,.4);
+}
+.moe-add {
+  height: 44px; padding: 0 20px; border-radius: 999px;
+  background: #45a659; color: #fff; font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.moe-dock-ic {
+  width: 44px; height: 44px; border-radius: 999px;
+  display: grid; place-items: center; color: rgba(255,255,255,.72);
+}
+
+/* ---- 通用项目换肤规则（暖米纸白 + 草绿 + 黑色悬浮药丸底栏） ---- */
+:root {
+  --tabbar-bg: #1e1f1e;
+  --tab-active: #45a659;
+  --chip-bg: #f0efe7;
+  --chip-active-bg: #1e1f1e;
+  --chip-active-ink: #ffffff;
+  --cart-bg: #1e1f1e;
+  --cart-ink: #ffffff;
+}
+.card, .panel { background: #f0efe7; border: 0; box-shadow: none; }
+.quick-ic { background: #ecefd6; border: 0; color: #2f8a42; border-radius: 18px; }
+.tabbar { margin: 0 14px 12px; border-radius: 999px; border: 0; padding: 8px 8px 10px; box-shadow: 0 16px 32px -12px rgba(20,24,20,.4); }
+.tab { color: rgba(255,255,255,.55); }
+.tab.is-active { color: #67d67e; }

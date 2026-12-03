@@ -1,0 +1,325 @@
+/* Waylight Mist — Mist-blue atmospheric canvas + warm/lavender ambient light + frosted slate glass */
+:root {
+  --bg: #aebbc9;
+  --surface: rgba(242, 247, 254, 0.34);
+  --surface-2: rgba(215, 225, 244, 0.48);
+  --ink: #202b3b;
+  --ink-2: #465467;
+  --muted: #5f6f84;
+  --line: rgba(243, 247, 254, 0.32);
+  --accent: #536ca3;
+  --accent-ink: #f4f8fc;
+  --accent-soft: #bac8e4;
+  --accent-text: #202b3b;
+  --status-ink: #121a24;
+  --pad: 14px;
+  --card-pad: 18px;
+  --section-gap: 14px;
+  --radius: 28px;
+  --radius-btn: 999px;
+  --radius-chip: 999px;
+  --radius-input: 20px;
+  --card-border: 1px solid rgba(243, 247, 254, 0.30);
+  --font: 'Inter', 'Alibaba PuHuiTi 3.0', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  --font-heading: 'Inter', 'Alibaba PuHuiTi 3.0', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  --font-display: 'Inter', 'Alibaba PuHuiTi 3.0', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  --heading-weight: 600;
+  --display-weight: 600;
+  --title-size: 25px;
+  --heading-size: 16px;
+  --grain: 0.08;
+  --shadow: 0 16px 34px -16px rgba(32, 43, 59, 0.22);
+  --tabbar-bg: rgba(232, 240, 251, 0.30);
+  --tab-active: #202b3b;
+  --chip-bg: rgba(249, 252, 255, 0.28);
+  --chip-active-bg: #bac8e4;
+  --chip-active-ink: #202b3b;
+  --input-bg: rgba(249, 252, 255, 0.30);
+}
+
+.screen {
+  background: linear-gradient(180deg, #b6c0ce 0%, #a8b8cd 63%, #a5b3c8 100%);
+  color: #202b3b;
+  overflow: hidden;
+}
+
+/* Figma signature warm reflected light + lavender fringe ambient glows */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(150px 90px at 78% 76%, rgba(214, 186, 171, 0.42) 0%, rgba(214, 186, 171, 0) 100%),
+    radial-gradient(140px 95px at 88% 91%, rgba(197, 181, 214, 0.45) 0%, rgba(197, 181, 214, 0) 100%);
+}
+
+.statusbar, .page, .wl-dock {
+  position: relative;
+  z-index: 5;
+}
+
+/* Frosted glass primitives matching Figma 1:39 & 1:149 */
+.wl-glass {
+  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
+  border: 1px solid rgba(243, 247, 254, 0.30);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+}
+
+.wl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
+  border: 1px solid rgba(243, 247, 254, 0.30);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-size: 14px;
+  font-weight: 500;
+  color: #202b3b;
+}
+
+.wl-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
+  border: 1px solid rgba(243, 247, 254, 0.30);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  flex: none;
+}
+
+.wl-sheet {
+  position: relative;
+  border-radius: 40px;
+  padding: 10px 22px 20px;
+  background: linear-gradient(180deg, rgba(202, 213, 231, 0.62) 0%, rgba(210, 218, 227, 0.64) 100%);
+  border: 1px solid rgba(243, 247, 254, 0.32);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  box-shadow: 0 16px 32px -18px rgba(32, 43, 59, 0.18);
+}
+
+.wl-handle {
+  width: 39px;
+  height: 5px;
+  border-radius: 3px;
+  background: #7789a0;
+  margin: 0 auto 14px;
+}
+
+.wl-start-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 39px;
+  padding: 0 4px 0 14px;
+  border-radius: 21px;
+  background: rgba(214, 223, 238, 0.65);
+  border: 1px solid rgba(243, 247, 254, 0.32);
+  font-size: 13px;
+  font-weight: 500;
+  color: #202b3b;
+  white-space: nowrap;
+}
+
+.wl-go-circle {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #536ca3;
+  color: #f4f8fc;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.wl-tile {
+  border-radius: 29px;
+  padding: 14px 13px 13px;
+  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
+  border: 1px solid rgba(243, 247, 254, 0.30);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 126px;
+}
+
+/* Date selector strip (02 · Trips) */
+.wl-dates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 64px;
+  padding: 3px;
+  border-radius: 23px;
+  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
+  border: 1px solid rgba(243, 247, 254, 0.30);
+  align-items: center;
+}
+
+.wl-day {
+  position: relative;
+  height: 58px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #202b3b;
+  cursor: pointer;
+}
+.wl-day + .wl-day::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  bottom: 11px;
+  width: 1px;
+  background: rgba(126, 144, 165, 0.30);
+}
+.wl-day.is-active,
+.wl-day.is-active + .wl-day::before {
+  border-left-color: transparent;
+}
+.wl-day.is-active::before { display: none; }
+.wl-day.is-active + .wl-day::before { display: none; }
+.wl-day.is-active {
+  background: rgba(215, 225, 244, 0.54);
+}
+.wl-day span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #465467;
+  line-height: 1.2;
+}
+.wl-day b {
+  font-size: 16px;
+  font-weight: 400;
+  color: #202b3b;
+  line-height: 1.2;
+}
+.wl-day.is-active b {
+  font-weight: 600;
+}
+
+/* Timeline itinerary rows */
+.wl-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.wl-timeline::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 29px;
+  bottom: 29px;
+  width: 2px;
+  border-radius: 1px;
+  background: rgba(231, 239, 251, 0.68);
+  z-index: 2;
+  pointer-events: none;
+}
+.wl-stop {
+  position: relative;
+  height: 58px;
+  padding: 0 16px 0 39px;
+  border-radius: 25px;
+  background: linear-gradient(180deg, rgba(234, 242, 254, 0.30) 0%, rgba(234, 242, 254, 0.21) 100%);
+  border: 1px solid rgba(243, 247, 254, 0.27);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.wl-stop-dot {
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+.wl-stop-time {
+  width: 56px;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #202b3b;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.wl-stop-ic {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.wl-stop-name {
+  flex: 1;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #202b3b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Signature Floating Bottom Navigation (Figma 1:121 & 1:246) */
+.wl-dock {
+  margin: auto 13px 16px;
+  height: 70px;
+  padding: 6px;
+  border-radius: 35px;
+  background: linear-gradient(180deg, rgba(242, 247, 254, 0.26) 0%, rgba(214, 228, 245, 0.32) 100%);
+  border: 1px solid rgba(243, 247, 254, 0.30);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  align-items: center;
+}
+
+.wl-tab {
+  height: 56px;
+  border-radius: 21px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #202b3b;
+}
+.wl-tab.is-active {
+  background: #bac8e4;
+}
+
+/* Generic ScreenBench project skinning compatibility */
+.card, .panel {
+  background: linear-gradient(180deg, rgba(249, 252, 255, 0.32) 0%, rgba(218, 229, 240, 0.22) 100%);
+  border: 1px solid rgba(243, 247, 254, 0.32);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.btn-primary {
+  background: #536ca3;
+  color: #f4f8fc;
+  box-shadow: 0 10px 22px -8px rgba(56, 75, 125, 0.45);
+}

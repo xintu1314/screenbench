@@ -1,0 +1,103 @@
+/* Neumorphism — monochromatic soft grey surface with dual-direction raised & inset shadows */
+:root {
+  --bg: #e6e8ec;
+  --surface: #e6e8ec;
+  --surface-2: #dfe2e7;
+  --ink: #2b2f38;
+  --ink-2: #5c6370;
+  --muted: #8b929f;
+  --line: rgba(43,47,56,.07);
+  --accent: #2b2f38;
+  --accent-ink: #ffffff;
+  --accent-soft: #dce0e6;
+  --accent-text: #2b2f38;
+  --pad: 18px;
+  --card-pad: 18px;
+  --section-gap: 16px;
+  --radius: 26px;
+  --radius-btn: 999px;
+  --radius-chip: 999px;
+  --radius-input: 20px;
+  --card-border: 1px solid rgba(255,255,255,.45);
+  --line-style: solid;
+  --font: -apple-system, 'SF Pro Text', 'PingFang SC', sans-serif;
+  --font-display: -apple-system, 'SF Pro Display', 'PingFang SC', sans-serif;
+  --font-heading: -apple-system, 'SF Pro Display', 'PingFang SC', sans-serif;
+  --heading-weight: 600;
+  --display-weight: 600;
+  --title-size: 22px;
+  --heading-size: 15px;
+  --neu-up: -7px -7px 14px rgba(255,255,255,.86), 7px 7px 15px rgba(163,171,184,.52);
+  --neu-sm: -4px -4px 9px rgba(255,255,255,.85), 4px 4px 10px rgba(163,171,184,.48);
+  --neu-in: inset 4px 4px 8px rgba(163,171,184,.5), inset -4px -4px 8px rgba(255,255,255,.88);
+  --shadow: var(--neu-up);
+}
+
+.neu-card {
+  background: #e6e8ec; border-radius: 28px; padding: 18px;
+  border: 1px solid rgba(255,255,255,.48);
+  box-shadow: var(--neu-up);
+}
+.neu-pill {
+  background: #e6e8ec; border-radius: 999px; padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,.48);
+  box-shadow: var(--neu-sm);
+  display: flex; align-items: center; gap: 12px;
+}
+.neu-well {
+  background: #e2e5ea; border-radius: 999px;
+  box-shadow: var(--neu-in);
+}
+.neu-ic {
+  width: 38px; height: 38px; border-radius: 999px;
+  background: #e6e8ec; box-shadow: var(--neu-in);
+  display: grid; place-items: center; color: #5c6370; flex: none;
+}
+.neu-btn-sm {
+  height: 32px; padding: 0 14px; border-radius: 999px;
+  background: #e6e8ec; box-shadow: var(--neu-sm);
+  border: 1px solid rgba(255,255,255,.5);
+  font-size: 12px; font-weight: 600; color: #2b2f38;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.neu-btn-sm:active { box-shadow: var(--neu-in); }
+.neu-dots { display: flex; gap: 5px; }
+.neu-dots i { width: 5px; height: 5px; border-radius: 999px; background: #2b2f38; display: block; }
+.neu-dots i.off { background: #b8bfc9; }
+
+/* ---- 通用项目换肤规则（单色柔灰新拟物） ---- */
+:root {
+  --tabbar-bg: rgba(230,232,236,.94);
+  --tab-active: #2b2f38;
+  --chip-bg: #e6e8ec;
+  --chip-active-bg: #2b2f38;
+  --chip-active-ink: #ffffff;
+  --input-bg: #e2e5ea;
+  --cart-bg: #2b2f38;
+  --cart-ink: #ffffff;
+}
+.card, .panel { background: #e6e8ec; border: 1px solid rgba(255,255,255,.5); box-shadow: var(--neu-up); }
+.quick-ic { background: #e6e8ec; border: 1px solid rgba(255,255,255,.5); box-shadow: var(--neu-sm); border-radius: 50%; }
+.search, .input, .segmented { background: #e2e5ea; border: 0; box-shadow: var(--neu-in); }
+.btn { background: #e6e8ec; border: 1px solid rgba(255,255,255,.55); box-shadow: var(--neu-sm); }
+.btn-primary { background: #2b2f38; color: #fff; box-shadow: 4px 4px 12px rgba(43,47,56,.3); }
+.chip { background: #e6e8ec; border: 0; box-shadow: var(--neu-sm); }
+.tabbar { border-top: 1px solid rgba(255,255,255,.6); box-shadow: 0 -6px 16px rgba(163,171,184,.25); }
+
+/* 新拟物专属微凸底栏（选中态内凹按压感） */
+.neu-dock {
+  position: sticky; bottom: 14px; z-index: 30;
+  margin: auto 18px 0; height: 60px; padding: 6px 10px;
+  border-radius: 999px; background: #e6e8ec;
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: var(--neu-up);
+  display: flex; align-items: center; justify-content: space-around; gap: 6px;
+}
+.neu-tab {
+  flex: 1; height: 46px; border-radius: 999px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 10px; font-weight: 600; color: #8b929f;
+}
+.neu-tab.is-active {
+  box-shadow: var(--neu-in); color: #2b2f38;
+}

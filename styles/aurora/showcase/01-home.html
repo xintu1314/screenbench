@@ -1,0 +1,90 @@
+<!-- title: 今晚助眠 -->
+<main class="page" style="gap:14px;padding:10px 16px 14px">
+  <div class="spread" style="align-items:flex-start;padding:0 4px">
+    <div class="stack" style="--gap:2px">
+      <h1 style="font-size:28px;font-weight:700;color:#fff;letter-spacing:-.03em">Tonight</h1>
+      <span style="font-size:16px;font-weight:500;color:#9cb8ff">Fri, Nov 21 · 23:10</span>
+    </div>
+    <div class="ring-stat">
+      <div class="ring-stat-in">
+        <b class="t-num" style="font-size:13px">86%</b>
+        <span style="font-size:8px;opacity:.72">放松度</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-shell">
+    <div class="spread" style="padding:2px 8px;color:#fff;font-size:12px">
+      <span class="row" style="gap:6px"><i data-icon="moon" style="width:14px;height:14px"></i>今晚入睡准备度</span>
+      <b class="t-num">86%</b>
+    </div>
+    <div class="glass-inner" style="padding:18px;gap:12px">
+      <div class="spread">
+        <span class="t-caption" style="font-weight:600;color:#475569;font-size:12px">TONIGHT'S FOCUS</span>
+        <div class="avatar" style="--size:32px;background-image:url('/style-assets/studio/client-1.jpg');border:1.5px solid #fff"></div>
+      </div>
+      <div class="stack" style="--gap:6px">
+        <h2 style="font-size:22px;font-weight:700;line-height:1.22;letter-spacing:-.025em">冰岛雨夜与壁炉<br>深度放松声景</h2>
+        <p class="t-caption" style="line-height:1.55;font-size:12.5px">432Hz 低频粉红噪音混合松木微火，45 分钟渐弱淡出，引导心率降至 56 bpm。</p>
+      </div>
+      <button class="btn btn-primary btn-block" id="auPlay" style="height:46px;background:#131c31;box-shadow:0 10px 22px -8px rgba(19,28,49,.45);gap:10px"><span id="auPlayTx">开始入睡 · 45 分钟</span><span class="au-bars" id="auBars"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <style>
+        .au-bars{display:none;align-items:center;gap:3px;height:16px}
+        .au-bars.is-on{display:inline-flex}
+        .au-bars i{width:2.5px;height:6px;border-radius:99px;background:#9cb8ff;animation:auW .85s ease-in-out infinite}
+        .au-bars i:nth-child(2){animation-delay:.14s}.au-bars i:nth-child(3){animation-delay:.28s}.au-bars i:nth-child(4){animation-delay:.14s}
+        @keyframes auW{0%,100%{height:5px;opacity:.5}50%{height:16px;opacity:1}}
+      </style>
+      <script>(()=>{
+        const b=document.getElementById('auPlay'),tx=document.getElementById('auPlayTx'),bars=document.getElementById('auBars');
+        let on=false;
+        b.onclick=()=>{if(window.__abCommenting)return;on=!on;bars.classList.toggle('is-on',on);tx.textContent=on?'正在播放 · 432Hz 声景':'开始入睡 · 45 分钟';};
+      })()</script>
+    </div>
+    <div class="spread" style="padding:2px 10px;font-size:12px;color:#1e293b">
+      <span><span style="opacity:.6">接下来</span> <b>07:15 晨光渐亮唤醒</b></span>
+      <i data-icon="chevron-right" style="width:14px;height:14px;opacity:.5"></i>
+    </div>
+  </div>
+
+  <div class="panel stack" style="background:rgba(255,255,255,.62);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);--gap:10px;padding:14px">
+    <div class="spread">
+      <span style="font-size:13px;font-weight:700;color:#1e293b">本周睡眠节律</span>
+      <span class="t-caption" style="font-size:11.5px">Nov 18 – 23</span>
+    </div>
+    <div class="week-strip">
+      <div class="week-day"><span>Tue</span><div class="week-num">18</div><span class="week-dot"></span></div>
+      <div class="week-day"><span>Wed</span><div class="week-num">19</div><span class="week-dot"></span></div>
+      <div class="week-day is-active"><span>Thu</span><div class="week-num">20</div><span class="week-dot"></span></div>
+      <div class="week-day"><span>Fri</span><div class="week-num">21</div><span class="week-dot"></span></div>
+      <div class="week-day"><span>Sat</span><div class="week-num">22</div></div>
+      <div class="week-day"><span>Sun</span><div class="week-num">23</div></div>
+    </div>
+  </div>
+
+  <div class="panel row" style="background:rgba(255,255,255,.78);backdrop-filter:blur(18px);padding:11px 14px;gap:10px">
+    <div style="width:36px;height:36px;border-radius:12px;background:radial-gradient(circle at 30% 30%,#6e9bff,#2f65f5);color:#fff;display:grid;place-items:center;flex:none"><i data-icon="sparkle" style="width:16px;height:16px"></i></div>
+    <div class="grow stack" style="--gap:1px">
+      <b style="font-size:13px;color:#0f172a">AI 语音定制声景</b>
+      <span class="t-caption" style="font-size:11px">“放点海浪和壁炉火，半小时后关”</span>
+    </div>
+    <span class="tag" style="background:rgba(47,101,245,.12);color:#2f65f5;font-weight:700">开口说</span>
+  </div>
+
+  <div class="grid-2" style="gap:10px">
+    <div class="panel row" style="background:rgba(255,255,255,.68);padding:10px 12px;gap:8px">
+      <i data-icon="clock" style="width:16px;height:16px;color:#2f65f5"></i>
+      <div class="stack" style="--gap:0"><span style="font-size:10.5px;color:#64748b">昨晚深睡</span><b style="font-size:13px;color:#0f172a">2h 42m</b></div>
+    </div>
+    <div class="panel row" style="background:rgba(255,255,255,.68);padding:10px 12px;gap:8px">
+      <i data-icon="heart" style="width:16px;height:16px;color:#2f65f5"></i>
+      <div class="stack" style="--gap:0"><span style="font-size:10.5px;color:#64748b">静息心率</span><b style="font-size:13px;color:#0f172a">54 bpm</b></div>
+    </div>
+  </div>
+</main>
+<nav class="aurora-dock">
+  <button class="aurora-tab is-active"><i data-icon="moon" style="width:17px;height:17px"></i><span>今晚</span></button>
+  <button class="aurora-tab"><i data-icon="sliders" style="width:17px;height:17px"></i><span>声景</span></button>
+  <button class="aurora-tab"><i data-icon="star" style="width:17px;height:17px"></i><span>报告</span></button>
+  <button class="aurora-tab"><i data-icon="sun" style="width:17px;height:17px"></i><span>唤醒</span></button>
+</nav>

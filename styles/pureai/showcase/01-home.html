@@ -1,0 +1,82 @@
+<!-- title: Agent 对话 -->
+<header class="appbar" style="background:transparent">
+  <div class="appbar-left"><button class="icon-btn" style="background:#fff;box-shadow:var(--shadow)"><i data-icon="chevron-left"></i></button></div>
+  <div class="appbar-title" style="font-size:15px">天气卡片动效组件...</div>
+  <div class="appbar-right"><button class="icon-btn" style="background:#fff;box-shadow:var(--shadow)"><i data-icon="more"></i></button></div>
+</header>
+<main class="page" style="gap:14px;padding-bottom:16px">
+  <div class="user-msg">
+    帮我用 React 写一个带微动效的天气卡片组件，支持晴天/雨天状态切换，并输出可直接预览的 Demo。
+  </div>
+
+  <div class="stack" style="--gap:10px">
+    <div class="think-row" id="aiThink" style="cursor:pointer"><span id="aiThinkTx">Thinking · 2.4s</span> <i data-icon="chevron-right" style="width:13px;height:13px"></i></div>
+    <script>(()=>{
+      const el=document.getElementById('aiThink'),tx=document.getElementById('aiThinkTx');
+      const steps=['Reading tokens...','Composing WeatherCard...','Verifying build...','Thinking · 2.4s'];
+      let i=3;
+      el.onclick=()=>{if(window.__abCommenting)return;i=(i+1)%steps.length;tx.textContent=steps[i];};
+    })()</script>
+    <p style="font-size:13.5px;line-height:1.6;color:#52524e">
+      已读取当前项目结构，检测到 Vite + React 19。我将直接实现完整的状态切换与弹簧过渡，并把预览路由挂载到首页。
+    </p>
+
+    <div class="tool-pill">
+      <i data-icon="edit" style="width:15px;height:15px;color:#52524e"></i>
+      <div class="grow" style="font-family:ui-monospace,monospace;font-size:12px">src/WeatherCard.tsx</div>
+      <span class="diff-tag diff-add">+84</span>
+      <span class="diff-tag diff-del">-12</span>
+    </div>
+
+    <div class="tool-pill">
+      <i data-icon="check" style="width:15px;height:15px;color:#15803d"></i>
+      <div class="grow">
+        <div style="font-weight:600;font-size:12.5px">npm run build 通过</div>
+        <div class="t-caption" style="font-size:11px">0 errors · 耗时 1.3s</div>
+      </div>
+      <span class="t-caption" style="font-size:11px">日志 ›</span>
+    </div>
+
+    <p style="font-size:13.5px;line-height:1.6;color:#171716">
+      已完成 <b>WeatherCard</b> 组件，内置了三项细节：
+    </p>
+    <div class="panel stack" style="padding:12px 14px;--gap:8px;font-size:13px;color:#52524e">
+      <div>1. 晴/雨/雪背景使用平滑径向渐变过渡</div>
+      <div>2. 温度数字采用等宽字体的上下滚动切换</div>
+      <div>3. 底部 5 日预报支持轻扫手势与触感反馈</div>
+    </div>
+
+    <!-- Live Embedded Preview Card inside Agent Reply -->
+    <div style="border-radius:20px;padding:15px 16px;background:linear-gradient(135deg,#18191e 0%,#282b34 100%);color:#fff;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 28px -14px rgba(0,0,0,.35)">
+      <div class="spread">
+        <div class="stack" style="--gap:2px">
+          <span style="font-size:10.5px;opacity:.65;letter-spacing:.06em">LIVE PREVIEW · HANGZHOU</span>
+          <b style="font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums">22°C</b>
+          <span style="font-size:11.5px;opacity:.8">多云转晴 · 微风 2 级</span>
+        </div>
+        <div style="text-align:right">
+          <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;font-weight:600">晴 / 雨 切换</span>
+          <div style="font-size:10.5px;opacity:.55;margin-top:8px">localhost:5173 ›</div>
+        </div>
+      </div>
+      <div class="grid-4" style="gap:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:10.5px">
+        <div><div style="opacity:.6">周四</div><b style="font-size:12px">23°</b></div>
+        <div><div style="opacity:.6">周五</div><b style="font-size:12px">19°</b></div>
+        <div><div style="opacity:.6">周六</div><b style="font-size:12px">21°</b></div>
+        <div><div style="opacity:.6">周日</div><b style="font-size:12px">24°</b></div>
+      </div>
+    </div>
+
+    <div class="row" style="gap:8px;flex-wrap:wrap;padding-top:4px">
+      <span class="tag" style="background:#fff;border:1px solid var(--line);color:#52524e">✦ 补充暗黑模式</span>
+      <span class="tag" style="background:#fff;border:1px solid var(--line);color:#52524e">✦ 接入实时天气 API</span>
+      <span class="tag" style="background:#fff;border:1px solid var(--line);color:#52524e">✦ 打开在线预览</span>
+    </div>
+  </div>
+</main>
+<div class="composer">
+  <button class="composer-plus"><i data-icon="plus" style="width:16px;height:16px"></i></button>
+  <span class="grow t-caption" style="font-size:14px">继续追问或下达指令...</span>
+  <button class="composer-plus" style="background:transparent"><i data-icon="sliders" style="width:16px;height:16px"></i></button>
+  <button class="composer-send"><i data-icon="arrow-right" style="width:15px;height:15px;transform:rotate(-90deg)"></i></button>
+</div>

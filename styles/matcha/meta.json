@@ -1,0 +1,13 @@
+{
+  "name": "自然森系",
+  "en": "Organic Craft",
+  "category": "材质",
+  "scene": "精品茶咖 · 点单",
+  "order": 8,
+  "summary": "浅灰绿底 + 深森林绿主色 + 实拍大图与毛玻璃评分角标。",
+  "swatch": [
+    "#f4f6f4",
+    "#ffffff",
+    "#1b4d3e"
+  ]
+}

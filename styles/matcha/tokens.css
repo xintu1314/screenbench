@@ -1,0 +1,33 @@
+:root{
+  --bg:#f4f6f4;--surface:#ffffff;--surface-2:#e9efe9;--ink:#13231d;--muted:#687a72;
+  --line:#e1e8e3;--line-style:solid;
+  --accent:#1b4d3e;--accent-ink:#ffffff;--accent-text:#1b4d3e;
+  --cart-bg:#13231d;--cart-ink:#ffffff;
+  --tab-active:#1b4d3e;--tabbar-bg:rgba(255,255,255,.94);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;
+  --font-display:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;--font-heading:var(--font);--font-price:var(--font);
+  --display-weight:700;--display-size:28px;--title-size:22px;--display-tracking:-.02em;--display-case:none;
+  --heading-weight:650;--heading-size:17px;--heading-tracking:-.01em;--heading-case:none;
+  --label-weight:600;--label-tracking:.04em;--label-case:uppercase;
+  --strong-weight:600;--price-weight:700;
+  --radius:18px;--card-border:1px solid rgba(19,35,29,.05);
+  --shadow:0 2px 6px rgba(19,35,29,.04),0 10px 26px rgba(19,35,29,.06);--shadow-sm:0 2px 6px rgba(19,35,29,.08);--shadow-lg:0 12px 28px rgba(27,77,62,.32);
+  --card-pad:14px;--pad:16px;--section-gap:24px;
+  --ph-1:linear-gradient(150deg,#d8e6de,#bdd3c7);--ph-2:linear-gradient(150deg,#e4ece7,#c6d6cd);
+  --ph-3:linear-gradient(150deg,#d2e0d7,#b2c8bb);--ph-4:linear-gradient(150deg,#e8ede9,#d0dcd4);
+  --img-radius:14px;--thumb-radius:14px;--opt-radius:14px;--opt-active-bg:#eef5f1;--quick-radius:16px;
+  --btn-h:48px;--btn-radius:999px;--btn-line:transparent;--btn-bg:#e9efe9;--btn-size:15px;--btn-weight:600;--btn-tracking:0;--btn-case:none;
+  --chip-radius:999px;--chip-line:transparent;--chip-bg:#ffffff;--chip-active-bg:#1b4d3e;--chip-active-ink:#ffffff;
+  --seg-radius:999px;--input-radius:999px;--input-line:rgba(19,35,29,.06);--input-bg:#ffffff;
+  --badge-bg:#d96b38;--badge-ink:#fff;--tag-radius:999px;--tag-border:0;--tag-bg:#e5f0ea;--tag-ink:#1b4d3e;
+  --sheet-radius:26px;--fab-radius:50%;--check-radius:50%;
+  --icon-stroke:1.7;
+}
+/* 招牌：深森林绿主色 + 精致浅灰白卡片 + 悬浮深绿购物袋条 */
+.price{color:#13231d}
+.chip{box-shadow:var(--shadow-sm);font-weight:500}
+.chip.is-active{box-shadow:none}
+.tabbar,.bottom-bar{border-top:0;box-shadow:0 -1px 0 var(--line)}
+.tab.is-active{font-weight:600}
+.quick-ic{color:var(--accent)}
+.cart-bar .cart-cta{background:#e2f0e8;color:#13231d}

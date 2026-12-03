@@ -1,0 +1,59 @@
+:root{
+  --bg:#e8e8e6;--surface:#ffffff;--surface-2:#dcdcd8;--ink:#121214;--muted:#686866;
+  --line:rgba(18,18,20,.1);--line-style:solid;
+  --accent:#121214;--accent-ink:#ffffff;--accent-text:#121214;
+  --cart-bg:#121214;--cart-ink:#ffffff;
+  --tab-active:#121214;--tabbar-bg:#121214;
+  --font:'Inter','Alibaba PuHuiTi 3.0',-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  --grain:.06;
+  --font-display:var(--font);--font-heading:var(--font);--font-price:var(--font);
+  --display-weight:750;--display-size:32px;--title-size:24px;--display-tracking:-.035em;--display-case:none;
+  --heading-weight:700;--heading-size:17px;--heading-tracking:-.02em;--heading-case:none;
+  --label-weight:600;--label-tracking:.03em;--label-case:uppercase;
+  --strong-weight:650;--price-weight:750;
+  --radius:24px;--card-border:0;--shadow:none;--shadow-sm:none;--shadow-lg:none;
+  --card-pad:15px;--pad:14px;--section-gap:16px;
+  --ph-1:#a79cf4;--ph-2:#e5b354;--ph-3:#d8ee2e;--ph-4:#97ad7b;
+  --img-radius:20px;--thumb-radius:16px;--opt-radius:20px;--opt-active-bg:#d8ee2e;--quick-radius:20px;
+  --btn-h:48px;--btn-radius:999px;--btn-line:transparent;--btn-bg:#ffffff;--btn-size:14px;--btn-weight:650;--btn-tracking:-.01em;--btn-case:none;
+  --chip-radius:999px;--chip-line:transparent;--chip-bg:#ffffff;--chip-active-bg:#121214;--chip-active-ink:#ffffff;
+  --seg-radius:999px;--input-radius:20px;--input-line:transparent;--input-bg:#ffffff;
+  --badge-bg:#d8ee2e;--badge-ink:#121214;--tag-radius:999px;--tag-border:0;--tag-bg:#d8ee2e;--tag-ink:#121214;
+  --sheet-radius:28px;--fab-radius:50%;--check-radius:50%;
+  --icon-stroke:1.9;
+}
+/* 招牌：拼色便当盒（复刻图 3）— 浅灰画布 + 薰衣草紫/姜黄/酸绿高饱和模块 + 纯黑悬浮胶囊底栏(白胶囊选中态) */
+.screen:has(.tabbar){padding-bottom:106px}
+.screen:has(.cart-bar){padding-bottom:170px}
+/* 模块拼色：让不同区块自然呈现便当盒撞色 */
+.panel:nth-of-type(3n+1){background:#a79cf4;color:#121214}
+.panel:nth-of-type(3n+1) .t-caption,.panel:nth-of-type(3n+1) .t-muted{color:rgba(18,18,20,.65)}
+.panel:nth-of-type(3n+2){background:#ffffff;color:#121214}
+.panel:nth-of-type(3n+3){background:#e5b354;color:#121214}
+.panel:nth-of-type(3n+3) .t-caption,.panel:nth-of-type(3n+3) .t-muted{color:rgba(18,18,20,.68)}
+.quick-ic{width:100%;height:56px;border-radius:20px;background:#ffffff;color:#121214}
+.grid-4 .quick:nth-child(1) .quick-ic{background:#d8ee2e}
+.grid-4 .quick:nth-child(2) .quick-ic{background:#a79cf4}
+.grid-4 .quick:nth-child(3) .quick-ic{background:#e5b354}
+.grid-4 .quick:nth-child(4) .quick-ic{background:#f2a6d8}
+.hscroll .card:nth-child(3n+1){background:#a79cf4}
+.hscroll .card:nth-child(3n+2){background:#e5b354}
+.hscroll .card:nth-child(3n+3){background:#d8ee2e}
+.hscroll .card .t-caption{color:rgba(18,18,20,.65)}
+.hscroll .card .add-btn{background:#121214;color:#fff}
+.opt-card{border:0;background:#ffffff}
+.opt-card.is-active{background:#d8ee2e;color:#121214}
+.opt-card.is-active b,.opt-card.is-active span{color:#121214}
+.segmented{background:#d8d8d4}
+.segmented>.is-active{background:#121214;color:#ffffff}
+.progress>i{background:#121214}
+.cart-bar{bottom:94px;background:#121214;color:#fff}
+.cart-bar .cart-cta{background:#d8ee2e;color:#121214}
+.bottom-bar{background:#e8e8e6;border-top:0}
+/* 悬浮纯黑胶囊底栏 + 白色圆角选中态（复刻图 3 右上） */
+.tabbar{left:14px;right:14px;bottom:18px;padding:6px;border-radius:999px;border:0;background:#121214;box-shadow:0 14px 32px -10px rgba(0,0,0,.35)}
+.tab{flex-direction:row;justify-content:center;gap:6px;height:46px;border-radius:999px;color:rgba(255,255,255,.6);font-size:12px;font-weight:600}
+.tab span{display:none}
+.tab.is-active{background:#ffffff;color:#121214;flex:1.45;padding:0 14px}
+.tab.is-active span{display:inline}
+.tab .icon{width:20px;height:20px}

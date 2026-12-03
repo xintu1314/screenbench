@@ -1,0 +1,37 @@
+<!-- title: 日历提醒 -->
+<header class="appbar">
+  <div class="appbar-left"><button class="icon-btn"><i data-icon="arrow-left"></i></button></div>
+  <div class="appbar-title"></div>
+  <div class="appbar-right"><button class="icon-btn"><i data-icon="sliders"></i></button></div>
+</header>
+<main class="page" style="gap:18px;padding-top:2px">
+  <h1 class="t-display" style="font-size:28px">Calendar</h1>
+  <div class="panel stack" style="--gap:16px">
+    <div class="spread">
+      <div class="row" style="--gap:8px"><i data-icon="chevron-left" class="is-sm t-muted"></i><i data-icon="chevron-right" class="is-sm t-muted"></i><i data-icon="calendar" class="is-sm"></i><span style="font-size:13px;font-weight:600">Mar 2026 - Apr 2026</span></div>
+      <span class="tag" style="background:#f3f3f6">Today</span>
+    </div>
+    <div class="segmented"><button class="is-active">Weekly</button><button>Monthly</button></div>
+    <div class="row" style="justify-content:space-between;text-align:center">
+      <div class="stack" style="--gap:4px;padding:6px 8px"><span class="t-caption" style="font-size:11px">Wed</span><b>24</b></div>
+      <div class="stack" style="--gap:4px;padding:6px 8px"><span class="t-caption" style="font-size:11px">Thu</span><b>25</b></div>
+      <div class="stack" style="--gap:4px;padding:6px 8px"><span class="t-caption" style="font-size:11px">Fri</span><b>26</b></div>
+      <div class="stack" style="--gap:4px;padding:8px 11px;border-radius:99px;background:#111113;color:#fff"><span style="font-size:11px;opacity:.75">Sat</span><b style="background:#fff;color:#111;width:24px;height:24px;line-height:24px;border-radius:50%;font-size:12px">27</b></div>
+      <div class="stack" style="--gap:4px;padding:6px 8px"><span class="t-caption" style="font-size:11px">Sun</span><b>28</b></div>
+      <div class="stack" style="--gap:4px;padding:6px 8px"><span class="t-caption" style="font-size:11px">Mon</span><b>29</b></div>
+    </div>
+  </div>
+  <div class="panel stack" style="--gap:12px">
+    <div class="t-center" style="font-weight:600;font-size:14px">+ Set Reminder</div>
+    <div class="row" style="background:#f7f7f9;border-radius:16px;padding:13px 14px"><span class="icon-btn" style="width:34px;height:34px"><i data-icon="user" class="is-sm"></i></span><div class="grow stack" style="--gap:1px"><b style="font-size:13.5px">Set reminder for me</b><span class="t-caption" style="font-size:11.5px">Only visible to you</span></div></div>
+    <div class="row" style="background:#f7f7f9;border-radius:16px;padding:13px 14px"><span class="icon-btn" style="width:34px;height:34px"><i data-icon="bell" class="is-sm"></i></span><div class="grow stack" style="--gap:1px"><b style="font-size:13.5px">Set reminder for collaborators</b><span class="t-caption" style="font-size:11.5px">Visible to everyone in this space</span></div></div>
+    <div class="row" style="background:#f7f7f9;border-radius:16px;padding:13px 14px"><span class="icon-btn" style="width:34px;height:34px"><i data-icon="message" class="is-sm"></i></span><div class="grow stack" style="--gap:1px"><b style="font-size:13.5px">Send reminder to collaborator</b><span class="t-caption" style="font-size:11.5px">Notifies them directly</span></div></div>
+  </div>
+</main>
+<nav class="tabbar">
+  <a class="tab is-active"><i data-icon="home"></i><span>Home</span></a>
+  <a class="tab"><i data-icon="calendar"></i><span>Cal</span></a>
+  <a class="tab"><i data-icon="grid"></i><span>Work</span></a>
+  <a class="tab"><i data-icon="user"></i><span>Me</span></a>
+  <a class="tab"><i data-icon="plus"></i><span>New</span></a>
+</nav>

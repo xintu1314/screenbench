@@ -1,0 +1,60 @@
+<!-- title: 暖炉菜单 -->
+<div style="display:flex;flex-direction:column;flex:1;background:#f7c948">
+  <div style="padding:8px 18px 8px;display:flex;align-items:center;gap:10px">
+    <div style="flex:1;height:36px;border-radius:999px;background:#fff;padding:0 6px 0 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#9e8a7d">
+      <span>搜窑烤披萨、柚子拉面...</span>
+      <span style="width:26px;height:26px;border-radius:50%;background:#e85525;color:#fff;display:grid;place-items:center"><i data-icon="search" style="width:13px;height:13px"></i></span>
+    </div>
+    <button class="icon-btn" style="width:34px;height:34px;background:#fff;color:#e85525"><i data-icon="bag" style="width:16px;height:16px"></i></button>
+    <button class="icon-btn" style="width:34px;height:34px;background:#fff;color:#e85525"><i data-icon="bell" style="width:16px;height:16px"></i></button>
+  </div>
+
+  <div class="citrus-band">
+    <div class="citrus-cats">
+      <div class="citrus-cat is-active"><span class="c-ic"><i data-icon="flame" style="width:18px;height:18px"></i></span><span>窑烤</span></div>
+      <div class="citrus-cat"><span class="c-ic"><i data-icon="cup" style="width:18px;height:18px"></i></span><span>拉面</span></div>
+      <div class="citrus-cat"><span class="c-ic"><i data-icon="leaf" style="width:18px;height:18px"></i></span><span>鲜蔬</span></div>
+      <div class="citrus-cat"><span class="c-ic"><i data-icon="star" style="width:18px;height:18px"></i></span><span>甜品</span></div>
+      <div class="citrus-cat"><span class="c-ic"><i data-icon="sparkle" style="width:18px;height:18px"></i></span><span>果茶</span></div>
+    </div>
+  </div>
+
+  <div class="citrus-sheet">
+    <div class="spread" style="font-size:12px">
+      <span style="color:#9e8a7d">排序：<b style="color:#e85525">人气推荐</b></span>
+      <span style="width:26px;height:26px;border-radius:50%;background:#e85525;color:#fff;display:grid;place-items:center"><i data-icon="sliders" style="width:13px;height:13px"></i></span>
+    </div>
+
+    <div class="stack" style="--gap:8px">
+      <div class="img" style="--ar:16/10;border-radius:20px;background-image:url('/style-assets/citrus/pizza.jpg')"></div>
+      <div class="spread" style="align-items:baseline">
+        <div class="row" style="--gap:6px"><b style="font-size:16px">窑烤布拉塔酸种披萨</b><span style="padding:1px 7px;border-radius:999px;background:#e85525;color:#fff;font-size:10px;font-weight:700">4.9 ★</span></div>
+        <b style="font-size:16px;color:#e85525">¥68</b>
+      </div>
+      <span class="t-caption" style="font-size:11.5px;margin-top:-4px">48 小时低温发酵酸种饼底 · 新鲜水牛芝士与罗勒</span>
+    </div>
+
+    <div style="height:1px;background:var(--line)"></div>
+
+    <div class="stack" style="--gap:8px">
+      <div class="img" style="--ar:16/10;border-radius:20px;background-image:url('/style-assets/citrus/ramen.jpg')"></div>
+      <div class="spread" style="align-items:baseline">
+        <div class="row" style="--gap:6px"><b style="font-size:16px">黄金柚子松露鸡白汤面</b><span style="padding:1px 7px;border-radius:999px;background:#e85525;color:#fff;font-size:10px;font-weight:700">4.8 ★</span></div>
+        <b style="font-size:16px;color:#e85525">¥56</b>
+      </div>
+      <span class="t-caption" style="font-size:11.5px;margin-top:-4px">炙烤叉烧 · 溏心蛋 · 现刨黑松露与高知柚子皮</span>
+    </div>
+  </div>
+
+  <nav class="citrus-dock">
+    <a class="citrus-tab is-active"><i data-icon="home" style="width:19px;height:19px"></i></a>
+    <a class="citrus-tab"><i data-icon="flame" style="width:19px;height:19px"></i></a>
+    <a class="citrus-tab"><i data-icon="heart" style="width:19px;height:19px"></i></a>
+    <a class="citrus-tab"><i data-icon="bookmark" style="width:19px;height:19px"></i></a>
+    <a class="citrus-tab"><i data-icon="user" style="width:19px;height:19px"></i></a>
+  </nav>
+</div>
+<script>(()=>{
+  const cats=[...document.querySelectorAll('.citrus-cat')];
+  cats.forEach(c=>c.onclick=()=>{if(window.__abCommenting)return;cats.forEach(x=>x.classList.remove('is-active'));c.classList.add('is-active');});
+})()</script>

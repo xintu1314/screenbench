@@ -1,0 +1,43 @@
+<!-- title: 睡眠分析 -->
+<header class="appbar" style="background:transparent;color:#fff">
+  <div class="appbar-left"><button class="icon-btn" style="background:rgba(255,255,255,.16);color:#fff"><i data-icon="chevron-left"></i></button></div>
+  <div class="appbar-title" style="color:#fff">昨晚睡眠报告</div>
+  <div class="appbar-right"><span style="font-size:12px;color:#9cb5e6">11.20</span></div>
+</header>
+<main class="page" style="gap:16px">
+  <div class="glass-shell">
+    <div class="spread" style="padding:2px 8px;color:#fff">
+      <span style="font-size:12px">总睡眠时长</span>
+      <b class="t-num" style="font-size:16px">7h 48m</b>
+    </div>
+    <div class="glass-inner" style="gap:16px">
+      <div class="grid-3" style="text-align:center">
+        <div><b class="t-num" style="font-size:22px;color:#2f65f5">2h 14m</b><div class="t-caption">深度睡眠</div></div>
+        <div><b class="t-num" style="font-size:22px">1h 52m</b><div class="t-caption">快速眼动</div></div>
+        <div><b class="t-num" style="font-size:22px">54</b><div class="t-caption">静息心率</div></div>
+      </div>
+      <div class="stack" style="--gap:6px">
+        <div style="display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px">
+          <div style="width:16%;background:#94a3b8"></div>
+          <div style="width:30%;background:#2f65f5"></div>
+          <div style="width:24%;background:#7da5ff"></div>
+          <div style="width:18%;background:#2f65f5"></div>
+          <div style="width:12%;background:#cbd5e1"></div>
+        </div>
+        <div class="spread t-caption"><span>23:20 入睡</span><span>03:10 深睡峰值</span><span>07:08 醒来</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel stack" style="background:rgba(255,255,255,.72);backdrop-filter:blur(16px);--gap:10px">
+    <span class="list-title">AI 睡眠洞察</span>
+    <p class="t-caption" style="line-height:1.6">昨晚入睡耗时仅 9 分钟，比上周均值快 14 分钟。冰岛雨夜声景有效缩短了入睡潜伏期，建议今晚保持 23:15 前放下手机。</p>
+  </div>
+  <button class="voice-pill">向睡眠教练提问 ...</button>
+</main>
+<nav class="aurora-dock">
+  <button class="aurora-tab"><i data-icon="moon" style="width:17px;height:17px"></i><span>今晚</span></button>
+  <button class="aurora-tab"><i data-icon="sliders" style="width:17px;height:17px"></i><span>声景</span></button>
+  <button class="aurora-tab is-active"><i data-icon="star" style="width:17px;height:17px"></i><span>报告</span></button>
+  <button class="aurora-tab"><i data-icon="sun" style="width:17px;height:17px"></i><span>唤醒</span></button>
+</nav>

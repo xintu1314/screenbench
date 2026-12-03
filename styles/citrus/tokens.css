@@ -1,0 +1,111 @@
+/* Warm Citrus — 3-layer mango-gold + terracotta curved sheet + white dining canvas */
+:root {
+  --bg: #f7c948;
+  --surface: #ffffff;
+  --surface-2: #fff6e6;
+  --ink: #2c1e16;
+  --ink-2: #6b5446;
+  --muted: #9e8a7d;
+  --line: rgba(44, 30, 22, .08);
+  --accent: #e85525;
+  --accent-ink: #ffffff;
+  --accent-soft: #fdebe4;
+  --accent-text: #d44418;
+  --pad: 16px;
+  --card-pad: 14px;
+  --section-gap: 14px;
+  --radius: 22px;
+  --radius-btn: 999px;
+  --radius-chip: 999px;
+  --radius-input: 999px;
+  --card-border: 1px solid rgba(44, 30, 22, .07);
+  --font: 'Alibaba PuHuiTi 3.0', -apple-system, 'PingFang SC', sans-serif;
+  --font-display: 'Alibaba PuHuiTi 3.0', -apple-system, sans-serif;
+  --font-heading: 'Alibaba PuHuiTi 3.0', -apple-system, sans-serif;
+  --heading-weight: 800;
+  --display-weight: 800;
+  --title-size: 22px;
+  --heading-size: 16px;
+  --shadow: 0 10px 24px -14px rgba(140, 52, 16, .22);
+}
+
+.citrus-band {
+  background: #e85525;
+  border-radius: 28px 28px 0 0;
+  padding: 14px 12px 0;
+  margin-top: 6px;
+}
+.citrus-cats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  align-items: end;
+}
+.citrus-cat {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 8px 4px 12px; border-radius: 20px 20px 0 0;
+  color: rgba(255, 255, 255, .92); font-size: 10.5px; font-weight: 700; cursor: pointer;
+  transition: background .25s, color .25s;
+}
+.citrus-cat .c-ic {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #fff3da; color: #e85525;
+  display: grid; place-items: center;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.citrus-cat.is-active {
+  background: #ffffff; color: #e85525;
+}
+.citrus-cat.is-active .c-ic {
+  background: #f7c948; color: #2c1e16; transform: scale(1.06);
+}
+
+.citrus-sheet {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 28px 28px 0 0;
+  padding: 18px 18px 20px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.citrus-band + .citrus-sheet {
+  border-radius: 0;
+  margin-top: -1px;
+}
+
+.citrus-dock {
+  margin-top: auto;
+  background: #e85525;
+  border-radius: 24px 24px 0 0;
+  padding: 10px 18px 18px;
+  display: flex; align-items: center; justify-content: space-around;
+}
+.citrus-tab {
+  color: rgba(255, 255, 255, .68);
+  display: grid; place-items: center; width: 42px; height: 34px; border-radius: 12px;
+  transition: all .22s cubic-bezier(.34,1.56,.64,1);
+}
+.citrus-tab.is-active {
+  color: #ffffff; background: rgba(255, 255, 255, .18); transform: translateY(-2px);
+}
+
+.citrus-btn {
+  height: 44px; padding: 0 22px; border-radius: 999px;
+  background: #e85525; color: #fff; font-size: 14px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  box-shadow: 0 10px 20px -10px rgba(232, 85, 37, .65);
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.citrus-btn:active { transform: scale(.95); }
+.citrus-btn-soft {
+  height: 28px; padding: 0 12px; border-radius: 999px;
+  background: #fdebe4; color: #e85525; font-size: 11px; font-weight: 700;
+}
+
+/* Generic project skinning */
+.card, .panel { background: #ffffff; border: 1px solid rgba(44,30,22,.07); border-radius: 22px; }
+.btn-primary { background: #e85525; color: #ffffff; border-radius: 999px; }
+.quick-ic { background: #fff3da; color: #e85525; border-radius: 50%; }
+.chip.is-active { background: #e85525; color: #fff; border-color: #e85525; }
+.tabbar { background: #e85525; border-top: 0; border-radius: 24px 24px 0 0; }
+.tabbar .tab { color: rgba(255,255,255,.72); }
+.tabbar .tab.is-active { color: #ffffff; }

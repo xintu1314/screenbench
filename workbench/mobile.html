@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>ScreenBench 预览</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+  .track{display:flex;height:100svh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .s{flex:none;width:100vw;height:100svh;scroll-snap-align:start}
+  .s iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+  .meta{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 6px);transform:translateX(-50%);z-index:5;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-variant-numeric:tabular-nums;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;transition:opacity .4s}
+  .meta.is-hide{opacity:0}
+  .none{display:grid;place-items:center;height:100svh;color:#aaa;font-size:14px}
+</style>
+</head>
+<body>
+<div class="track" id="track"></div>
+<div class="meta" id="meta"></div>
+<script>
+  if (location.search.includes('t=')) {
+    try { history.replaceState({}, '', location.pathname); } catch (_) {}
+  }
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const track = document.getElementById('track'), meta = document.getElementById('meta');
+  let screens = [], hideTimer = 0;
+  async function load() {
+    const st = await (await fetch('/api/state')).json();
+    screens = Array.isArray(st.screens) ? st.screens : [];
+    const keep = track.scrollLeft;
+    track.innerHTML = screens.length
+      ? screens.map(s => `<section class="s"><iframe sandbox="allow-scripts" title="${esc(s.title)}" src="/screen/${encodeURIComponent(s.name)}?v=${Math.round(Number(s.mtime) || 0)}-${encodeURIComponent(st.style || '')}"></iframe></section>`).join('')
+      : '<div class="none">还没有页面</div>';
+    track.scrollLeft = keep;
+    update();
+  }
+  function update() {
+    if (!screens.length) return;
+    const i = Math.round(track.scrollLeft / innerWidth);
+    meta.textContent = `${i + 1} / ${screens.length} · ${screens[i]?.title || ''}`;
+    meta.classList.remove('is-hide');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => meta.classList.add('is-hide'), 1800);
+  }
+  track.addEventListener('scroll', update, { passive: true });
+  let t = 0;
+  new EventSource('/events').onmessage = () => { clearTimeout(t); t = setTimeout(load, 120); };
+  load();
+</script>
+</body>
+</html>

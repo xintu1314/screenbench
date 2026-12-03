@@ -1,0 +1,63 @@
+<!-- title: 素器商店 -->
+<header class="appbar" style="padding:4px 20px 0">
+  <div class="appbar-left"><button class="icon-btn"><i data-icon="menu"></i></button></div>
+  <div class="appbar-title" style="font-size:17px;font-weight:650;letter-spacing:.08em">素器 SUQI</div>
+  <div class="appbar-right"><button class="icon-btn" id="heraBag"><i data-icon="bag"></i><span class="badge" id="heraBadge">1</span></button></div>
+</header>
+<main class="page" style="gap:20px">
+  <div class="stack" style="--gap:4px">
+    <span class="t-caption">日常器物 · 秋季新作</span>
+    <h1 class="t-display" style="font-size:27px;line-height:1.22">手作温润器皿，<br>留住晨间仪式感。</h1>
+  </div>
+  <div class="hscroll" style="gap:8px">
+    <button class="chip is-active">全部</button><button class="chip">器皿</button><button class="chip">香氛</button><button class="chip">茶具</button><button class="chip">礼盒</button>
+  </div>
+  <div class="grid-2" style="gap:14px">
+    <div class="card">
+      <div class="img" style="--ar:1/1;background-image:url('/style-assets/hera/mug.jpg')"><button class="img-fav" style="background:rgba(255,255,255,.65)"><i data-icon="heart" class="is-fill"></i></button></div>
+      <div class="card-body"><span class="list-title">粗陶手冲杯</span><span class="t-caption">240ml · 景德镇手作</span><div class="spread" style="margin-top:4px"><span class="price">¥168</span><button class="add-btn"><i data-icon="plus"></i></button></div></div>
+    </div>
+    <div class="card">
+      <div class="img" style="--ar:1/1;background-image:url('/style-assets/hera/candle.jpg')"><button class="img-fav" style="background:rgba(255,255,255,.65)"><i data-icon="heart" class="is-fill"></i></button></div>
+      <div class="card-body"><span class="list-title">海盐霜玻香薰</span><span class="t-caption">180g · 大豆植物蜡</span><div class="spread" style="margin-top:4px"><span class="price">¥218</span><button class="add-btn"><i data-icon="plus"></i></button></div></div>
+    </div>
+    <div class="card">
+      <div class="img" style="--ar:1/1;background-image:url('/style-assets/hera/incense.jpg')"><button class="img-fav" style="background:rgba(255,255,255,.65)"><i data-icon="heart" class="is-fill"></i></button></div>
+      <div class="card-body"><span class="list-title">洞石线香座</span><span class="t-caption">天然洞石 · 含檀香锥</span><div class="spread" style="margin-top:4px"><span class="price">¥145</span><button class="add-btn"><i data-icon="plus"></i></button></div></div>
+    </div>
+    <div class="card" style="justify-content:center;align-items:center;padding:20px;text-align:center;gap:8px">
+      <span class="tag">礼盒装 −15%</span>
+      <b style="font-size:15px">定制你的器物礼盒</b>
+      <span class="t-caption" style="font-size:12px">任选 3 件赠手写贺卡</span>
+    </div>
+  </div>
+</main>
+<nav class="tabbar">
+  <a class="tab is-active"><i data-icon="home"></i><span>商店</span></a>
+  <a class="tab"><i data-icon="search"></i><span>发现</span></a>
+  <a class="tab"><i data-icon="bag"></i><span>购物袋</span></a>
+  <a class="tab"><i data-icon="user"></i><span>我的</span></a>
+</nav>
+<style>
+@keyframes hBagHop{0%{transform:scale(1)}35%{transform:scale(1.16) translateY(-3px)}100%{transform:scale(1)}}
+@keyframes hBadgePop{0%{transform:scale(1)}40%{transform:scale(1.42)}100%{transform:scale(1)}}
+.h-hop{animation:hBagHop .42s cubic-bezier(.34,1.56,.64,1)}
+.h-pop{animation:hBadgePop .38s cubic-bezier(.34,1.56,.64,1)}
+.add-btn{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.add-btn.is-added{transform:scale(1.15);background:#18a678!important;color:#fff!important}
+</style>
+<script>(()=>{
+  const bag=document.getElementById('heraBag'),badge=document.getElementById('heraBadge');
+  let n=1;
+  document.querySelectorAll('.add-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      if(window.__abCommenting)return;
+      n++;badge.textContent=n;
+      bag.classList.remove('h-hop');badge.classList.remove('h-pop');
+      void bag.offsetWidth;
+      bag.classList.add('h-hop');badge.classList.add('h-pop');
+      btn.classList.add('is-added');
+      setTimeout(()=>btn.classList.remove('is-added'),520);
+    };
+  });
+})()</script>

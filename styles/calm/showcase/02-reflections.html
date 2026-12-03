@@ -1,0 +1,60 @@
+<!-- title: 听友夜话 -->
+<header class="appbar" style="padding-top:4px">
+  <div class="appbar-left"><button class="icon-btn" style="background:rgba(255,255,255,.28);color:#fff;box-shadow:none"><i data-icon="search"></i></button></div>
+  <div class="appbar-title"></div>
+  <div class="appbar-right"><button class="icon-btn" style="background:rgba(255,255,255,.28);color:#fff;box-shadow:none"><i data-icon="bell"></i></button></div>
+</header>
+<main class="page" style="gap:20px;align-items:center">
+  <div class="stack t-center" style="--gap:4px">
+    <h1 class="t-display" style="font-size:28px;color:#fff">深夜电台卡片</h1>
+    <span class="t-caption" style="color:rgba(255,255,255,.88)">听见不同城市的睡前片刻</span>
+  </div>
+  <div style="position:relative;width:100%;margin-top:10px;padding-bottom:24px">
+    <div class="panel" style="position:absolute;inset:24px 18px 0;opacity:.55;transform:rotate(-3deg)"></div>
+    <div class="panel" style="position:absolute;inset:12px 10px 8px;opacity:.78;transform:rotate(2deg)"></div>
+    <div class="panel stack calm-deck-card" id="calmDeck" style="position:relative;z-index:2;padding:22px;gap:22px;transform:rotate(1.5deg)">
+      <div class="row">
+        <div class="avatar" style="--size:42px;background-image:url('/style-assets/calm/avatar-lena.jpg')"></div>
+        <div class="grow stack" style="--gap:1px"><span id="cdName" style="font-weight:600;font-size:15px">林知夏</span><span id="cdRole" class="t-caption" style="font-size:12px">声音采集师 · 杭州</span></div>
+        <button class="icon-btn calm-like" id="cdLike" style="width:34px;height:34px;background:#eef8fc;color:#62bee8;box-shadow:none"><i data-icon="heart" class="is-fill is-sm"></i></button>
+      </div>
+      <div class="stack t-center" style="--gap:12px;padding:18px 6px">
+        <h2 class="t-title" id="cdQ" style="font-size:24px;line-height:1.32">西湖边下完暴雨后的竹林风声，能让人瞬间安静。</h2>
+        <span class="t-caption" id="cdMeta">18 条共鸣 · 420 次收听 · 点击卡片切下一条</span>
+      </div>
+      <div class="row" style="justify-content:center;--gap:8px;flex-wrap:wrap">
+        <span class="tag" style="background:#f2f7f6;color:#556b65;height:28px;padding:0 12px">雨后竹林</span>
+        <span class="tag" style="background:#f2f7f6;color:#556b65;height:28px;padding:0 12px">白噪音</span>
+        <span class="tag" style="background:#f2f7f6;color:#556b65;height:28px;padding:0 12px">助眠</span>
+      </div>
+    </div>
+  </div>
+  <script>(()=>{
+    const card=document.getElementById('calmDeck'),like=document.getElementById('cdLike');
+    const qs=[
+      {n:'林知夏',r:'声音采集师 · 杭州',q:'西湖边下完暴雨后的竹林风声，能让人瞬间安静。',m:'18 条共鸣 · 420 次收听 · 点击卡片切下一条'},
+      {n:'陆沉',r:'独立播客主播 · 厦门',q:'凌晨一点的鼓浪屿海浪，混着远处隐约的渡轮汽笛。',m:'26 条共鸣 · 680 次收听 · 点击卡片切下一条'},
+      {n:'苏禾',r:'植物插画师 · 成都',q:'窗外细雨敲在芭蕉叶上，正好配完今天最后一页画稿。',m:'31 条共鸣 · 910 次收听 · 点击卡片切下一条'}
+    ];
+    let idx=0;
+    like.onclick=e=>{e.stopPropagation();like.classList.toggle('is-liked');};
+    card.onclick=()=>{
+      if(window.__abCommenting)return;
+      card.classList.add('is-fling');
+      setTimeout(()=>{
+        idx=(idx+1)%qs.length;const it=qs[idx];
+        document.getElementById('cdName').textContent=it.n;
+        document.getElementById('cdRole').textContent=it.r;
+        document.getElementById('cdQ').textContent=it.q;
+        document.getElementById('cdMeta').textContent=it.m;
+        card.classList.remove('is-fling');
+      },260);
+    };
+  })()</script>
+</main>
+<nav class="tabbar">
+  <a class="tab is-active"><i data-icon="compass"></i><span>发现</span></a>
+  <a class="tab"><i data-icon="heart"></i><span>收藏</span></a>
+  <a class="tab"><i data-icon="message"></i><span>夜话</span></a>
+  <a class="tab"><i data-icon="user"></i><span>我的</span></a>
+</nav>

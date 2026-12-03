@@ -1,0 +1,101 @@
+<!-- title: 今日行程 -->
+<main class="page" style="padding:6px 13px 10px;gap:14px">
+  <!-- Header: Back + Your day + Trip date menu -->
+  <div class="spread" style="padding:2px 2px">
+    <div class="row" style="gap:14px">
+      <button class="wl-icon-btn" type="button" aria-label="Back">
+        <img src="/style-assets/waylight/arrow-back.svg" width="14" height="12" alt="" style="width:14px;height:12px">
+      </button>
+      <h1 style="font-size:20px;font-weight:600;color:#202b3b;letter-spacing:-0.02em">Your day</h1>
+    </div>
+    <button class="wl-pill" type="button" style="height:40px;padding:0 13px;gap:8px">
+      <img src="/style-assets/waylight/date-cal.svg" width="15" height="15" alt="" style="width:15px;height:15px">
+      <span style="font-size:14px;font-weight:500">16 Nov</span>
+      <img src="/style-assets/waylight/chev-down.svg" width="10" height="6" alt="" style="width:10px;height:6px;margin-left:3px">
+    </button>
+  </div>
+
+  <!-- Lisbon rooftop misty cover card -->
+  <div style="position:relative;height:212px;border-radius:28px;overflow:hidden;box-shadow:0 16px 32px -18px rgba(32,43,59,0.28)">
+    <img src="/style-assets/waylight/lisbon-rooftop.png" alt="Lisbon rooftops" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(179,196,210,0.50) 0%,rgba(151,171,192,0.19) 50%,rgba(43,62,90,0.82) 100%)"></div>
+    <div style="position:absolute;left:24px;bottom:20px;display:flex;flex-direction:column;gap:3px">
+      <span style="font-size:27px;font-weight:600;letter-spacing:-0.6px;color:#f0f3fa;line-height:1.15">Lisbon</span>
+      <span style="font-size:15px;font-weight:400;color:#ebf1fa;opacity:0.94">4 saved stops</span>
+    </div>
+  </div>
+
+  <!-- 4-day interactive date selector -->
+  <div class="wl-dates">
+    <button class="wl-day is-active" type="button"><span>Mon</span><b>16</b></button>
+    <button class="wl-day" type="button"><span>Tue</span><b>17</b></button>
+    <button class="wl-day" type="button"><span>Wed</span><b>18</b></button>
+    <button class="wl-day" type="button"><span>Thu</span><b>19</b></button>
+  </div>
+
+  <!-- Four-stop timeline itinerary -->
+  <div class="wl-timeline" style="padding:2px 4px 0">
+    <div class="wl-stop">
+      <span class="wl-stop-dot">
+        <img src="/style-assets/waylight/stop-ring.svg" width="12" height="12" alt="" style="position:absolute;width:12px;height:12px">
+        <img src="/style-assets/waylight/stop-dot.svg" width="4" height="4" alt="" style="position:relative;width:4px;height:4px">
+      </span>
+      <span class="wl-stop-time">09:30</span>
+      <span class="wl-stop-ic"><img src="/style-assets/waylight/it-coffee.svg" width="19" height="18" alt="" style="width:19px;height:18px"></span>
+      <span class="wl-stop-name">Coffee in Graça</span>
+      <img src="/style-assets/waylight/chev-next.svg" width="6" height="10" alt="" style="width:6px;height:10px;opacity:0.75">
+    </div>
+
+    <div class="wl-stop">
+      <span class="wl-stop-dot">
+        <img src="/style-assets/waylight/stop-ring.svg" width="12" height="12" alt="" style="position:absolute;width:12px;height:12px">
+        <img src="/style-assets/waylight/stop-dot.svg" width="4" height="4" alt="" style="position:relative;width:4px;height:4px">
+      </span>
+      <span class="wl-stop-time">11:00</span>
+      <span class="wl-stop-ic"><img src="/style-assets/waylight/it-tram.svg" width="15" height="20" alt="" style="width:15px;height:20px"></span>
+      <span class="wl-stop-name">Tram 28 ride</span>
+      <img src="/style-assets/waylight/chev-next.svg" width="6" height="10" alt="" style="width:6px;height:10px;opacity:0.75">
+    </div>
+
+    <div class="wl-stop">
+      <span class="wl-stop-dot">
+        <img src="/style-assets/waylight/stop-ring.svg" width="12" height="12" alt="" style="position:absolute;width:12px;height:12px">
+        <img src="/style-assets/waylight/stop-dot.svg" width="4" height="4" alt="" style="position:relative;width:4px;height:4px">
+      </span>
+      <span class="wl-stop-time">13:15</span>
+      <span class="wl-stop-ic"><img src="/style-assets/waylight/it-food.svg" width="14" height="18" alt="" style="width:14px;height:18px"></span>
+      <span class="wl-stop-name">Lunch at the market</span>
+      <img src="/style-assets/waylight/chev-next.svg" width="6" height="10" alt="" style="width:6px;height:10px;opacity:0.75">
+    </div>
+
+    <div class="wl-stop">
+      <span class="wl-stop-dot">
+        <img src="/style-assets/waylight/stop-ring.svg" width="12" height="12" alt="" style="position:absolute;width:12px;height:12px">
+        <img src="/style-assets/waylight/stop-dot.svg" width="4" height="4" alt="" style="position:relative;width:4px;height:4px">
+      </span>
+      <span class="wl-stop-time">16:30</span>
+      <span class="wl-stop-ic"><img src="/style-assets/waylight/it-walk.svg" width="17" height="20" alt="" style="width:17px;height:20px"></span>
+      <span class="wl-stop-name">Alfama walk</span>
+      <img src="/style-assets/waylight/chev-next.svg" width="6" height="10" alt="" style="width:6px;height:10px;opacity:0.75">
+    </div>
+  </div>
+</main>
+
+<nav class="wl-dock">
+  <button class="wl-tab" type="button">
+    <img src="/style-assets/waylight/nav-pin.svg" width="15" height="17" alt="" style="width:15px;height:17px">
+    <span>Explore</span>
+  </button>
+  <button class="wl-tab is-active" type="button">
+    <img src="/style-assets/waylight/nav-cal.svg" width="18" height="18" alt="" style="width:18px;height:18px">
+    <span>Trips</span>
+  </button>
+  <button class="wl-tab" type="button">
+    <img src="/style-assets/waylight/nav-saved.svg" width="13" height="16" alt="" style="width:13px;height:16px">
+    <span>Saved</span>
+  </button>
+  <button class="wl-tab" type="button">
+    <img src="/style-assets/waylight/nav-person.svg" width="15" height="17" alt="" style="width:15px;height:17px">
+    <span>Profile</span>
+  </button>
+</nav>

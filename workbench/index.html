@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>42 套多屏 UI 风格库与 36 个微动效在线预览 — ScreenBench Studio</title>
+<meta name="description" content="在线交互预览 ScreenBench 42 套高定多屏 UI 风格（24 套免费 + 18 套商业 Pro）与 36 个微动效，一键复制 Design Tokens 与完整参考代码给 Claude Code、Cursor 与 Codex 1:1 复刻。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://screenbench.dev/studio/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='4' width='92' height='92' rx='18' fill='%23141414'/%3E%3Crect x='14' y='28' width='17' height='5' rx='1.8' fill='%23fff'/%3E%3Crect x='20' y='31' width='5' height='38' fill='%23fff'/%3E%3Crect x='14' y='67' width='17' height='5' rx='1.8' fill='%23fff'/%3E%3Crect x='38' y='26' width='48' height='13.5' fill='%23fff'/%3E%3Crect x='38' y='44' width='11.5' height='30' fill='%23fff'/%3E%3Crect x='53.5' y='44' width='32.5' height='30' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScreenBench">
+<meta property="og:title" content="ScreenBench Studio — 42 套多屏 UI 风格库与微动效工作台">
+<meta property="og:description" content="24 套免费 + 18 套商业 Pro 多屏设计规范，36 个实时微动效，一键复制给 Claude Code / Cursor / Codex 复刻。">
+<meta property="og:url" content="https://screenbench.dev/studio/">
+<meta property="og:image" content="https://cdn.screenbench.dev/pro-previews/stillwave/01-today.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://screenbench.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "UI 风格库与动效工作台", "item": "https://screenbench.dev/studio/" }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "ScreenBench Pro — 42 套多屏 UI 设计系统与微动效商业包",
+      "image": "https://cdn.screenbench.dev/pro-previews/stillwave/01-today.png?v=3",
+      "description": "解锁全部 18 套商业级多屏 UI 风格源码、36 个物理微动效与离线 CLI 资产包（支持 2 台个人设备）。",
+      "brand": { "@type": "Brand", "name": "ScreenBench" },
+      "offers": [
+        { "@type": "Offer", "priceCurrency": "CNY", "price": "99.00", "availability": "https://schema.org/InStock", "url": "https://screenbench.dev/studio/" },
+        { "@type": "Offer", "priceCurrency": "USD", "price": "14.90", "availability": "https://schema.org/InStock", "url": "https://screenbench.dev/studio/" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<aside class="sb-sidebar" id="sbSidebar" aria-label="主导航">
+  <div class="sb-side-head">
+    <a href="https://screenbench.dev" target="_blank" rel="noopener" class="brand-link" aria-label="回到 ScreenBench 首页">
+      <svg class="logo-svg" width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><rect class="logo-bg" x="4" y="4" width="92" height="92" rx="18"/><rect class="logo-fg" x="14" y="28" width="17" height="5" rx="1.8"/><rect class="logo-fg" x="20" y="31" width="5" height="38"/><rect class="logo-fg" x="14" y="67" width="17" height="5" rx="1.8"/><rect class="logo-fg" x="38" y="26" width="48" height="13.5"/><rect class="logo-fg" x="38" y="44" width="11.5" height="30"/><rect class="logo-fg" x="53.5" y="44" width='32.5' height="30"/></svg>
+      <b>ScreenBench</b>
+    </a>
+  </div>
+
+  <div class="sb-side-sec">
+    <div class="sb-side-k" id="sbNavSec1">设计系统</div>
+    <nav class="mode sb-nav-list" id="mode" role="group" aria-label="视图">
+      <button data-m="gallery" class="is-on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span class="nav-lbl">移动端 App</span></button>
+      <button data-m="watch"><svg viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6V3.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V6M9 18v2.5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V18M17.5 10h1.5v2.5h-1.5"/></svg><span class="nav-lbl">手表超小屏</span></button>
+      <button data-m="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M9 11h12"/></svg><span class="nav-lbl">SaaS 看板</span><em class="sb-nav-tag">NEW</em></button>
+      <button data-m="web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="nav-lbl">网站设计</span></button>
+      <button data-m="game"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="4"/><path d="M7.5 12h3M9 10.5v3"/><circle cx="15.5" cy="11" r=".8" fill="currentColor"/><circle cx="17.5" cy="13" r=".8" fill="currentColor"/></svg><span class="nav-lbl">游戏 UI</span></button>
+      <button data-m="datascreen"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20h8M12 17v3M6.5 13l3-3 2.5 2 4.5-4.5"/></svg><span class="nav-lbl">数据大屏</span></button>
+      <button data-m="motion"><svg viewBox="0 0 24 24"><path d="M5 12c2.5-6 5.5-6 7 0s4.5 6 7 0"/><circle cx="12" cy="12" r="2"/></svg><span class="nav-lbl">微动效</span></button>
+      <div class="sb-side-k sb-side-k-in" id="sbNavSecWork">工作流</div>
+      <button data-m="project"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span class="nav-lbl">我的项目</span></button>
+      <button data-m="system"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="nav-lbl">规范</span></button>
+      <button data-m="agent"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span class="nav-lbl">AI 接入</span></button>
+    </nav>
+  </div>
+
+  <div class="sb-side-sec">
+    <div class="sb-side-k" id="sbNavSec2">成品与笔记</div>
+    <div class="sb-nav-list">
+      <button class="sb-nav-item sites-nav-link" id="sitesNavBtn" type="button" data-m="sites" title="独立授权的可上线商业整站源码（不含在 Pro 买断内）">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>
+        <span class="nav-lbl">整站源码</span>
+        <em class="sb-nav-tag" id="sitesNavTag">独立授权</em>
+      </button>
+      <a class="sb-nav-item" href="/notes/" title="AI 设计学习笔记">
+        <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13l-4-2.5L11 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+        <span class="nav-lbl" id="notesNavLbl">设计笔记</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="sb-side-foot">
+    <button class="sb-pro-card" id="topBuyBtn" type="button">
+      <div class="sb-pro-top"><b>Pro 买断</b><span>¥99</span></div>
+      <div class="sb-pro-sub" id="sbProSub">含全部 UI 与动效 · 不含独立站</div>
+    </button>
+  </div>
+</aside>
+
+<header class="top">
+  <div class="center">
+    <nav class="cats" id="cats" aria-label="风格分类"></nav>
+    <div class="detail-bar" id="detailBar" hidden>
+      <button class="back-btn" id="backBtn">← 返回</button>
+      <span class="detail-name" id="detailName"></span>
+      <span class="detail-en" id="detailEn"></span>
+      <button class="proto-btn" id="protoBtn" type="button" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg><span>交互原型</span><em class="proto-pro-tag">PRO</em></button>
+      <button class="copy-ai-btn" id="copyStyleBtn" title="复制风格规范与参考源码">复制源码</button>
+      <button class="apply-btn" id="applyBtn">应用风格</button>
+    </div>
+    <div class="proj-bar" id="projBar" hidden>
+      <div class="proj-switch-wrap" id="projSwitchWrap">
+        <button class="proj-switch-btn" id="projSwitchBtn" type="button" aria-expanded="false" title="切换或新建本地项目">
+          <span class="proj-dot"></span>
+          <span class="proj-name" id="proj">—</span>
+          <span class="proj-cnt" id="projScreenCnt">0 屏</span>
+          <svg class="proj-chev" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <button class="proj-style" id="projStyleBtn" title="切换风格"></button>
+      <button class="proj-new-mini" id="projNewQuickBtn" type="button" title="新建项目">+ 新建</button>
+      <button class="proj-sync-btn" id="projCloudSyncBtn" type="button" title="将当前本地项目同步至官网个人云空间" hidden>☁️ 同步云端</button>
+      <button class="proj-share-btn" id="projShareBtn" type="button" title="复制在线多屏预览分享链接" hidden>🔗 分享链接</button>
+    </div>
+  </div>
+
+  <div class="tools">
+    <button class="update-pill" id="cliUpdateBtn" type="button" title="发现新版 CLI，点击一键升级" hidden>⬆ 升级</button>
+    <button class="lang-btn" id="langBtn" type="button" title="Switch EN / 中文" aria-label="Switch language">EN</button>
+    <button class="theme-toggle" id="themeBtn" title="切换浅色 / 暗色" aria-label="切换主题">
+      <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"/></svg>
+    </button>
+    <button class="tool" id="commentBtn" aria-pressed="false" title="批注模式（C）" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>批注
+    </button>
+    <button class="tool" id="qrBtn" aria-expanded="false" hidden>
+      <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>真机
+    </button>
+    <button class="tool" id="fbBtn" aria-expanded="false" hidden>反馈<span class="count" id="fbCount">0</span></button>
+    <div class="auth-wrap" id="authWrap">
+      <button class="auth-btn" id="authBtn" type="button">登录</button>
+      <div class="auth-menu" id="authMenu" hidden>
+        <div class="auth-menu-head">
+          <div class="auth-menu-row">
+            <b id="authMenuName">—</b>
+            <span class="auth-tier-pill" id="authMenuTier">FREE</span>
+          </div>
+          <span class="auth-menu-email" id="authMenuEmail">—</span>
+        </div>
+        <button type="button" id="authAgentSetupBtn"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span class="am-lbl">Agent 接入</span></button>
+        <button type="button" id="authUpgradeBtn"><svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><span class="am-lbl">升级 Pro</span></button>
+        <div class="auth-menu-sep" id="authDevSep"></div>
+        <button type="button" id="authSyncTokBtn" hidden><svg viewBox="0 0 24 24"><path d="M17.5 19H9a5 5 0 1 1 .9-9.9A6 6 0 0 1 21 12a4.5 4.5 0 0 1-3.5 7Z"/></svg><span class="am-lbl">云同步口令</span><svg class="am-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        <button type="button" id="authLicenseBtn" hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M18.5 4.5 21 7"/></svg><span class="am-lbl">CLI 激活命令</span><svg class="am-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        <div class="auth-menu-sep"></div>
+        <button type="button" id="authLogoutBtn" class="is-danger"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="am-lbl">退出登录</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="hint" id="hint" hidden>点击任意元素添加批注 · Esc 退出</div>
+
+<main class="stage" id="stage">
+  <!-- 1. 风格库 -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-head">
+      <div>
+        <h1>UI 设计系统</h1>
+        <p hidden></p>
+      </div>
+      <span class="gallery-count" id="galleryCount"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- 1.5 动效库 -->
+  <section class="gallery" id="motionSec" hidden>
+    <div class="gallery-head">
+      <div>
+        <h2 class="sec-h2">微交互动效</h2>
+        <p hidden></p>
+      </div>
+      <div class="mcats" id="mcats"></div>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+  </section>
+
+  <!-- 1.7 独立站源码 -->
+  <section class="gallery site-shelf" id="siteSec" hidden></section>
+
+  <!-- 1.75 宽屏多端品类（SaaS 看板 / 网站设计 / 游戏 UI / 数据大屏） -->
+  <section class="gallery wide-sec" id="wideSec" hidden></section>
+
+  <!-- 1.8 Agent 接入 -->
+  <section class="gallery agent-hub" id="agentSec" hidden>
+    <div class="gallery-head">
+      <div>
+        <h2 class="sec-h2" id="agTitle">接入 AI Agent</h2>
+        <p id="agSub" hidden></p>
+      </div>
+      <div class="ag-dir-box">
+        <label for="agDirInput" id="agDirLbl">目录</label>
+        <input id="agDirInput" type="text" value="./design" spellcheck="false" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="ag-quick-grid">
+      <div class="ag-qcard">
+        <div class="ag-qtop">
+          <span class="ag-pill">CLI</span>
+          <button class="ag-copy-btn" type="button" data-ag-copy="serve">复制</button>
+        </div>
+        <b id="agQuick1Title">本地工作台</b>
+        <p id="agQuick1Desc" hidden></p>
+        <pre class="ag-pre" id="agCmdServe">npm i -g screenbench && screenbench serve --dir ./design</pre>
+      </div>
+
+      <div class="ag-qcard is-gold">
+        <div class="ag-qtop">
+          <div class="ag-qbadges">
+            <span class="ag-pill is-gold">PRO</span>
+            <span class="ag-dev-quota" id="agDevQuota">限 2 台设备</span>
+          </div>
+          <div class="ag-qacts">
+            <button class="ag-copy-btn is-gold" type="button" data-ag-copy="activate" id="agActCopyBtn">🔒 解锁 Pro</button>
+          </div>
+        </div>
+        <b id="agQuick2Title">激活 18 套商业 Pro 风格</b>
+        <p id="agQuick2Desc" hidden></p>
+        <pre class="ag-pre is-locked" id="agCmdActivate">screenbench activate  [🔒 解锁后显示专属授权码]</pre>
+      </div>
+    </div>
+
+    <div class="ag-panel">
+      <div class="ag-panel-head">
+        <div>
+          <h3 id="agMcpTitle">1 · 挂载 MCP</h3>
+          <p id="agMcpDesc" hidden></p>
+        </div>
+        <div class="ag-tabs" id="agTabs" role="tablist">
+          <button type="button" class="is-on" data-agent="codex">Codex</button>
+          <button type="button" data-agent="claude">Claude Code</button>
+          <button type="button" data-agent="cursor">Cursor</button>
+          <button type="button" data-agent="windsurf">Windsurf</button>
+          <button type="button" data-agent="antigravity">Antigravity</button>
+        </div>
+      </div>
+
+      <div class="ag-panel-body" id="agAgentBody"></div>
+    </div>
+
+    <div class="ag-prompts-head">
+      <div>
+        <h3 id="agPromptTitle">2 · 生成指令</h3>
+        <p id="agPromptDesc" hidden></p>
+      </div>
+      <div class="ag-style-picker">
+        <span id="agStylePickLbl">风格</span>
+        <select id="agStyleSelect" aria-label="选择目标视觉风格"></select>
+      </div>
+    </div>
+
+    <div class="ag-prompt-grid">
+      <article class="ag-pcard">
+        <div class="ag-ptop">
+          <span class="ag-pbadge is-rec" id="agP1Badge">推荐</span>
+          <button class="ag-copy-btn" type="button" data-ag-prompt="flow">复制</button>
+        </div>
+        <h4 id="agP1Title">4 屏完整流程</h4>
+        <p id="agP1Sub" hidden></p>
+        <pre class="ag-prompt-pre" id="agPromptFlow"></pre>
+      </article>
+
+      <article class="ag-pcard">
+        <div class="ag-ptop">
+          <span class="ag-pbadge" id="agP2Badge">指定风格</span>
+          <button class="ag-copy-btn" type="button" data-ag-prompt="style">复制</button>
+        </div>
+        <h4 id="agP2Title">1:1 风格复刻</h4>
+        <p id="agP2Sub" hidden></p>
+        <pre class="ag-prompt-pre" id="agPromptStyle"></pre>
+      </article>
+
+      <article class="ag-pcard">
+        <div class="ag-ptop">
+          <span class="ag-pbadge" id="agP3Badge">批注精修</span>
+          <button class="ag-copy-btn" type="button" data-ag-prompt="feedback">复制</button>
+        </div>
+        <h4 id="agP3Title">处理元素批注</h4>
+        <p id="agP3Sub" hidden></p>
+        <pre class="ag-prompt-pre" id="agPromptFeedback"></pre>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. 多屏画布 -->
+  <div class="rail" id="rail" hidden></div>
+
+  <!-- 3. 私有规范与组件库 -->
+  <section class="system" id="system" hidden>
+    <div class="sys-head">
+      <div>
+        <p class="sec-h2">规范与组件</p>
+      </div>
+      <button class="apply-btn" id="saveRulesBtn">保存</button>
+    </div>
+
+    <div class="sys-editors">
+      <div class="sys-box">
+        <div class="sys-box-head"><b>设计规范</b><code>design/rules.md</code></div>
+        <textarea id="rulesInput" rows="7" placeholder="- 主色深森林绿，禁用高饱和荧光色&#10;- 价格一律使用等宽数字"></textarea>
+      </div>
+      <div class="sys-box">
+        <div class="sys-box-head"><b>品牌变量</b><code>design/tokens.css</code></div>
+        <textarea id="tokensInput" rows="7" class="mono" placeholder=":root {&#10;  --accent: #1b4d3e;&#10;  --radius: 20px;&#10;}"></textarea>
+      </div>
+    </div>
+
+    <div class="sys-comp-head">
+      <div>
+        <h2>组件库 <span class="sys-badge" id="compCount">0</span></h2>
+      </div>
+    </div>
+    <div class="comp-grid" id="compGrid"></div>
+  </section>
+
+  <section class="empty" id="empty" hidden>
+    <div class="empty-in">
+      <span class="t-eyebrow">READY</span>
+      <p class="sec-h2">开始你的第一屏</p>
+      <ol class="steps">
+        <li><b>连接 Agent</b>
+          <div class="code"><pre id="mcpCfg"></pre><button class="copy" id="copyCfg">复制</button></div>
+        </li>
+        <li><b>选择风格</b><span>从风格库选定一套视觉系统。</span></li>
+        <li><b>发送指令</b><span>“调用 get_design_context，生成 4 屏应用界面。”</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="sel-bar" id="selBar" hidden>
+  <span class="sel-count" id="selCount">已选 1 页</span>
+  <span class="cb-sep"></span>
+  <button type="button" class="sel-act is-primary" id="selCopyBtn">复制选中页面给 AI</button>
+  <button type="button" class="sel-act" id="selAllBtn">全选</button>
+  <button type="button" class="sel-act" id="selClearBtn">取消</button>
+</div>
+
+<div class="canvas-bar" id="canvasBar" hidden>
+  <span class="cb-tip" id="cbTip">拖拽平移 · ⌘/Ctrl + 滚轮缩放 · 双击手机可交互</span>
+  <button class="cb-btn" id="cbPrev" type="button" title="上一屏（←）" aria-label="上一屏">‹</button>
+  <div class="cb-chips" id="cbChips"></div>
+  <button class="cb-btn" id="cbNext" type="button" title="下一屏（→）" aria-label="下一屏">›</button>
+  <span class="cb-sep"></span>
+  <div class="cb-seg" id="cbLayout" role="group" aria-label="布局">
+    <button type="button" data-l="row" title="单行布局"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="5" height="12" rx="1.5"/><rect x="9.5" y="6" width="5" height="12" rx="1.5"/><rect x="16.5" y="6" width="5" height="12" rx="1.5"/></svg></button>
+    <button type="button" data-l="grid" title="网格布局"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></button>
+  </div>
+  <button class="cb-btn cb-fit" id="cbFit" type="button" title="适应全部（⇧1）"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="cbFitTxt">适应</span></button>
+  <span class="cb-sep"></span>
+  <div class="zoom cb-zoom" id="zoomWrap" role="group" aria-label="缩放">
+    <button id="zoomOut" aria-label="缩小" title="缩小（-）">−</button><button class="zoom-val" id="zoomVal" type="button" aria-haspopup="menu" title="缩放选项">70%</button><button id="zoomIn" aria-label="放大" title="放大（+）">+</button>
+    <div class="zoom-menu" id="zoomMenu" role="menu" hidden>
+      <button type="button" data-zm="fit"><span data-i18n-zm="fit">适应全部</span><kbd>⇧1</kbd></button>
+      <button type="button" data-zm="focus"><span data-i18n-zm="focus">适应当前屏</span><kbd>F</kbd></button>
+      <i></i>
+      <button type="button" data-zm="0.5"><span>50%</span></button>
+      <button type="button" data-zm="1"><span>100%</span><kbd>⇧0</kbd></button>
+      <button type="button" data-zm="2"><span>200%</span></button>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="反馈" hidden>
+  <div class="drawer-head">
+    <b>批注</b>
+    <div class="drawer-head-acts">
+      <button class="drawer-copy" id="fbCopyAll" type="button" title="把待处理批注整理成一段话，粘贴给 AI">复制给 Agent</button>
+      <button class="x" id="drawerClose" aria-label="关闭">×</button>
+    </div>
+  </div>
+  <div class="fb-tabs" id="fbTabs" role="tablist">
+    <button type="button" data-t="open" class="is-on"><span class="fb-tab-lbl">待处理</span> <em id="fbTabOpen">0</em></button>
+    <button type="button" data-t="done"><span class="fb-tab-lbl">已完成</span> <em id="fbTabDone">0</em></button>
+  </div>
+  <p class="drawer-tip"><q>调用 get_feedback 处理批注</q></p>
+  <ol class="fb-list" id="fbList"></ol>
+</aside>
+
+<div class="pop" id="qrPop" hidden>
+  <div class="qr" id="qr"></div>
+  <b>手机扫码预览</b>
+  <span>同一局域网</span>
+  <code id="lan"></code>
+</div>
+
+<div class="composer" id="composer" hidden>
+  <div class="composer-head">
+    <span class="composer-screen" id="cScreen"></span>
+    <button class="x composer-x" id="cClose" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="composer-chain" id="cChain"></div>
+  <textarea id="cText" rows="3" placeholder="输入修改意见…"></textarea>
+  <div class="composer-quick" id="cQuick"></div>
+  <div class="composer-actions">
+    <span class="kbd">Enter 保存 · Shift+Enter 换行</span>
+    <button id="cCancel" type="button">取消</button>
+    <button class="primary" id="cSend" type="button">保存</button>
+  </div>
+</div>
+
+<div class="pin-pop" id="pinPop" hidden>
+  <div class="pin-pop-head">
+    <span class="fb-id" id="ppId">1</span>
+    <span class="pin-pop-meta" id="ppMeta"></span>
+    <button class="x composer-x" id="ppClose" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="pin-pop-target" id="ppTarget"></div>
+  <div class="pin-pop-body" id="ppBody"></div>
+  <textarea class="fb-edit" id="ppEdit" rows="3" hidden></textarea>
+  <div class="pin-pop-acts" id="ppActs"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 商业 Pro 可交互原型播放器 -->
+<div class="modal-bg proto-bg" id="protoModal" hidden>
+  <div class="proto-shell" role="dialog" aria-label="商业版可交互原型">
+    <div class="proto-stage">
+      <div class="proto-tr-hud" id="protoTrHud" hidden></div>
+      <div class="proto-phone-wrap" id="protoPhoneWrap">
+        <div class="proto-bezel">
+          <div class="proto-viewport" id="protoViewport">
+            <div class="proto-screens" id="protoScreens"></div>
+            <div class="proto-hotspots" id="protoHotspots"></div>
+            <div class="proto-ripple" id="protoRipple" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="proto-side">
+      <div class="proto-side-head">
+        <div class="pro-badges">
+          <span class="pro-pill">PRO</span>
+          <span class="proto-live-badge" id="protoBadge">可交互原型</span>
+        </div>
+        <button class="pro-close" id="protoClose" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="proto-title-wrap">
+        <h2 id="protoTitle">—</h2>
+        <p id="protoSub">点击手机画面中的按钮、卡片或底栏，体验原生级物理转场与手势交互。</p>
+      </div>
+      <div class="proto-tr-bar" id="protoTrBar" role="group" aria-label="转场动效">
+        <button type="button" class="proto-tr-pill is-on" data-tr="auto">智能转场</button>
+        <button type="button" class="proto-tr-pill" data-tr="push">右滑推入</button>
+        <button type="button" class="proto-tr-pill" data-tr="zoom">缩放展开</button>
+        <button type="button" class="proto-tr-pill" data-tr="sheet">底部抽屉</button>
+        <button type="button" class="proto-tr-pill" data-tr="flip">3D 翻转</button>
+        <button type="button" class="proto-tr-pill" data-tr="fade">淡入淡出</button>
+      </div>
+      <div class="proto-steps" id="protoSteps"></div>
+      <div class="proto-controls">
+        <button type="button" class="proto-ctl-btn is-primary" id="protoAutoBtn">▶ 自动演示</button>
+        <button type="button" class="proto-ctl-btn" id="protoHintBtn" aria-pressed="false">显示热区</button>
+        <button type="button" class="proto-ctl-btn" id="protoResetBtn">↺ 重置</button>
+      </div>
+      <div class="proto-tip" id="protoTip">提示：支持从屏幕左侧向右滑动返回 · 点击空白处高亮热区 · 键盘 ← / → 切屏</div>
+      <div class="proto-foot">
+        <button type="button" class="proto-cta" id="protoCopyBtn">🔒 解锁 Pro 复刻完整交互源码</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ScreenBench Pro -->
+<div class="modal-bg" id="proModal" hidden>
+  <div class="modal pro-modal" role="dialog" aria-label="ScreenBench Pro">
+    <div class="pro-head">
+      <div class="pro-badges">
+        <span class="pro-pill">PRO</span>
+        <span class="pro-launch-tag" id="proLaunchTag">首发 5 折</span>
+      </div>
+      <button class="pro-close" id="proClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-ttl" id="proTitle">解锁全部商业资产</p>
+    <p class="pro-sub" id="proSub" hidden></p>
+    <div class="pro-price-box">
+      <div class="pro-price-main">
+        <div class="pro-price-line">
+          <b id="proPriceNow">¥99</b>
+          <s class="pro-price-orig" id="proPriceOrig">¥199</s>
+        </div>
+        <span id="proPriceDesc">一次买断 · 终身更新</span>
+      </div>
+    </div>
+    <ul class="pro-perks" id="proPerks">
+      <li>✓ 44 套多屏设计系统（含 20 套商业 Pro）</li>
+      <li>✓ 36 个原生微交互动效</li>
+      <li>✓ 20 个云端项目空间与在线分享</li>
+      <li>✓ 2 台设备本地 CLI / MCP 离线激活</li>
+    </ul>
+    <p class="pro-scope-note" id="proScopeNote">注：Pro 买断包含全部 UI 风格、微动效与后续更新，不包含按套单独授权的「整站源码」。</p>
+    <div class="pro-pay-row">
+      <button class="pro-pay-btn is-primary" id="proBuyCn" type="button">微信支付 · ¥99</button>
+      <button class="pro-pay-btn" id="proBuyGlobal" type="button">PayPal · $14.9</button>
+    </div>
+    <div class="wx-qr-box" id="wxQrBox" hidden>
+      <img class="wx-qr-img" id="wxQrImg" alt="微信支付二维码" width="168" height="168">
+      <div class="wx-qr-meta">
+        <b id="wxQrTitle">微信扫码 ¥99.00</b>
+        <span id="wxQrDesc">付款后自动开通</span>
+        <span class="wx-qr-ord" id="wxQrOrd"></span>
+      </div>
+    </div>
+    <div class="pro-pay-notice" id="proPayNotice" hidden></div>
+    <div class="auth-divider" id="proKeyDivider">兑换授权码</div>
+    <div class="pro-key-row">
+      <input id="proKeyInput" type="password" placeholder="粘贴专属授权码" autocomplete="off" spellcheck="false">
+      <button id="proUnlockBtn" type="button">激活</button>
+    </div>
+    <div class="pro-key-hint" id="proKeyHint" hidden></div>
+  </div>
+</div>
+
+<!-- 登录弹窗 -->
+<div class="modal-bg" id="authModal" hidden>
+  <div class="modal auth-modal" role="dialog" aria-label="登录 ScreenBench">
+    <div class="pro-head">
+      <span class="pro-pill">ACCOUNT</span>
+      <button class="pro-close" id="authClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-ttl" id="authModalTitle">登录 ScreenBench</p>
+    <p class="pro-sub" id="authModalSub" hidden></p>
+
+    <div class="oauth-stack">
+      <button class="oauth-btn" id="googleLoginBtn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.27v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.8.14-1.57.38-2.29V6.61H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4.01-3.1Z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.61l4.01 3.1C6.23 6.86 8.88 4.75 12 4.75Z"/></svg>
+        <span>Continue with Google</span>
+      </button>
+      <button class="oauth-btn" id="githubLoginBtn" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.58.11.79-.25.79-.56v-2.16c-3.21.7-3.89-1.36-3.89-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.28 5.7.42.36.79 1.06.79 2.14v3.18c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span>Continue with GitHub</span>
+      </button>
+    </div>
+
+    <div class="auth-divider"><span>或邮箱免密链接</span></div>
+
+    <form class="auth-email-row" id="emailLoginForm">
+      <input id="authEmailInput" type="email" required placeholder="name@example.com" autocomplete="email">
+      <button type="submit" id="emailLoginBtn">发送链接</button>
+    </form>
+
+    <div class="auth-msg" id="authMsg" hidden></div>
+  </div>
+</div>
+
+<!-- 连接本地 MCP -->
+<div class="modal-bg" id="mcpModal" hidden>
+  <div class="modal mcp-modal" role="dialog" aria-label="连接本地 MCP 工作台">
+    <div class="pro-head">
+      <span class="pro-pill">LOCAL MCP</span>
+      <button class="pro-close" id="mcpClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-ttl" id="mcpModalTitle">应用到本地项目</p>
+    <p class="pro-sub" id="mcpModalSub" hidden></p>
+    <div class="mcp-step">
+      <div class="mcp-step-head">
+        <b id="mcpStep1Lbl">1 · 安装接入</b>
+        <button class="mcp-copy-mini" id="mcpCopyCfgBtn" type="button">复制</button>
+      </div>
+      <pre id="mcpModalCfg">npm i -g screenbench && screenbench setup --dir ./design</pre>
+    </div>
+    <div class="mcp-step">
+      <div class="mcp-step-head">
+        <b id="mcpStep2Lbl">2 · 发送指令</b>
+        <button class="mcp-copy-mini is-primary" id="mcpCopyPromptBtn" type="button">复制</button>
+      </div>
+      <pre id="mcpModalPrompt">请将 ScreenBench 风格切换为 calm，调用 get_design_context 读取设计规范后开始为我的项目生成页面。</pre>
+    </div>
+    <div class="pro-key-hint"><button type="button" id="mcpOpenHubBtn" style="text-decoration:underline;font-weight:700;color:#111113">更多 Agent 配置 →</button></div>
+  </div>
+</div>
+
+<div class="pop proj-pop" id="projPop" hidden>
+  <div class="proj-pop-head">
+    <b id="projPopTitle">项目</b>
+    <button type="button" class="proj-pop-add" id="projPopNewBtn">+ 新建</button>
+  </div>
+  <div class="proj-list" id="projList"></div>
+  <div class="proj-pop-foot">
+    <span id="projPopDir" class="proj-dir-txt"></span>
+    <button type="button" class="proj-rename-btn" id="projRenameBtn">重命名</button>
+  </div>
+</div>
+
+<!-- 新建项目弹窗 -->
+<div class="modal-bg" id="newProjModal" hidden>
+  <div class="modal mcp-modal" role="dialog" aria-label="新建项目">
+    <div class="pro-head">
+      <span class="pro-pill">WORKSPACE</span>
+      <button class="pro-close" id="newProjClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-ttl" id="newProjTitle">新建项目</p>
+    <p class="pro-sub" id="newProjSub" hidden></p>
+    <form id="newProjForm" class="np-form">
+      <label class="np-field">
+        <span>名称</span>
+        <input id="npNameInput" type="text" required placeholder="例如：雾白茶室" autocomplete="off">
+      </label>
+      <label class="np-field">
+        <span>初始风格</span>
+        <select id="npStyleSelect"></select>
+      </label>
+      <label class="np-field">
+        <span>目录路径（选填）</span>
+        <input id="npDirInput" type="text" placeholder="默认 ~/.appbench/projects/" spellcheck="false" autocomplete="off">
+      </label>
+      <div class="np-actions">
+        <button type="button" class="np-cancel" id="npCancelBtn">取消</button>
+        <button type="submit" class="np-submit" id="npSubmitBtn">创建 →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 连接官网云空间弹窗（免费版 1 个项目 / Pro 版 20 个项目） -->
+<div class="modal-bg" id="cloudAuthModal" hidden>
+  <div class="modal mcp-modal" role="dialog" aria-label="连接官网云空间">
+    <div class="pro-head">
+      <span class="pro-pill">CLOUD SYNC</span>
+      <button class="pro-close" id="cloudAuthClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-ttl" id="cloudAuthTitle">连接官网个人云空间</p>
+    <div class="mcp-step">
+      <div class="mcp-step-head">
+        <b id="cloudStep1Lbl">1 · 登录官网获取同步口令（免费版支持 1 个项目）</b>
+        <button class="mcp-copy-mini" id="cloudOpenWebBtn" type="button">打开官网 ↗</button>
+      </div>
+      <pre id="cloudAuthGuide">登录 https://screenbench.dev/studio/#project 点击「复制云同步口令」</pre>
+    </div>
+    <form id="cloudAuthForm" class="np-form" style="margin-top:12px">
+      <label class="np-field">
+        <span id="cloudStep2Lbl">2 · 粘贴云同步口令（SBSYNC-...）</span>
+        <input id="cloudTokenInput" type="password" required placeholder="粘贴 SBSYNC-... 口令（或 Pro 授权码）" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="np-actions">
+        <button type="button" class="np-cancel" id="cloudAuthCancelBtn">取消</button>
+        <button type="submit" class="np-submit" id="cloudAuthSubmitBtn">绑定并立即同步 →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+{
+  "name": "screenbench",
+  "version": "0.2.5",
+  "description": "Mobile UI style library & MCP visual design workbench for AI coding agents (Claude Code, Cursor, Codex, Antigravity).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://screenbench.dev",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "mcp-apps",
+    "ui-design",
+    "mobile-ui",
+    "design-system",
+    "ai-agent",
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity"
+  ],
+  "bin": {
+    "screenbench": "bin/appbench.js",
+    "appbench": "bin/appbench.js"
+  },
+  "files": [
+    "bin/",
+    "src/activate-pro.js",
+    "src/cdn.js",
+    "src/cloud-sync.js",
+    "src/icons.js",
+    "src/mcp.js",
+    "src/motions.js",
+    "src/project.js",
+    "src/render.js",
+    "src/server.js",
+    "src/setup.js",
+    "src/postinstall.js",
+    "src/updater.js",
+    "workbench/",
+    "docs/components.md",
+    "docs/rules.md",
+    "dist-mcp-app/",
+    "previews-free/",
+    "styles/_base.css",
+    "styles/calm/",
+    "styles/waylight/",
+    "styles/hera/",
+    "styles/bento/",
+    "styles/studio/",
+    "styles/receipt/",
+    "styles/editorial/",
+    "styles/soft/",
+    "styles/matcha/",
+    "styles/paper/",
+    "styles/aurora/",
+    "styles/optics/",
+    "styles/porcelain/",
+    "styles/doodle/",
+    "styles/fintech/",
+    "styles/pastelblock/",
+    "styles/neumorph/",
+    "styles/volt/",
+    "styles/pureai/",
+    "styles/gamify/",
+    "styles/citrus/",
+    "styles/crystal/",
+    "styles/sunny/",
+    "styles/limeclub/"
+  ],
+  "scripts": {
+    "serve": "node bin/appbench.js serve",
+    "mcp": "node bin/appbench.js mcp",
+    "build-mcp-app": "node src/mcp-app/build.js",
+    "postinstall": "node src/postinstall.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "qrcode": "1.5.4",
+    "zod": "4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xintu1314/screenbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xintu1314/screenbench/issues"
+  }
+}

@@ -1,0 +1,32 @@
+<!-- title: 确认订单 -->
+<header class="appbar">
+  <div class="appbar-left"><button class="icon-btn"><i data-icon="chevron-left"></i></button></div>
+  <div class="appbar-title">确认订单</div>
+  <div class="appbar-right"></div>
+</header>
+<main class="page" style="gap:16px">
+  <div class="segmented"><button class="is-active">到店自取</button><button>外送</button></div>
+  <div class="panel row">
+    <span class="quick-ic" style="width:42px;height:42px;flex:none"><i data-icon="map-pin"></i></span>
+    <div class="grow stack" style="--gap:2px"><span class="list-title">山野咖啡 · 梧桐店</span><span class="t-caption">徐汇区武康路 128 号 · 预计 12 分钟可取</span></div>
+    <i data-icon="chevron-right" class="t-muted"></i>
+  </div>
+  <div class="panel is-list">
+    <div class="list">
+      <div class="list-item"><div class="thumb" style="--size:54px;background-image:url('/style-assets/matcha/coconut-latte.jpg')"></div><div class="list-main"><span class="list-title">生椰拿铁</span><span class="list-sub">大杯 · 少冰 · 加浓缩</span></div><div class="list-trail stack" style="--gap:0;align-items:flex-end"><span class="price"><small>¥</small>26</span><span>×1</span></div></div>
+      <div class="list-item"><div class="thumb" style="--size:54px;background-image:url('/style-assets/matcha/croissant.jpg')"></div><div class="list-main"><span class="list-title">脏脏可颂</span><span class="list-sub">现烤加热</span></div><div class="list-trail stack" style="--gap:0;align-items:flex-end"><span class="price"><small>¥</small>16</span><span>×1</span></div></div>
+    </div>
+  </div>
+  <div class="panel stack" style="--gap:10px">
+    <div class="spread"><span class="t-caption">商品小计</span><span class="price"><small>¥</small>42</span></div>
+    <div class="spread"><span class="t-caption">会员 9 折</span><span class="price t-accent">−<small>¥</small>4.2</span></div>
+    <div class="spread"><span class="t-caption">优惠券</span><span class="link">1 张可用</span></div>
+    <div class="divider"></div>
+    <div class="spread"><span class="t-label">合计</span><span class="price is-lg"><small>¥</small>37.8</span></div>
+  </div>
+  <label class="input"><i data-icon="edit"></i><input placeholder="备注：少糖、不要吸管…"></label>
+</main>
+<div class="bottom-bar">
+  <div class="grow stack" style="--gap:0"><span class="t-caption">共 2 件</span><span class="price is-lg"><small>¥</small>37.8</span></div>
+  <button class="btn btn-primary">提交订单</button>
+</div>

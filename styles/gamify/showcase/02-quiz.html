@@ -1,0 +1,37 @@
+<!-- title: 风味盲测题 -->
+<header class="appbar" style="padding:6px 14px 0">
+  <div class="appbar-left"><button class="icon-btn" style="background:#fff;border:2px solid #e6e2da"><i data-icon="arrow-left"></i></button></div>
+  <div class="grow" style="padding:0 10px">
+    <div style="height:10px;border-radius:999px;background:#e6e2da;overflow:hidden"><div style="width:66%;height:100%;border-radius:999px;background:#ff6b2c"></div></div>
+  </div>
+  <div class="appbar-right"><span class="bean-pill" style="height:28px;font-size:11.5px;color:#d84e14">2 / 3</span></div>
+</header>
+<main class="page" style="gap:14px;padding:12px 16px 20px">
+  <div class="panel stack" style="padding:18px;--gap:10px;text-align:center;align-items:center">
+    <span class="tag" style="background:#fff0e8;color:#d84e14;font-weight:800">风味听诊 · 单选题</span>
+    <img src="/style-assets/gamify/kettle-3d.png" alt="盲测杯" style="width:94px;height:94px;object-fit:contain">
+    <h1 style="font-size:20px;font-weight:900;line-height:1.3">埃塞俄比亚 · 耶加雪菲水洗<br>最典型的前段风味是？</h1>
+  </div>
+
+  <div class="stack" id="qOpts" style="--gap:10px">
+    <button class="quiz-opt" data-ok="1"><span style="width:26px;height:26px;border-radius:8px;background:#f2f0eb;display:grid;place-items:center;font-size:12px">A</span><span>茉莉白花与明亮柑橘酸</span></button>
+    <button class="quiz-opt" data-ok="0"><span style="width:26px;height:26px;border-radius:8px;background:#f2f0eb;display:grid;place-items:center;font-size:12px">B</span><span>浓郁烟熏与松木草本</span></button>
+    <button class="quiz-opt" data-ok="0"><span style="width:26px;height:26px;border-radius:8px;background:#f2f0eb;display:grid;place-items:center;font-size:12px">C</span><span>厚重焦糖与黑巧苦韵</span></button>
+  </div>
+
+  <div id="qMsg" style="text-align:center;font-size:13px;font-weight:700;color:#989085;min-height:20px">点击选项测试你的味觉判断</div>
+  <button class="bean-btn is-orange" style="margin-top:auto">提交盲测结果</button>
+  <script>(()=>{
+    const opts=[...document.querySelectorAll('#qOpts .quiz-opt')],msg=document.getElementById('qMsg');
+    opts.forEach(o=>{
+      o.onclick=()=>{
+        if(window.__abCommenting)return;
+        opts.forEach(x=>x.classList.remove('is-right','is-wrong'));
+        const ok=o.dataset.ok==='1';
+        o.classList.add(ok?'is-right':'is-wrong');
+        msg.style.color=ok?'#0e8a5d':'#d84e14';
+        msg.textContent=ok?'✓ 答对啦！水洗耶加以白花与柑橘调闻名 (+30 豆)':'再想想～浅烘水洗豆通常偏向花果酸质';
+      };
+    });
+  })()</script>
+</main>

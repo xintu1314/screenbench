@@ -1,0 +1,72 @@
+/* Sunny IP Deal — Vibrant lemon-yellow wash + 3D Shiba IP + 5x2 icon grid + deal cards */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #fff7cf;
+  --ink: #1e1b18;
+  --ink-2: #635c54;
+  --muted: #999187;
+  --line: rgba(30, 27, 24, .07);
+  --accent: #ff6a26;
+  --accent-ink: #ffffff;
+  --accent-soft: #fff0e5;
+  --accent-text: #e05012;
+  --pad: 14px;
+  --card-pad: 12px;
+  --section-gap: 12px;
+  --radius: 18px;
+  --radius-btn: 999px;
+  --radius-chip: 999px;
+  --radius-input: 999px;
+  --card-border: 1px solid rgba(30, 27, 24, .06);
+  --font: 'Alibaba PuHuiTi 3.0', -apple-system, 'PingFang SC', sans-serif;
+  --font-display: 'Alibaba PuHuiTi 3.0', sans-serif;
+  --font-heading: 'Alibaba PuHuiTi 3.0', sans-serif;
+  --heading-weight: 800;
+  --display-weight: 900;
+  --title-size: 22px;
+  --heading-size: 16px;
+  --shadow: 0 8px 20px -14px rgba(30, 27, 24, .14);
+}
+
+.sun-bg {
+  flex: 1;
+  min-height: 100%;
+  background: linear-gradient(180deg, #ffe338 0%, #ffef85 16%, #fffbe6 28%, #f7f7f5 42%, #f7f7f5 100%);
+  display: flex; flex-direction: column;
+}
+.sun-search {
+  height: 38px; border-radius: 999px; background: #fff; padding: 0 4px 0 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 6px 16px -10px rgba(160, 120, 0, .28);
+}
+.sun-search-btn {
+  height: 30px; padding: 0 14px; border-radius: 999px;
+  background: #ffe338; color: #1e1b18; font-size: 12px; font-weight: 800;
+}
+.sun-grid-5 {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 4px;
+  background: #fff; border-radius: 18px; padding: 12px 6px;
+  box-shadow: var(--shadow); text-align: center;
+}
+.sun-ic {
+  width: 36px; height: 36px; border-radius: 13px; margin: 0 auto 4px;
+  display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 900;
+}
+.sun-grid-5 span { font-size: 10px; font-weight: 600; color: #3a352f; display: block; }
+.sun-ribbon {
+  display: inline-block; padding: 8px 24px; border-radius: 999px;
+  background: linear-gradient(135deg, #ff7a29, #ff5416); color: #fff;
+  font-family: var(--font-display); font-size: 22px; font-weight: 900; letter-spacing: .04em;
+  transform: rotate(-2deg); box-shadow: 0 12px 24px -10px rgba(255, 84, 22, .65);
+}
+
+/* Generic project skinning */
+.card, .panel { background: #ffffff; border-radius: 18px; border: 1px solid rgba(30,27,24,.06); box-shadow: var(--shadow); }
+.btn-primary { background: #ff6a26; color: #fff; border-radius: 999px; font-weight: 800; }
+.quick-ic { background: #fff7cf; color: #ff6a26; border-radius: 13px; }
+.chip.is-active { background: #1e1b18; color: #ffe338; border-color: #1e1b18; }
+.tabbar { background: #ffffff; border-top: 1px solid rgba(30,27,24,.07); }
+
+@keyframes sunHop { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-7px) rotate(2deg)} }
+img[src*="shiba-3d.png"] { animation: sunHop 2.6s ease-in-out infinite; }

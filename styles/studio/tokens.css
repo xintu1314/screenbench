@@ -1,0 +1,46 @@
+:root{
+  --bg:#f5f5f7;--surface:#ffffff;--surface-2:#ebebef;--ink:#111113;--muted:#7c7c84;
+  --line:rgba(17,17,19,.07);--line-style:solid;
+  --accent:#111113;--accent-ink:#ffffff;--accent-text:#111113;
+  --cart-bg:#111113;--cart-ink:#ffffff;
+  --tab-active:#111113;--tabbar-bg:rgba(255,255,255,.88);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;
+  --font-display:var(--font);--font-heading:var(--font);--font-price:var(--font);
+  --display-weight:650;--display-size:28px;--title-size:22px;--display-tracking:-.025em;--display-case:none;
+  --heading-weight:600;--heading-size:16px;--heading-tracking:-.01em;--heading-case:none;
+  --label-weight:500;--label-tracking:.01em;--label-case:none;
+  --strong-weight:600;--price-weight:650;
+  --radius:22px;--card-border:1px solid rgba(17,17,19,.04);
+  --shadow:0 2px 10px rgba(0,0,0,.035),0 1px 2px rgba(0,0,0,.02);
+  --shadow-sm:0 2px 8px rgba(0,0,0,.05);
+  --shadow-lg:0 12px 28px -8px rgba(0,0,0,.18);
+  --card-pad:15px;--pad:16px;--section-gap:22px;
+  --ph-1:linear-gradient(150deg,#e4e4e8,#d2d2d8);--ph-2:linear-gradient(150deg,#ececf0,#dadae0);
+  --ph-3:linear-gradient(150deg,#e0e0e5,#cccdd4);--ph-4:linear-gradient(150deg,#eeeef2,#dcdce2);
+  --img-radius:16px;--thumb-radius:14px;--opt-radius:16px;--opt-active-bg:#111113;--quick-radius:16px;
+  --btn-h:48px;--btn-radius:999px;--btn-line:#d4d4dc;--btn-bg:#ffffff;--btn-size:14px;--btn-weight:600;--btn-tracking:0;--btn-case:none;
+  --chip-radius:999px;--chip-line:rgba(17,17,19,.06);--chip-bg:#ffffff;--chip-active-bg:#111113;--chip-active-ink:#ffffff;
+  --seg-radius:999px;--input-radius:16px;--input-line:#d4d4dc;--input-bg:#ffffff;
+  --badge-bg:#111113;--badge-ink:#ffffff;--tag-radius:999px;--tag-border:0;--tag-bg:#ebebef;--tag-ink:#111113;
+  --sheet-radius:26px;--fab-radius:50%;--check-radius:50%;
+  --icon-stroke:1.7;
+}
+/* 招牌：极简轻白（复刻图 4 Sofia）— 冷浅灰底 + 纯白轻卡 + 虚线输入框/按钮 + 黑白强对比分段 + 磨砂白悬浮底栏 */
+.screen:has(.tabbar){padding-bottom:106px}
+.screen:has(.cart-bar){padding-bottom:170px}
+.icon-btn{background:#ffffff;box-shadow:var(--shadow-sm)}
+.quick-ic{background:#ffffff;box-shadow:var(--shadow-sm);color:#111113}
+.segmented{background:#ffffff;padding:4px;box-shadow:var(--shadow-sm)}
+.segmented>.is-active{background:#111113;color:#ffffff;box-shadow:none}
+.input{border-style:dashed;background:rgba(255,255,255,.7)}
+.opt-card{border:1px solid rgba(17,17,19,.06);box-shadow:var(--shadow-sm)}
+.opt-card.is-active{background:#111113;border-color:#111113;color:#fff}
+.opt-card.is-active b,.opt-card.is-active span{color:#fff}
+.cart-bar{bottom:94px;background:#111113;color:#fff}
+.cart-bar .cart-cta{background:#ffffff;color:#111113}
+/* 悬浮磨砂白胶囊底栏（复刻图 4 底部） */
+.tabbar{left:16px;right:16px;bottom:18px;padding:6px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.88);box-shadow:0 12px 32px -8px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.04)}
+.tab{height:44px;border-radius:999px;justify-content:center;color:#7c7c84}
+.tab span{display:none}
+.tab.is-active{background:#ececef;color:#111113}
+.tab .icon{width:21px;height:21px}
