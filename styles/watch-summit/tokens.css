@@ -1,0 +1,268 @@
+:root {
+  --ws-bg: #f3f4f6;
+  --ws-card: #ffffff;
+  --ws-ink: #15171a;
+  --ws-muted: #6c727f;
+  --ws-orange: #f96b14;
+  --ws-red: #e53935;
+  --ws-line: rgba(21, 23, 26, 0.08);
+  --ws-sans: -apple-system, BlinkMacSystemFont, "SF Compact Display", "PingFang SC", "Inter", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.ws-watch {
+  width: 410px;
+  height: 502px;
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--ws-bg);
+  color: var(--ws-ink);
+  font-family: var(--ws-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.ws-watch.is-dusk {
+  background: linear-gradient(180deg, #686b86 0%, #8f6b74 44%, #a84e38 82%, #7d2c1f 100%);
+  color: #ffffff;
+}
+.ws-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.ws-ic-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(21, 23, 26, 0.07);
+  color: var(--ws-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ws-watch.is-dusk .ws-ic-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+.ws-top-mid {
+  text-align: center;
+}
+.ws-top-time {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ws-top-lbl {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ws-orange);
+}
+.ws-watch.is-dusk .ws-top-lbl {
+  color: rgba(255, 255, 255, 0.86);
+}
+.ws-gauge-wrap {
+  position: relative;
+  width: 300px;
+  height: 256px;
+  margin: 6px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.ws-gauge-svg {
+  position: absolute;
+  inset: 0;
+  width: 300px;
+  height: 256px;
+}
+.ws-gauge-arrow {
+  color: var(--ws-orange);
+  margin-bottom: 2px;
+}
+.ws-gauge-val {
+  font-size: 62px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ws-gauge-unit {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ws-muted);
+  margin-left: 4px;
+}
+.ws-gauge-sub {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 680;
+  color: var(--ws-orange);
+}
+.ws-foot-grid {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ws-stat {
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: var(--ws-card);
+  border: 1px solid var(--ws-line);
+  text-align: center;
+}
+.ws-stat b {
+  display: block;
+  font-size: 26px;
+  font-weight: 780;
+  font-variant-numeric: tabular-nums;
+}
+.ws-stat span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--ws-muted);
+}
+
+/* 02 · Compass */
+.ws-comp-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ws-comp-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ws-comp-dir {
+  font-size: 28px;
+  font-weight: 760;
+  color: var(--ws-ink);
+}
+.ws-comp-deg {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ws-red);
+  font-variant-numeric: tabular-nums;
+}
+.ws-comp-meta {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ws-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ws-comp-dial {
+  width: 172px;
+  height: 290px;
+  flex: none;
+}
+
+/* 03 · Golden Hour */
+.ws-dusk-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+.ws-sun-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe47a 0%, #f59e0b 75%);
+  box-shadow: 0 0 36px rgba(255, 212, 92, 0.72);
+  margin-bottom: 6px;
+}
+.ws-dusk-k {
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffe28a;
+}
+.ws-dusk-big {
+  font-size: 56px;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.ws-dusk-sub {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.84);
+}
+.ws-horizon {
+  width: 100%;
+  height: 68px;
+  border-radius: 999px 999px 28px 28px;
+  background: radial-gradient(120% 100% at 50% 100%, rgba(255, 232, 185, 0.52), rgba(255, 255, 255, 0.08) 68%, transparent 100%);
+  border-top: 1.5px solid rgba(255, 235, 200, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 620;
+  color: #ffffff;
+}
+
+/* 04 · Hydrate */
+.ws-hydro-card {
+  margin: 14px 0 auto;
+  padding: 22px 22px 24px;
+  border-radius: 28px;
+  background: var(--ws-card);
+  border: 1px solid var(--ws-line);
+}
+.ws-hydro-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.ws-hydro-val {
+  font-size: 56px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.ws-hydro-cap {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--ws-muted);
+}
+.ws-bar-track {
+  margin-top: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(21, 23, 26, 0.08);
+  overflow: hidden;
+}
+.ws-bar-fill {
+  width: 70%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9933, #f96b14);
+}
+.ws-hydro-tip {
+  margin-top: 14px;
+  font-size: 16.5px;
+  color: var(--ws-muted);
+}
+.ws-cta {
+  height: 62px;
+  border-radius: 999px;
+  background: var(--ws-orange);
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 740;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

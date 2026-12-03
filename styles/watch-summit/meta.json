@@ -1,0 +1,14 @@
+{
+  "id": "watch-summit",
+  "name": "峰度仪",
+  "en": "Summit Dial",
+  "category": "材质",
+  "platform": "watch",
+  "tier": "free",
+  "order": 48,
+  "cover": "01-altitude",
+  "tagline": "日光陶瓷白高对比户外登山仪表：分段式海拔表盘、方位罗盘、日落余晖与补水提醒 4 屏套件",
+  "scene": "户外登山 · 高对比仪表 4 屏",
+  "swatches": ["#F3F4F6", "#F96B14", "#15171A", "#A45349"],
+  "tags": ["Apple Watch", "超小屏", "户外登山", "陶瓷白", "免费"]
+}

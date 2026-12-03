@@ -157,6 +157,26 @@ export function renderScreen({ styleId, fragment, interactive = false, project =
   const customTokens = sanitizeCssBlock(project ? project.customTokens() : '');
   const tok = splitFontImports(styleFile(styleId, 'tokens.css'));
   const safeStyleComment = String(styleId || '').replace(/[^a-z0-9_-]/gi, '');
+  let isWatch = false;
+  try {
+    const metaRaw = styleFile(styleId, 'meta.json');
+    if (metaRaw) isWatch = JSON.parse(metaRaw)?.platform === 'watch';
+  } catch {}
+  if (isWatch) {
+    return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${tok.links}
+<style>${sanitizeCssBlock(baseCss())}
+/* ---- style: ${safeStyleComment} (watch) ---- */
+${tok.css}
+/* ---- project custom tokens ---- */
+${customTokens}
+/* ---- components css ---- */
+${sanitizeCssBlock(expanded.css)}
+html,body{width:410px;height:502px;overflow:hidden;margin:0;padding:0}</style></head>
+<body>${body}${MICRO_JS}${CANVAS_BRIDGE}${interactive ? INSPECTOR : ''}</body></html>`;
+  }
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

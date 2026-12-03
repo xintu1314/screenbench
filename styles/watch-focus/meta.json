@@ -1,0 +1,14 @@
+{
+  "id": "watch-focus",
+  "name": "轻刻番茄",
+  "en": "ChronoDot Watch",
+  "category": "极简",
+  "platform": "watch",
+  "tier": "free",
+  "order": 46,
+  "cover": "01-timer",
+  "tagline": "暖奶白纸感与瑞士旋钮表盘打造的腕上番茄钟、微日程、四城机械表与阅读打卡 4 屏套件",
+  "scene": "专注效率 · 瑞士微表盘 4 屏",
+  "swatches": ["#F7EFE4", "#E86C2C", "#16171A", "#8B5CF6"],
+  "tags": ["Apple Watch", "超小屏", "番茄钟", "纸感极简", "免费"]
+}

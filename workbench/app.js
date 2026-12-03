@@ -546,9 +546,11 @@ async function openDetail(styleId) {
 }
 
 function backToGallery() {
-  view = 'gallery';
+  const fromWatch = detailData?.style?.platform === 'watch';
+  document.body.classList.remove('is-watch-detail');
+  view = fromWatch ? 'watch' : 'gallery';
   render();
-  requestAnimationFrame(() => $('#stage').scrollTo({ top: galleryScroll, left: 0 }));
+  if (!fromWatch) requestAnimationFrame(() => $('#stage').scrollTo({ top: galleryScroll, left: 0 }));
 }
 
 function moveGlider(box) {
@@ -798,6 +800,7 @@ function render() {
     $('#applyBtn').textContent = state.style === ds.id
       ? (en ? 'Applied' : '已应用')
       : (en ? 'Apply Style' : '应用风格');
+    document.body.classList.toggle('is-watch-detail', ds.platform === 'watch');
     const dv = $('#detailVotes');
     if (dv) {
       dv.dataset.voteFor = ds.id;
@@ -990,6 +993,59 @@ function renderWideChannelView(channel) {
   const title = en ? cfg.enTitle : cfg.zhTitle;
   const desc = en ? cfg.enDesc : cfg.zhDesc;
   const pillars = en ? cfg.enPillars : cfg.zhPillars;
+
+  const channelStyles = (state?.styles || []).filter((s) => s.platform === channel);
+  if (channelStyles.length > 0) {
+    const isWatch = channel === 'watch';
+    box.innerHTML = `
+      <div class="gallery-head">
+        <div>
+          <h2 class="sec-h2">${esc(title)}</h2>
+          <p>${esc(cfg.vp)}</p>
+        </div>
+        <span class="gallery-count">${en ? `${channelStyles.length} Systems` : `${channelStyles.length} 套`}</span>
+      </div>
+      <div class="grid" id="wideGrid">
+        ${channelStyles.map((s, i) => {
+          const src = s.cover ? `${s.coverUrl || `/showcase/${encodeURIComponent(s.id)}/${encodeURIComponent(s.cover)}.html`}` : '';
+          const titlePrimary = en ? (s.en || s.name) : s.name;
+          const sceneTxt = en ? (STYLE_SCENE_EN[s.id] || s.en || s.category) : (s.scene || s.en);
+          const pagesLabel = en ? `${s.screens || 4}p` : `${s.screens || 4} 页`;
+          const copyLabel = s.tier === 'pro' && !proUnlocked ? (en ? 'Unlock Pro' : '解锁 Pro') : (en ? 'Copy' : '复制');
+          const devHtml = isWatch
+            ? `<div class="watch-dev"><div class="watch-bezel">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="410" height="502" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`
+            : `<div class="mini-dev"><div class="mini-bezel">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="390" height="844" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`;
+          return `<article class="gcard${s.tier === 'pro' ? ' is-pro' : ''}" data-id="${esc(s.id)}" style="--i:${i};--card-tint:${esc((s.swatches && s.swatches[0]) || '#a1a1aa')}">
+            <div class="gcard-stage${isWatch ? ' watch-stage' : ''}">
+              <div class="gcard-dock">
+                ${s.tier === 'pro' ? `<button class="gcard-proto" type="button" data-proto-style="${esc(s.id)}">▶ ${en ? 'Prototype' : '交互原型'}</button><span class="gcard-dock-sep" aria-hidden="true"></span>` : ''}
+                <button class="gcard-copy" type="button" data-copy-style="${esc(s.id)}">${esc(copyLabel)}</button>
+              </div>
+              ${devHtml}
+            </div>
+            <div class="gcard-meta">
+              <div class="gcard-meta-main">
+                <div class="gcard-title"><b>${esc(titlePrimary)}</b>${s.tier === 'pro' ? '<span class="gcard-pro-pill">PRO</span>' : ''}</div>
+                <div class="gcard-scene">${esc(sceneTxt)} · ${esc(pagesLabel)}</div>
+              </div>
+              <div class="gcard-meta-right">${voteButtonsHtml(s.id)}</div>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>`;
+    box.querySelector('#wideGrid')?.addEventListener('click', (e) => {
+      const voteBtn = e.target.closest('button[data-vote-style]');
+      if (voteBtn) { e.stopPropagation(); castStyleVote(voteBtn.dataset.voteStyle, Number(voteBtn.dataset.voteDir)); return; }
+      const protoBtn = e.target.closest('button[data-proto-style]');
+      if (protoBtn) { e.stopPropagation(); openPrototype(protoBtn.dataset.protoStyle, protoBtn.closest('.gcard')?.querySelector('.watch-bezel,.mini-bezel') || protoBtn); return; }
+      const copyBtn = e.target.closest('button[data-copy-style]');
+      if (copyBtn) { e.stopPropagation(); copyStylePrompt(copyBtn.dataset.copyStyle); return; }
+      const card = e.target.closest('.gcard');
+      if (card) openDetail(card.dataset.id);
+    });
+    return;
+  }
+
   box.innerHTML = `
     <div class="gallery-head">
       <div>
@@ -1325,16 +1381,17 @@ $('#siteSec')?.addEventListener('click', (e) => {
 /* ---------- gallery ---------- */
 function renderCats() {
   const en = typeof abLang !== 'undefined' && abLang === 'en';
-  const list = ['全部', ...new Set(state.styles.map((s) => s.category).filter(Boolean))];
+  const mobStyles = (state.styles || []).filter((s) => !s.platform || s.platform === 'mobile');
+  const list = ['全部', ...new Set(mobStyles.map((s) => s.category).filter(Boolean))];
   const box = $('#cats');
-  const sig = list.join(',') + ':' + state.styles.length + ':' + (en ? 'en' : 'zh');
+  const sig = list.join(',') + ':' + mobStyles.length + ':' + (en ? 'en' : 'zh');
   if (box.dataset.sig !== sig) {
     box.dataset.sig = sig;
     box.innerHTML =
       `<span class="glider"></span>` +
       list
         .map((c) => {
-          const n = c === '全部' ? state.styles.length : state.styles.filter((s) => s.category === c).length;
+          const n = c === '全部' ? mobStyles.length : mobStyles.filter((s) => s.category === c).length;
           const lbl = en ? (CAT_EN[c] || c) : c;
           return `<button class="cat" data-c="${esc(c)}">${esc(lbl)} <span style="opacity:.55;font-size:11px;margin-left:2px">${n}</span></button>`;
         })
@@ -1372,11 +1429,12 @@ const lazyFrameObserver =
 function renderGallery() {
   const grid = $('#grid');
   const en = typeof abLang !== 'undefined' && abLang === 'en';
-  const allSig = state.styles.map((s) => `${s.id}:${s.tier}:${s.previewImg || ''}`).join(',') + `:${en ? 'en' : 'zh'}:${proUnlocked ? 1 : 0}`;
+  const mobStyles = (state.styles || []).filter((s) => !s.platform || s.platform === 'mobile');
+  const allSig = mobStyles.map((s) => `${s.id}:${s.tier}:${s.previewImg || ''}`).join(',') + `:${en ? 'en' : 'zh'}:${proUnlocked ? 1 : 0}`;
   if (grid.dataset.allSig !== allSig) {
     grid.dataset.allSig = allSig;
     const fallbackCover = state.screens[0]?.name;
-    grid.innerHTML = state.styles
+    grid.innerHTML = mobStyles
       .map((s, idx) => {
         const src = s.hasShowcase
           ? `/showcase/${encodeURIComponent(s.id)}/${encodeURIComponent(s.cover)}`
@@ -3949,6 +4007,40 @@ document.addEventListener('click', (e) => {
 
 /* ---------- Commercial Pro Interactive Prototype Player (#protoModal) ---------- */
 const PROTO_HOTSPOTS = {
+  'watch-pulse': {
+    0: [
+      { x: 6, y: 78, w: 88, h: 16, to: 1, tr: 'zoom', label: '开始 3 分钟深呼吸' },
+      { x: 6, y: 40, w: 88, h: 32, to: 2, tr: 'push', label: '查看昨晚睡眠结构' },
+    ],
+    1: [
+      { x: 5, y: 5, w: 22, h: 14, to: 0, tr: 'pop', label: '停止呼吸 → 返回心率' },
+      { x: 18, y: 24, w: 64, h: 52, to: 3, tr: 'fade', label: '查看本周节律矩阵' },
+    ],
+    2: [
+      { x: 6, y: 70, w: 88, h: 24, to: 3, tr: 'push', label: '查看连续达标节律' },
+      { x: 5, y: 5, w: 40, h: 14, to: 0, tr: 'pop', label: '返回心率' },
+    ],
+    3: [
+      { x: 5, y: 5, w: 34, h: 14, to: 0, tr: 'pop', label: '返回心率首页' },
+    ],
+  },
+  'watch-transit': {
+    0: [
+      { x: 6, y: 70, w: 42, h: 24, to: 3, tr: 'sheet', label: '拉起刷腕 NFC 交通卡' },
+      { x: 52, y: 70, w: 42, h: 24, to: 1, tr: 'push', label: '切换登机牌' },
+    ],
+    1: [
+      { x: 6, y: 60, w: 88, h: 34, to: 2, tr: 'push', label: '查看新能源快充' },
+      { x: 6, y: 6, w: 45, h: 14, to: 0, tr: 'pop', label: '返回地铁到站' },
+    ],
+    2: [
+      { x: 6, y: 76, w: 88, h: 18, to: 3, tr: 'fade', label: '切换交通卡 NFC' },
+      { x: 6, y: 6, w: 50, h: 14, to: 0, tr: 'pop', label: '返回地铁到站' },
+    ],
+    3: [
+      { x: 6, y: 20, w: 88, h: 60, to: 0, tr: 'pop', label: '返回地铁到站' },
+    ],
+  },
   bluepage: {
     0: [
       { x: 5, y: 15, w: 90, h: 17, to: 3, tr: 'push', label: '查看待办 → 小听助手' },
@@ -5538,6 +5630,10 @@ const STYLE_SCENE_EN = {
   crystal: 'Mobility VIP · SuperApp Hub',
   sunny: 'Social Group-Buy · Deal Market',
   limeclub: 'Outdoor Camping · Trail Crew',
+  'watch-pulse': 'Apple Watch · OLED Bio-Telemetry & Breathwork 4-Screen',
+  'watch-summit': 'Apple Watch · Daylight Ceramic Alpine Dial 4-Screen',
+  'watch-transit': 'Apple Watch · Metro, Flight & EV Charge HUD 4-Screen',
+  'watch-focus': 'Apple Watch · Swiss Pomodoro & Warm Paper 4-Screen',
 };
 
 function humanizeScreenSlug(slugStr) {

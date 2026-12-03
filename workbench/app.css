@@ -258,6 +258,42 @@ body.is-dark .mini-bezel{
 }
 body.is-dark .mini-bezel::before,body.is-dark .mini-bezel::after{background:linear-gradient(180deg,#686b76,#3d4048 50%,#5a5d68)}
 .mini-bezel iframe,.mini-bezel img.preview-shot{display:block;width:390px;height:844px;border:0;border-radius:46px;background:#fff;pointer-events:none;object-fit:cover;user-select:none;-webkit-user-drag:none}
+
+/* Sleek Titanium Apple Watch Ultra / Series 10 Hardware Case */
+.watch-stage{padding:36px 24px 32px}
+.watch-dev{width:220px;height:267px;flex:none;transition:transform .42s var(--ease)}
+.gcard:hover .watch-dev{transform:translateY(-3px) scale(1.02)}
+.watch-bezel{
+  position:relative;width:438px;height:530px;padding:14px;border-radius:108px;
+  background:linear-gradient(155deg,#25272c 0%,#0b0c0e 45%,#1a1c20 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255,255,255,.18),
+    0 0 0 4.5px #d4d7de,
+    0 0 0 6.5px rgba(17,17,19,.2),
+    0 32px 64px -18px rgba(15,17,22,.32),
+    0 12px 26px -10px rgba(15,17,22,.16);
+  transform:scale(.50228);transform-origin:0 0;
+  transition:box-shadow .38s var(--ease);
+}
+.watch-bezel::before,.watch-bezel::after{content:"";position:absolute;right:-14px;pointer-events:none;background:linear-gradient(180deg,#e4e7ed,#9ea3ae 48%,#d2d6de);box-shadow:0 0 0 1.5px rgba(17,17,19,.2),inset 0 1px 0 rgba(255,255,255,.7)}
+.watch-bezel::before{top:116px;width:13px;height:78px;border-radius:5px 7px 7px 5px}
+.watch-bezel::after{top:234px;width:7px;height:96px;right:-10px;border-radius:3px 5px 5px 3px}
+body.is-dark .watch-bezel{
+  box-shadow:
+    inset 0 0 0 2px rgba(255,255,255,.22),
+    0 0 0 4.5px #535762,
+    0 0 0 6.5px rgba(0,0,0,.65),
+    0 34px 66px -16px rgba(0,0,0,.8);
+}
+body.is-dark .watch-bezel::before,body.is-dark .watch-bezel::after{background:linear-gradient(180deg,#6c707c,#3c3f48 48%,#5a5e69)}
+.watch-bezel iframe,.watch-bezel img.preview-shot{display:block;width:410px;height:502px;border:0;border-radius:94px;background:#0a0b0d;pointer-events:none;object-fit:cover;user-select:none;-webkit-user-drag:none}
+
+/* Watch mode in Multi-Screen Canvas (#rail) */
+body.is-watch-detail .bezel{width:438px;height:530px;padding:14px;border-radius:108px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2),0 0 0 4px #d4d7de,0 0 0 6px rgba(17,17,19,.2),0 34px 66px -22px rgba(0,0,0,.38)}
+body.is-watch-detail .bezel iframe,body.is-watch-detail .bezel img.preview-shot{width:410px;height:502px;border-radius:94px;background:#0a0b0d}
+body.is-watch-detail .cap{width:calc(438px * var(--z,1))}
+.proto-bezel.is-watch{width:296px;height:360px;padding:10px;border-radius:74px}
+.proto-bezel.is-watch .proto-screen{border-radius:64px}
 .bezel img.preview-shot{display:block;width:390px;height:844px;border:0;border-radius:46px;background:#fff;object-fit:cover;user-select:none;-webkit-user-drag:none}
 
 /* Floating Liquid Glass Hover Dock */

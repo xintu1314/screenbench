@@ -1,0 +1,231 @@
+:root {
+  --wf-dark: #111214;
+  --wf-cream: #f7efe4;
+  --wf-white: #ffffff;
+  --wf-ink: #1a1a1d;
+  --wf-muted: #76726b;
+  --wf-orange: #e86c2c;
+  --wf-purple: #7c5cff;
+  --wf-sans: -apple-system, BlinkMacSystemFont, "SF Compact Display", "PingFang SC", "Inter", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wf-watch {
+  width: 410px;
+  height: 502px;
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--wf-dark);
+  color: #f6f5f2;
+  font-family: var(--wf-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.wf-watch.is-cream {
+  background: var(--wf-cream);
+  color: var(--wf-ink);
+}
+.wf-watch.is-white {
+  background: #f6f6f9;
+  color: var(--wf-ink);
+}
+.wf-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.wf-k {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--wf-orange);
+}
+.wf-time {
+  font-size: 18px;
+  font-weight: 660;
+  color: #8f939c;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 01 · Pomodoro Dial */
+.wf-dial-wrap {
+  position: relative;
+  width: 284px;
+  height: 284px;
+  margin: 4px auto auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.wf-dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 284px;
+  height: 284px;
+}
+.wf-dial-num {
+  font-size: 62px;
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.wf-dial-sub {
+  margin-top: 8px;
+  font-size: 17px;
+  color: #9ba0aa;
+}
+.wf-btn-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.wf-btn {
+  height: 56px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 680;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wf-btn.is-pri {
+  background: var(--wf-orange);
+  color: #ffffff;
+}
+
+/* 02 · Micro Agenda */
+.wf-ag-head {
+  font-size: 28px;
+  font-weight: 800;
+  color: #e11d48;
+  margin-bottom: 16px;
+}
+.wf-ag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.wf-ag-card {
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: #ede9fe;
+  border-left: 6px solid var(--wf-purple);
+}
+.wf-ag-card.is-sky {
+  background: #e0f2fe;
+  border-left-color: #0284c7;
+}
+.wf-ag-card b {
+  display: block;
+  font-size: 21px;
+  font-weight: 740;
+  color: var(--wf-ink);
+}
+.wf-ag-card span {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  color: #4b5563;
+  font-variant-numeric: tabular-nums;
+}
+.wf-ag-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 640;
+  color: var(--wf-muted);
+}
+
+/* 03 · 4-City Analog Clocks */
+.wf-world-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: auto 0;
+}
+.wf-clock-tile {
+  aspect-ratio: 1;
+  border-radius: 34px;
+  background: #1a1c20;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.wf-clock-city {
+  font-size: 16px;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  color: #a1a5b0;
+}
+.wf-clock-svg {
+  width: 96px;
+  height: 96px;
+}
+.wf-clock-diff {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--wf-orange);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 04 · Warm Paper Habit Stamps */
+.wf-hab-author {
+  font-size: 18px;
+  font-weight: 620;
+  color: var(--wf-muted);
+}
+.wf-hab-title {
+  margin-top: 4px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.wf-hab-pct {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(232, 108, 44, 0.14);
+  color: var(--wf-orange);
+  font-size: 18px;
+  font-weight: 760;
+  width: fit-content;
+}
+.wf-stamps {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.wf-stamp {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(26, 26, 29, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 740;
+  color: var(--wf-ink);
+}
+.wf-stamp.is-done {
+  background: var(--wf-orange);
+  border-color: var(--wf-orange);
+  color: #ffffff;
+}
+.wf-stamp.is-dim {
+  opacity: 0.42;
+}
