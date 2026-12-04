@@ -329,7 +329,9 @@ async function launchCheckout(channel) {
         },
         body: JSON.stringify({ sku: checkoutSku, scene: 'native', userId: currentUser?.id || '', journey: getJourneySnapshot() }),
       });
-      const data = await r.json().catch(() => ({}));
+      const rawTxt = await r.text().catch(() => '');
+      let data = {};
+      try { data = rawTxt ? JSON.parse(rawTxt) : {}; } catch {}
       if (r.ok && data.qrDataUrl && isSafeDataPng(data.qrDataUrl)) {
         setPayNotice('');
         const yuanTxt = Number(data.amountYuan || 99).toFixed(2);
@@ -344,7 +346,10 @@ async function launchCheckout(channel) {
         startWxPoll(data.orderId, data.pollToken || '');
         return;
       }
-      setPayNotice(data.error || (en ? 'Could not create WeChat Pay order.' : '微信支付下单失败，请稍后重试。'));
+      const fallbackErr = en
+        ? `Could not create WeChat Pay order (HTTP ${r.status}).`
+        : `微信支付下单失败（HTTP ${r.status}），请稍后重试。`;
+      setPayNotice(data.error || fallbackErr);
     } catch {
       setPayNotice(en ? 'Network error creating WeChat Pay order.' : '网络异常，微信支付下单失败。');
     }
@@ -996,7 +1001,7 @@ function renderWideChannelView(channel) {
   const desc = en ? cfg.enDesc : cfg.zhDesc;
   const pillars = en ? cfg.enPillars : cfg.zhPillars;
 
-  const channelStyles = (state?.styles || []).filter((s) => s.platform === channel);
+  const channelStyles = sortStylesByLikes((state?.styles || []).filter((s) => s.platform === channel));
   if (channelStyles.length > 0) {
     const isWatch = channel === 'watch';
     const isDesk = ['dashboard', 'web', 'game', 'datascreen'].includes(channel);
@@ -1397,7 +1402,7 @@ $('#siteSec')?.addEventListener('click', (e) => {
 /* ---------- gallery ---------- */
 function renderCats() {
   const en = typeof abLang !== 'undefined' && abLang === 'en';
-  const mobStyles = (state.styles || []).filter((s) => !s.platform || s.platform === 'mobile');
+  const mobStyles = sortStylesByLikes((state.styles || []).filter((s) => !s.platform || s.platform === 'mobile'));
   const list = ['全部', ...new Set(mobStyles.map((s) => s.category).filter(Boolean))];
   const box = $('#cats');
   const sig = list.join(',') + ':' + mobStyles.length + ':' + (en ? 'en' : 'zh');
@@ -1445,7 +1450,7 @@ const lazyFrameObserver =
 function renderGallery() {
   const grid = $('#grid');
   const en = typeof abLang !== 'undefined' && abLang === 'en';
-  const mobStyles = (state.styles || []).filter((s) => !s.platform || s.platform === 'mobile');
+  const mobStyles = sortStylesByLikes((state.styles || []).filter((s) => !s.platform || s.platform === 'mobile'));
   const allSig = mobStyles.map((s) => `${s.id}:${s.tier}:${s.previewImg || ''}`).join(',') + `:${en ? 'en' : 'zh'}:${proUnlocked ? 1 : 0}`;
   if (grid.dataset.allSig !== allSig) {
     grid.dataset.allSig = allSig;
@@ -1698,6 +1703,15 @@ async function copyStylePrompt(styleId, screenName = '', triggerBtn = null) {
 
 let styleVoteCounts = {};
 let myStyleVotes = {};
+function sortStylesByLikes(list) {
+  return [...list].sort((a, b) => {
+    const ca = styleVoteCounts[a.id] || { up: 0, down: 0 };
+    const cb = styleVoteCounts[b.id] || { up: 0, down: 0 };
+    const upDiff = (cb.up || 0) - (ca.up || 0);
+    if (upDiff !== 0) return upDiff;
+    return ((cb.up || 0) - (cb.down || 0)) - ((ca.up || 0) - (ca.down || 0));
+  });
+}
 const VOTE_UP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
 const VOTE_DOWN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
 
@@ -1729,6 +1743,8 @@ async function fetchStyleVotes() {
       styleVoteCounts = data.counts || {};
       myStyleVotes = data.mine || {};
       syncVoteUI();
+      if (view === 'gallery') renderGallery();
+      else if (['watch', 'dashboard', 'web', 'game', 'datascreen'].includes(view)) renderWideChannelView(view);
     }
   } catch {}
 }
