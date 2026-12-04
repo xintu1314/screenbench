@@ -727,6 +727,7 @@ function render() {
   const isRail = hasProjectRail || view === 'detail' || view === 'share';
   const canAnnotate = (!IS_PUBLIC_DEMO && view === 'project') || (IS_PUBLIC_DEMO && (hasProjectRail || view === 'share'));
   document.body.classList.toggle('is-rail-view', isRail);
+  if (view !== 'detail') document.body.classList.remove('is-watch-detail', 'is-desk-detail');
   $('#cats').hidden = view !== 'gallery';
   $('#detailBar').hidden = view !== 'detail' && view !== 'share';
   $('#projBar').hidden = IS_PUBLIC_DEMO ? !(view === 'project' && Boolean(currentUser) && cloudProjects.length > 0) : (view !== 'project' && view !== 'system');
@@ -2826,7 +2827,7 @@ function fitAll(animate = true) {
   camFitted = true;
 }
 function phoneBox(el) {
-  return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth || 414, h: 868 };
+  return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth || 414, h: el.offsetHeight || 868 };
 }
 function focusScreen(i, animate = true) {
   const el = railEl.children[i];
@@ -2878,6 +2879,7 @@ function updateCurrentScreen() {
 }
 
 function gridCols(n) {
+  if (document.body.classList.contains('is-desk-detail')) return Math.min(2, Math.max(1, n));
   if (n <= 5) return n;
   if (n <= 12) return Math.min(6, Math.ceil(n / 2));
   return Math.ceil(Math.sqrt(n * 2));

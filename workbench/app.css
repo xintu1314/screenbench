@@ -289,7 +289,10 @@ body.is-dark .watch-bezel::before,body.is-dark .watch-bezel::after{background:li
 .watch-bezel iframe,.watch-bezel img.preview-shot{display:block;width:410px;height:502px;border:0;border-radius:94px;background:#0a0b0d;pointer-events:none;object-fit:cover;user-select:none;-webkit-user-drag:none}
 
 /* Watch mode in Multi-Screen Canvas (#rail) */
-body.is-watch-detail .phone{width:438px}
+body.is-watch-detail .rail{grid-auto-columns:438px;column-gap:96px;row-gap:124px}
+body.is-watch-detail .rail.is-grid{grid-template-columns:repeat(var(--cols,4),438px)}
+body.is-watch-detail .phone,body.is-watch-detail .device{width:438px}
+body.is-watch-detail .device{height:530px}
 body.is-watch-detail .bezel{width:438px;height:530px;padding:14px;border-radius:108px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2),0 0 0 4px #d4d7de,0 0 0 6px rgba(17,17,19,.2),0 34px 66px -22px rgba(0,0,0,.38)}
 body.is-watch-detail .bezel iframe,body.is-watch-detail .bezel img.preview-shot{width:410px;height:502px;border-radius:94px;background:#0a0b0d}
 body.is-watch-detail .cap{width:calc(438px * var(--z,1))}
@@ -311,7 +314,10 @@ body.is-watch-detail .cap{width:calc(438px * var(--z,1))}
 .desk-vp iframe,.desk-vp img.preview-shot{position:absolute;top:0;left:0;width:1280px;height:946px;border:0;transform-origin:0 0;transform:scale(var(--desk-s,.38));pointer-events:none;background:#fff}
 
 /* Desktop SaaS mode in Multi-Screen Canvas (#rail) */
-body.is-desk-detail .phone{width:1296px}
+body.is-desk-detail .rail{grid-auto-columns:1296px;column-gap:120px;row-gap:160px}
+body.is-desk-detail .rail.is-grid{grid-template-columns:repeat(var(--cols,2),1296px)}
+body.is-desk-detail .phone,body.is-desk-detail .device{width:1296px}
+body.is-desk-detail .device{height:962px}
 body.is-desk-detail .bezel{width:1296px;height:962px;padding:8px;border-radius:18px;background:#e8e6e0;box-shadow:0 0 0 1px rgba(17,17,19,.12),0 34px 66px -22px rgba(0,0,0,.28)}
 body.is-desk-detail .bezel iframe,body.is-desk-detail .bezel img.preview-shot{width:1280px;height:946px;border-radius:12px;background:#fff}
 body.is-desk-detail .cap{width:calc(1296px * var(--z,1))}
