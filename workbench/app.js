@@ -1007,7 +1007,8 @@ function renderWideChannelView(channel) {
       </div>
       <div class="grid" id="wideGrid">
         ${channelStyles.map((s, i) => {
-          const src = s.cover ? `${s.coverUrl || `/showcase/${encodeURIComponent(s.id)}/${encodeURIComponent(s.cover)}.html`}` : '';
+          const coverName = s.cover ? String(s.cover).replace(/\.html$/i, '') : '';
+          const src = coverName ? (s.coverUrl || `/showcase/${encodeURIComponent(s.id)}/${encodeURIComponent(coverName)}.html`) : '';
           const titlePrimary = en ? (s.en || s.name) : s.name;
           const sceneTxt = en ? (STYLE_SCENE_EN[s.id] || s.en || s.category) : (s.scene || s.en);
           const pagesLabel = en ? `${s.screens || 4}p` : `${s.screens || 4} 页`;
@@ -1039,7 +1040,7 @@ function renderWideChannelView(channel) {
       const protoBtn = e.target.closest('button[data-proto-style]');
       if (protoBtn) { e.stopPropagation(); openPrototype(protoBtn.dataset.protoStyle, protoBtn.closest('.gcard')?.querySelector('.watch-bezel,.mini-bezel') || protoBtn); return; }
       const copyBtn = e.target.closest('button[data-copy-style]');
-      if (copyBtn) { e.stopPropagation(); copyStylePrompt(copyBtn.dataset.copyStyle); return; }
+      if (copyBtn) { e.stopPropagation(); copyStylePrompt(copyBtn.dataset.copyStyle, '', copyBtn); return; }
       const card = e.target.closest('.gcard');
       if (card) openDetail(card.dataset.id);
     });
@@ -1519,7 +1520,87 @@ $('#grid').addEventListener('pointerout', (e) => {
   st.style.setProperty('--rx', '0deg');
   st.style.setProperty('--ry', '0deg');
 });
-async function copyStylePrompt(styleId, screenName = '') {
+function fallbackExecCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = String(text ?? '');
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
+async function copyTextReliable(text) {
+  const s = String(text ?? '');
+  if (!s) return false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(s);
+      return true;
+    }
+  } catch {}
+  return fallbackExecCopy(s);
+}
+
+// Safari / iOS / WeChat-safe async clipboard write: registers ClipboardItem(Promise)
+// synchronously inside the click gesture before fetch() completes.
+async function copyAsyncText(fetchTextFn) {
+  let resolvedText = '';
+  let fetchError = null;
+  const textPromise = Promise.resolve()
+    .then(fetchTextFn)
+    .then((t) => {
+      resolvedText = String(t ?? '');
+      if (!resolvedText) throw new Error('EMPTY_COPY');
+      return resolvedText;
+    })
+    .catch((err) => {
+      fetchError = err;
+      throw err;
+    });
+
+  let copied = false;
+  if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+    try {
+      const item = new ClipboardItem({
+        'text/plain': textPromise.then((t) => new Blob([t], { type: 'text/plain' })),
+      });
+      await navigator.clipboard.write([item]);
+      copied = true;
+    } catch {
+      // Fallback below once textPromise resolves
+    }
+  }
+  try {
+    if (!resolvedText && !fetchError) resolvedText = await textPromise;
+  } catch {}
+  if (fetchError || !resolvedText) return { ok: false, text: '', fetchError };
+  if (!copied) copied = await copyTextReliable(resolvedText);
+  return { ok: copied, text: resolvedText, fetchError: null };
+}
+
+function flashCopyBtn(btn, en) {
+  if (!btn) return;
+  if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+  clearTimeout(btn._copyFlashTimer);
+  btn.classList.remove('is-copying');
+  btn.classList.add('is-copied');
+  btn.textContent = en ? '✓ Copied' : '✓ 已复制';
+  btn._copyFlashTimer = setTimeout(() => {
+    btn.classList.remove('is-copied');
+    if (btn.dataset.origLabel) btn.textContent = btn.dataset.origLabel;
+  }, 2200);
+}
+
+async function copyStylePrompt(styleId, screenName = '', triggerBtn = null) {
   const st = state?.styles?.find((x) => x.id === styleId);
   const en = typeof abLang !== 'undefined' && abLang === 'en';
   if (st?.tier === 'pro' && !proUnlocked) {
@@ -1534,36 +1615,69 @@ async function copyStylePrompt(styleId, screenName = '') {
   ) {
     return;
   }
-  let data = null;
-  if (window.__APPBENCH_STATIC__ && st?.tier === 'pro') {
-    if (!authAccessToken) {
-      toast(en ? 'Please sign in with your Pro account first' : '请先登录你的 Pro 账号');
-      openAuthModal();
-      return;
-    }
-    const q = new URLSearchParams({ kind: 'style', id: styleId });
-    if (screenName) q.set('screen', screenName);
-    const res = await fetch(`/api/pro/asset?${q.toString()}`, {
-      headers: { authorization: `Bearer ${authAccessToken}` },
-    });
-    data = await res.json().catch(() => null);
-    if (!res.ok || !data?.prompt) {
-      if (res.status === 403) openProModal(st.name);
-      else toast(data?.error || (en ? 'Failed to load Pro style prompt' : '加载 Pro 源码失败，请重新登录重试'));
-      return;
-    }
-  } else {
-    const url = window.__APPBENCH_STATIC__
-      ? `./prompts/${encodeURIComponent(styleId)}${screenName ? `__${encodeURIComponent(screenName)}` : ''}.json`
-      : `/api/style-prompt/${encodeURIComponent(styleId)}${screenName ? `?screen=${encodeURIComponent(screenName)}` : ''}`;
-    data = await (await fetch(url)).json().catch(() => null);
+  if (window.__APPBENCH_STATIC__ && st?.tier === 'pro' && !authAccessToken) {
+    toast(en ? 'Please sign in with your Pro account first' : '请先登录你的 Pro 账号');
+    openAuthModal();
+    return;
   }
-  if (!data?.prompt) return toast(en ? 'Copy failed' : '复制失败');
-  await navigator.clipboard.writeText(data.prompt);
+
+  let fetchedMeta = null;
+  let proForbidden = false;
+  let errMsg = '';
+  if (triggerBtn) {
+    if (!triggerBtn.dataset.origLabel) triggerBtn.dataset.origLabel = triggerBtn.textContent;
+    triggerBtn.classList.add('is-copying');
+    triggerBtn.textContent = en ? 'Copying…' : '复制中…';
+  }
+
+  const out = await copyAsyncText(async () => {
+    let data = null;
+    if (window.__APPBENCH_STATIC__ && st?.tier === 'pro') {
+      const q = new URLSearchParams({ kind: 'style', id: styleId });
+      if (screenName) q.set('screen', screenName);
+      const res = await fetch(`/api/pro/asset?${q.toString()}`, {
+        headers: { authorization: `Bearer ${authAccessToken}` },
+      });
+      data = await res.json().catch(() => null);
+      if (!res.ok || !data?.prompt) {
+        if (res.status === 403) proForbidden = true;
+        else errMsg = data?.error || (en ? 'Failed to load Pro style prompt' : '加载 Pro 源码失败，请重新登录重试');
+        return '';
+      }
+    } else {
+      const url = window.__APPBENCH_STATIC__
+        ? `./prompts/${encodeURIComponent(styleId)}${screenName ? `__${encodeURIComponent(screenName)}` : ''}.json`
+        : `/api/style-prompt/${encodeURIComponent(styleId)}${screenName ? `?screen=${encodeURIComponent(screenName)}` : ''}`;
+      const res = await fetch(url);
+      data = await res.json().catch(() => null);
+    }
+    fetchedMeta = data;
+    return data?.prompt || '';
+  });
+
+  if (triggerBtn && !out.ok) {
+    triggerBtn.classList.remove('is-copying');
+    if (triggerBtn.dataset.origLabel) triggerBtn.textContent = triggerBtn.dataset.origLabel;
+  }
+
+  if (proForbidden) {
+    openProModal(st.name);
+    return;
+  }
+  if (!fetchedMeta?.prompt) {
+    toast(errMsg || (en ? 'Copy failed, please retry' : '加载源码失败，请刷新重试'));
+    return;
+  }
+  if (!out.ok) {
+    toast(en ? 'Browser blocked clipboard access — please try Chrome/Safari' : '当前浏览器限制自动写入剪贴板，请使用 Chrome / Safari 打开');
+    return;
+  }
+
+  flashCopyBtn(triggerBtn, en);
   toast(
     screenName
-      ? (en ? `Copied "${data.style} · ${data.screen}" prompt for AI` : `已复制「${data.style} · ${data.screen}」完整复刻代码，直接粘贴给 AI`)
-      : (en ? `Copied "${data.style}" full design system & code for AI` : `已复制「${data.style}」风格规范与首页复刻代码，直接粘贴给 AI`),
+      ? (en ? `Copied "${fetchedMeta.style} · ${fetchedMeta.screen}" prompt for AI ✓` : `✓ 已复制「${fetchedMeta.style} · ${fetchedMeta.screen}」完整复刻代码，直接粘贴给 AI`)
+      : (en ? `Copied "${fetchedMeta.style}" full design system & code for AI ✓` : `✓ 已复制「${fetchedMeta.style}」风格规范与首页复刻代码，直接粘贴给 AI`),
   );
 }
 
@@ -1683,7 +1797,7 @@ $('#grid').addEventListener('click', (e) => {
   const copyBtn = e.target.closest('button[data-copy-style]');
   if (copyBtn) {
     e.stopPropagation();
-    copyStylePrompt(copyBtn.dataset.copyStyle);
+    copyStylePrompt(copyBtn.dataset.copyStyle, '', copyBtn);
     return;
   }
   const card = e.target.closest('.gcard');
@@ -1710,9 +1824,9 @@ $('#sitesNavBtn')?.addEventListener('click', () => {
 });
 $('#backBtn').addEventListener('click', backToGallery);
 $('#projStyleBtn').addEventListener('click', backToGallery);
-$('#copyStyleBtn').addEventListener('click', () => {
+$('#copyStyleBtn').addEventListener('click', (e) => {
   if (!detailData) return;
-  copyStylePrompt(detailData.style.id);
+  copyStylePrompt(detailData.style.id, '', e.currentTarget);
 });
 function openMcpGuideModal({ titleZh, titleEn, promptZh, promptEn } = {}) {
   const m = $('#mcpModal');
@@ -2250,11 +2364,13 @@ $('#mgrid').addEventListener('click', async (e) => {
   }
   const payload = act === 'claude' ? m.claude : act === 'codex' ? m.codex : m.code;
   if (!payload) return toast(abLang === 'en' ? 'Copy failed' : '复制失败');
-  await navigator.clipboard.writeText(payload);
+  const ok = await copyTextReliable(payload);
+  if (!ok) return toast(abLang === 'en' ? 'Browser blocked clipboard access' : '当前浏览器限制写入剪贴板，请用 Chrome / Safari 打开');
+  flashCopyBtn(btn, abLang === 'en');
   toast(
     abLang === 'en'
       ? (act === 'code' ? `Copied "${m.en}" source code ✓` : `Copied "${m.en}" prompt for ${act === 'claude' ? 'Claude' : 'Codex'} ✓`)
-      : (act === 'code' ? `已复制「${m.name}」源码` : `已复制「${m.name}」专属 Prompt，直接粘贴给 ${act === 'claude' ? 'Claude' : 'Codex'}`),
+      : (act === 'code' ? `✓ 已复制「${m.name}」源码` : `✓ 已复制「${m.name}」专属 Prompt，直接粘贴给 ${act === 'claude' ? 'Claude' : 'Codex'}`),
   );
 });
 
@@ -2414,8 +2530,10 @@ async function copySelectedScreens() {
     if (data?.prompt) parts.push(`/* ===== Screen: ${sc} ===== */\n${data.prompt}`);
   }
   if (!parts.length) return toast(en ? 'Copy failed' : '复制失败');
-  await navigator.clipboard.writeText(parts.join('\n\n'));
-  toast(en ? `Copied ${parts.length} selected screens for AI` : `已批量复制选中的 ${parts.length} 页复刻代码，直接粘贴给 AI`);
+  const ok = await copyTextReliable(parts.join('\n\n'));
+  if (!ok) return toast(en ? 'Browser blocked clipboard access' : '当前浏览器限制写入剪贴板，请用 Chrome / Safari 打开');
+  flashCopyBtn($('#selCopyBtn'), en);
+  toast(en ? `Copied ${parts.length} selected screens for AI ✓` : `✓ 已批量复制选中的 ${parts.length} 页复刻代码，直接粘贴给 AI`);
 }
 
 function makeFrame(s) {
@@ -2444,9 +2562,9 @@ function makeFrame(s) {
   el.querySelector('.cap-btn').addEventListener('click', () => {
     openComposer({ screen: el.dataset.name, selector: null, target: '整屏', snippet: '', chain: [], rect: null, box: null });
   });
-  el.querySelector('.cap-copy').addEventListener('click', () => {
+  el.querySelector('.cap-copy').addEventListener('click', (e) => {
     const sid = el.dataset.styleId;
-    if (sid) copyStylePrompt(sid, el.dataset.name);
+    if (sid) copyStylePrompt(sid, el.dataset.name, e.currentTarget);
   });
   el.querySelector('.cap-live').addEventListener('click', () => (el.classList.contains('is-live') ? exitLive() : setLive(el)));
   el.querySelector('.pins').addEventListener('click', () => {
