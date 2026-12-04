@@ -5769,6 +5769,7 @@ const STYLE_SCENE_EN = {
   'watch-transit': 'Apple Watch · Metro, Flight & EV Charge HUD 4-Screen',
   'watch-focus': 'Apple Watch · Swiss Pomodoro & Warm Paper 4-Screen',
   'saas-relaydesk': 'Editorial Newsletter SaaS · Warm Linen & Pine Teal 4-Screen',
+  'saas-studioform': 'Creative Ops SaaS · Warm Porcelain & Sunlit Amber 4-Screen',
 };
 
 function humanizeScreenSlug(slugStr) {

@@ -1,0 +1,14 @@
+{
+  "id": "saas-studioform",
+  "name": "瓷感工坊 · Studioform",
+  "en": "Studioform Creative Ops SaaS",
+  "category": "极简",
+  "platform": "dashboard",
+  "tier": "free",
+  "order": 51,
+  "cover": "01-overview",
+  "tagline": "暖瓷白外壳与日光琥珀金打造的创意工作室 SaaS 看板：工作室总览、项目卡片矩阵、里程碑甘特图与账单回款 4 屏完整闭环",
+  "scene": "SaaS 看板 · 创意工作室管理 4 屏",
+  "swatches": ["#F7F6F3", "#F4BF3A", "#151514", "#FDF4DC"],
+  "tags": ["SaaS 看板", "项目管理", "甘特图", "暖瓷极简", "免费"]
+}
