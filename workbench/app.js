@@ -546,11 +546,11 @@ async function openDetail(styleId) {
 }
 
 function backToGallery() {
-  const fromWatch = detailData?.style?.platform === 'watch';
-  document.body.classList.remove('is-watch-detail');
-  view = fromWatch ? 'watch' : 'gallery';
+  const plat = detailData?.style?.platform;
+  document.body.classList.remove('is-watch-detail', 'is-desk-detail');
+  view = plat && plat !== 'mobile' && WIDE_CHANNELS[plat] ? plat : 'gallery';
   render();
-  if (!fromWatch) requestAnimationFrame(() => $('#stage').scrollTo({ top: galleryScroll, left: 0 }));
+  if (view === 'gallery') requestAnimationFrame(() => $('#stage').scrollTo({ top: galleryScroll, left: 0 }));
 }
 
 function moveGlider(box) {
@@ -801,6 +801,7 @@ function render() {
       ? (en ? 'Applied' : '已应用')
       : (en ? 'Apply Style' : '应用风格');
     document.body.classList.toggle('is-watch-detail', ds.platform === 'watch');
+    document.body.classList.toggle('is-desk-detail', ['dashboard', 'web', 'game', 'datascreen'].includes(ds.platform));
     const dv = $('#detailVotes');
     if (dv) {
       dv.dataset.voteFor = ds.id;
@@ -997,6 +998,7 @@ function renderWideChannelView(channel) {
   const channelStyles = (state?.styles || []).filter((s) => s.platform === channel);
   if (channelStyles.length > 0) {
     const isWatch = channel === 'watch';
+    const isDesk = ['dashboard', 'web', 'game', 'datascreen'].includes(channel);
     box.innerHTML = `
       <div class="gallery-head">
         <div>
@@ -1005,7 +1007,7 @@ function renderWideChannelView(channel) {
         </div>
         <span class="gallery-count">${en ? `${channelStyles.length} Systems` : `${channelStyles.length} 套`}</span>
       </div>
-      <div class="grid" id="wideGrid">
+      <div class="${isDesk ? 'wide-grid' : 'grid'}" id="wideGrid">
         ${channelStyles.map((s, i) => {
           const coverName = s.cover ? String(s.cover).replace(/\.html$/i, '') : '';
           const src = coverName ? (s.coverUrl || `/showcase/${encodeURIComponent(s.id)}/${encodeURIComponent(coverName)}.html`) : '';
@@ -1015,9 +1017,11 @@ function renderWideChannelView(channel) {
           const copyLabel = s.tier === 'pro' && !proUnlocked ? (en ? 'Unlock Pro' : '解锁 Pro') : (en ? 'Copy' : '复制');
           const devHtml = isWatch
             ? `<div class="watch-dev"><div class="watch-bezel">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="410" height="502" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`
-            : `<div class="mini-dev"><div class="mini-bezel">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="390" height="844" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`;
+            : isDesk
+              ? `<div class="desk-dev"><div class="desk-chrome"><i></i><i></i><i></i></div><div class="desk-vp">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="1280" height="946" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`
+              : `<div class="mini-dev"><div class="mini-bezel">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="390" height="844" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`;
           return `<article class="gcard${s.tier === 'pro' ? ' is-pro' : ''}" data-id="${esc(s.id)}" style="--i:${i};--card-tint:${esc((s.swatches && s.swatches[0]) || '#a1a1aa')}">
-            <div class="gcard-stage${isWatch ? ' watch-stage' : ''}">
+            <div class="gcard-stage${isWatch ? ' watch-stage' : isDesk ? ' desk-stage' : ''}">
               <div class="gcard-dock">
                 ${s.tier === 'pro' ? `<button class="gcard-proto" type="button" data-proto-style="${esc(s.id)}">▶ ${en ? 'Prototype' : '交互原型'}</button><span class="gcard-dock-sep" aria-hidden="true"></span>` : ''}
                 <button class="gcard-copy" type="button" data-copy-style="${esc(s.id)}">${esc(copyLabel)}</button>
@@ -1034,6 +1038,16 @@ function renderWideChannelView(channel) {
           </article>`;
         }).join('')}
       </div>`;
+    if (isDesk) {
+      const syncDeskScale = () => {
+        box.querySelectorAll('.desk-vp').forEach((vp) => {
+          const w = vp.clientWidth;
+          if (w) vp.style.setProperty('--desk-s', String(w / 1280));
+        });
+      };
+      requestAnimationFrame(syncDeskScale);
+      window.addEventListener('resize', syncDeskScale, { passive: true });
+    }
     box.querySelector('#wideGrid')?.addEventListener('click', (e) => {
       const voteBtn = e.target.closest('button[data-vote-style]');
       if (voteBtn) { e.stopPropagation(); castStyleVote(voteBtn.dataset.voteStyle, Number(voteBtn.dataset.voteDir)); return; }
@@ -5752,6 +5766,7 @@ const STYLE_SCENE_EN = {
   'watch-summit': 'Apple Watch · Daylight Ceramic Alpine Dial 4-Screen',
   'watch-transit': 'Apple Watch · Metro, Flight & EV Charge HUD 4-Screen',
   'watch-focus': 'Apple Watch · Swiss Pomodoro & Warm Paper 4-Screen',
+  'saas-relaydesk': 'Editorial Newsletter SaaS · Warm Linen & Pine Teal 4-Screen',
 };
 
 function humanizeScreenSlug(slugStr) {

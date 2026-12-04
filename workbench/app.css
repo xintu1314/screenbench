@@ -289,11 +289,32 @@ body.is-dark .watch-bezel::before,body.is-dark .watch-bezel::after{background:li
 .watch-bezel iframe,.watch-bezel img.preview-shot{display:block;width:410px;height:502px;border:0;border-radius:94px;background:#0a0b0d;pointer-events:none;object-fit:cover;user-select:none;-webkit-user-drag:none}
 
 /* Watch mode in Multi-Screen Canvas (#rail) */
+body.is-watch-detail .phone{width:438px}
 body.is-watch-detail .bezel{width:438px;height:530px;padding:14px;border-radius:108px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2),0 0 0 4px #d4d7de,0 0 0 6px rgba(17,17,19,.2),0 34px 66px -22px rgba(0,0,0,.38)}
 body.is-watch-detail .bezel iframe,body.is-watch-detail .bezel img.preview-shot{width:410px;height:502px;border-radius:94px;background:#0a0b0d}
 body.is-watch-detail .cap{width:calc(438px * var(--z,1))}
 .proto-bezel.is-watch{width:296px;height:360px;padding:10px;border-radius:74px}
 .proto-bezel.is-watch .proto-screen{border-radius:64px}
+
+/* Desktop SaaS / Wide Browser Window Frame (1280x946) */
+.wide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+@media (max-width:960px){.wide-grid{grid-template-columns:1fr}}
+.desk-stage{padding:22px 20px 20px}
+.desk-dev{width:100%;aspect-ratio:1280 / 976;position:relative;overflow:hidden;border-radius:14px;background:#f8f7f4;box-shadow:0 0 0 1px rgba(17,17,19,.09),0 24px 48px -20px rgba(15,17,22,.2),0 6px 16px -8px rgba(15,17,22,.08);transition:transform .38s var(--ease),box-shadow .38s var(--ease)}
+.gcard:hover .desk-dev{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(17,17,19,.12),0 32px 60px -20px rgba(15,17,22,.26)}
+.desk-chrome{height:24px;padding:0 10px;display:flex;align-items:center;gap:5px;background:#f2f1ed;border-bottom:1px solid rgba(17,17,19,.07)}
+.desk-chrome i{width:7px;height:7px;border-radius:50%;background:rgba(17,17,19,.16);display:block}
+.desk-chrome i:nth-child(1){background:#ff5f57}
+.desk-chrome i:nth-child(2){background:#febc2e}
+.desk-chrome i:nth-child(3){background:#28c840}
+.desk-vp{position:relative;width:100%;aspect-ratio:1280 / 946;overflow:hidden}
+.desk-vp iframe,.desk-vp img.preview-shot{position:absolute;top:0;left:0;width:1280px;height:946px;border:0;transform-origin:0 0;transform:scale(var(--desk-s,.38));pointer-events:none;background:#fff}
+
+/* Desktop SaaS mode in Multi-Screen Canvas (#rail) */
+body.is-desk-detail .phone{width:1296px}
+body.is-desk-detail .bezel{width:1296px;height:962px;padding:8px;border-radius:18px;background:#e8e6e0;box-shadow:0 0 0 1px rgba(17,17,19,.12),0 34px 66px -22px rgba(0,0,0,.28)}
+body.is-desk-detail .bezel iframe,body.is-desk-detail .bezel img.preview-shot{width:1280px;height:946px;border-radius:12px;background:#fff}
+body.is-desk-detail .cap{width:calc(1296px * var(--z,1))}
 .bezel img.preview-shot{display:block;width:390px;height:844px;border:0;border-radius:46px;background:#fff;object-fit:cover;user-select:none;-webkit-user-drag:none}
 
 /* Floating Liquid Glass Hover Dock */

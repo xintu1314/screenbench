@@ -1,0 +1,14 @@
+{
+  "id": "saas-relaydesk",
+  "name": "静林刊台 · Relaydesk",
+  "en": "Relaydesk Newsletter SaaS",
+  "category": "极简",
+  "platform": "dashboard",
+  "tier": "free",
+  "order": 50,
+  "cover": "01-library",
+  "tagline": "暖亚麻纸感与深松青色打造的编辑级 Newsletter SaaS 工作台：刊期库、模板选择、块级编辑器与审核排期 4 屏完整闭环",
+  "scene": "SaaS 工作台 · 刊物编辑与排期 4 屏",
+  "swatches": ["#F8F7F4", "#155E60", "#E6EFEF", "#1B2120"],
+  "tags": ["SaaS 看板", "Newsletter", "块级编辑器", "亚麻纸感", "免费"]
+}
