@@ -744,3 +744,7 @@
 
 .rd-av{overflow:hidden}
 .rd-av img,.rd-art img,.rd-asset-thumb img,.rd-doc-hero img,.rd-preview-hero img{display:block;width:100%;height:100%;object-fit:cover}
+
+.rd-tpl-grid{gap:14px}
+.rd-wire{height:120px;padding:12px}
+.rd-tpl-meta{padding:11px 14px}
