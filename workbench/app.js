@@ -710,6 +710,7 @@ function render() {
       'is-on',
       (b.dataset.m === 'gallery' && (view === 'gallery' || view === 'detail')) ||
         (b.dataset.m === 'watch' && view === 'watch') ||
+        (b.dataset.m === 'fold' && view === 'fold') ||
         (b.dataset.m === 'dashboard' && view === 'dashboard') ||
         (b.dataset.m === 'web' && view === 'web') ||
         (b.dataset.m === 'game' && view === 'game') ||
@@ -754,7 +755,7 @@ function render() {
   if ($('#protoBtn')) $('#protoBtn').hidden = !(view === 'detail' && detailData?.style?.tier === 'pro' && (detailData?.screens?.length || 0) > 1);
 
   // main stage sections
-  const isWideView = view === 'watch' || view === 'dashboard' || view === 'web' || view === 'game' || view === 'datascreen';
+  const isWideView = view === 'watch' || view === 'fold' || view === 'dashboard' || view === 'web' || view === 'game' || view === 'datascreen';
   $('#gallery').hidden = view !== 'gallery';
   $('#motionSec').hidden = view !== 'motion';
   $('#system').hidden = view !== 'system';
@@ -920,6 +921,23 @@ const WIDE_CHANNELS = {
       ['Glanceable Hierarchy', 'Large tabular numerals, activity rings & high-contrast accents'],
       ['True-Black OLED & Crown', 'Concentric corners, edge-safe margins & crown scroll snaps'],
       ['Core Wearable Loops', 'Workouts, health vitals, media controls, timers & complications'],
+    ],
+  },
+  fold: {
+    zhTitle: '折叠屏 Duo',
+    enTitle: 'iPhone Duo / Foldable',
+    vp: '375 × 560 闭合外屏 ↔ 760 × 560 展开双栏',
+    zhDesc: '面向 iPhone Duo 与阔折叠形态的双屏设计系统——合上是单手速用的精致外屏，展开自动延展为双栏工作台与立体收纳空间。',
+    enDesc: 'Dual-form UI systems crafted for iPhone Duo & wide foldables—glanceable cover screen when folded, seamless split-view workspace when unfolded.',
+    zhPillars: [
+      ['开合态连续性', '闭合外屏与展开内屏共享视觉锚点，状态丝滑延展不割裂'],
+      ['阔折叠双栏排版', '拒绝生硬拉伸，展开即变左目录右画布、左控台右详情'],
+      ['中轴与物理质感', '兼顾铰链折痕视觉留白、双屏手势热区与拟物互动创意'],
+    ],
+    enPillars: [
+      ['Fold-to-Unfold Continuity', 'Shared visual anchors transition smoothly between cover & inner screens'],
+      ['Wide Split-View Layouts', 'Master-detail & dual-pane ergonomics instead of stretched mobile screens'],
+      ['Hinge-Safe Ergonomics', 'Center-crease safe zones, thumb reachability & playful physical metaphors'],
     ],
   },
   dashboard: {
@@ -1607,6 +1625,21 @@ async function copyAsyncText(fetchTextFn) {
   return { ok: copied, text: resolvedText, fetchError: null };
 }
 
+function trackStyleCopy(styleId, screenName = '') {
+  if (!IS_PUBLIC_DEMO || !styleId) return;
+  try {
+    fetch('/api/pro/entitlement?route=copy', {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        'content-type': 'application/json',
+        ...(authAccessToken ? { authorization: `Bearer ${authAccessToken}` } : {}),
+      },
+      body: JSON.stringify({ styleId, screen: screenName || '' }),
+    }).catch(() => {});
+  } catch {}
+}
+
 function flashCopyBtn(btn, en) {
   if (!btn) return;
   if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
@@ -1694,6 +1727,7 @@ async function copyStylePrompt(styleId, screenName = '', triggerBtn = null) {
   }
 
   flashCopyBtn(triggerBtn, en);
+  trackStyleCopy(styleId, screenName);
   toast(
     screenName
       ? (en ? `Copied "${fetchedMeta.style} · ${fetchedMeta.screen}" prompt for AI ✓` : `✓ 已复制「${fetchedMeta.style} · ${fetchedMeta.screen}」完整复刻代码，直接粘贴给 AI`)
@@ -1709,7 +1743,9 @@ function sortStylesByLikes(list) {
     const cb = styleVoteCounts[b.id] || { up: 0, down: 0 };
     const upDiff = (cb.up || 0) - (ca.up || 0);
     if (upDiff !== 0) return upDiff;
-    return ((cb.up || 0) - (cb.down || 0)) - ((ca.up || 0) - (ca.down || 0));
+    const netDiff = ((cb.up || 0) - (cb.down || 0)) - ((ca.up || 0) - (ca.down || 0));
+    if (netDiff !== 0) return netDiff;
+    return (Number(b.order) || 0) - (Number(a.order) || 0);
   });
 }
 const VOTE_UP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
@@ -1744,7 +1780,7 @@ async function fetchStyleVotes() {
       myStyleVotes = data.mine || {};
       syncVoteUI();
       if (view === 'gallery') renderGallery();
-      else if (['watch', 'dashboard', 'web', 'game', 'datascreen'].includes(view)) renderWideChannelView(view);
+      else if (['watch', 'fold', 'dashboard', 'web', 'game', 'datascreen'].includes(view)) renderWideChannelView(view);
     }
   } catch {}
 }
@@ -5815,8 +5851,8 @@ function applyWorkbenchLang(nextLang) {
   if (lb) lb.textContent = en ? '中文' : 'EN';
 
   const modeLabels = en
-    ? { gallery: 'Mobile Apps', watch: 'Watch / Micro', dashboard: 'Dashboards', web: 'Websites', game: 'Game UI', datascreen: 'Data Screens', motion: 'Motions', project: 'Projects', system: 'System', agent: 'Agent' }
-    : { gallery: '移动端 App', watch: '手表超小屏', dashboard: 'SaaS 看板', web: '网站设计', game: '游戏 UI', datascreen: '数据大屏', motion: '微动效', project: '我的项目', system: '规范', agent: 'AI 接入' };
+    ? { gallery: 'Mobile Apps', watch: 'Watch / Micro', fold: 'iPhone Duo', dashboard: 'Dashboards', web: 'Websites', game: 'Game UI', datascreen: 'Data Screens', motion: 'Motions', project: 'Projects', system: 'System', agent: 'Agent' }
+    : { gallery: '移动端 App', watch: '手表超小屏', fold: '折叠屏 Duo', dashboard: 'SaaS 看板', web: '网站设计', game: '游戏 UI', datascreen: '数据大屏', motion: '微动效', project: '我的项目', system: '规范', agent: 'AI 接入' };
   document.querySelectorAll('#mode button').forEach((b) => {
     const lbl = b.querySelector('.nav-lbl');
     if (modeLabels[b.dataset.m]) {
