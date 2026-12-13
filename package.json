@@ -1,6 +1,6 @@
 {
   "name": "screenbench",
-  "version": "0.2.5",
+  "version": "0.2.8",
   "description": "Mobile UI style library & MCP visual design workbench for AI coding agents (Claude Code, Cursor, Codex, Antigravity).",
   "type": "module",
   "license": "MIT",
@@ -65,7 +65,14 @@
     "styles/citrus/",
     "styles/crystal/",
     "styles/sunny/",
-    "styles/limeclub/"
+    "styles/limeclub/",
+    "styles/watch-focus/",
+    "styles/watch-summit/",
+    "styles/saas-relaydesk/",
+    "styles/saas-studioform/",
+    "styles/web-krono/",
+    "styles/fold-fridge-duo/",
+    "styles/fold-kaxia-duo/"
   ],
   "scripts": {
     "serve": "node bin/appbench.js serve",

@@ -35,7 +35,7 @@ When you ask an AI agent for *"a clean modern app UI"*, screen 1 looks passable 
 
 ## Visual Preview (Included Free Styles)
 
-> Explore all **41 multi-screen UI systems** & **36 interactive micro-motions** live at **[screenbench.dev/studio](https://screenbench.dev/studio/)**.
+> Explore all **67 multi-screen UI systems** & **50 interactive micro-motions** (including **14 WebGL2 Liquid Optics motions**) live at **[screenbench.dev/studio](https://screenbench.dev/studio/)**.
 
 | Waylight Mist | Color Bento | Gamify Arcade | Crystal Travel |
 | :---: | :---: | :---: | :---: |
@@ -131,7 +131,7 @@ screenbench mcp   [--dir ./design]           # Start stdio MCP server
 screenbench projects                         # List & inspect managed local projects
 screenbench styles                           # List all installed UI design systems
 screenbench update                           # Upgrade CLI to latest npm release
-screenbench activate <PRO-KEY>               # Unlock 17 Pro commercial styles offline
+screenbench activate <PRO-KEY>               # Unlock 38 Pro commercial styles & 42 Pro motions offline
 ```
 
 ---

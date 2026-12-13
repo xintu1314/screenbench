@@ -1,98 +1,317 @@
-<!-- title: 灵感插袋匣 -->
-<header class="appbar" style="background:transparent;justify-content:space-between;padding:6px var(--pad) 2px">
-  <h1 class="t-title" style="font-size:26px;font-weight:750;letter-spacing:-.025em">灵感匣</h1>
-  <div class="row" style="gap:8px">
-    <button class="icon-btn" style="width:34px;height:34px;background:#eef0f5"><i data-icon="search" style="width:16px;height:16px"></i></button>
-    <button class="icon-btn" style="width:34px;height:34px;background:#eef0f5"><i data-icon="sliders" style="width:16px;height:16px"></i></button>
-  </div>
-</header>
+<!-- title: 灵感匣 -->
+<style>
+  .fp-1to1 {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    padding: 4px 20px 104px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .fp-chip-dark {
+    height: 30px;
+    padding: 0 15px;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #36373A 0%, #1A1B1E 100%);
+    border: 0.5px solid #DDDADF;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+  }
+  .fp-chip-light {
+    height: 30px;
+    padding: 0 15px;
+    border-radius: 15px;
+    background: #F1EFF1;
+    border: 0.5px solid #DDDADF;
+    color: #191B21;
+    font-size: 11.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+  }
 
-<main class="page" style="gap:19px;padding-bottom:8px">
-  <div class="row" style="gap:8px">
-    <button class="chip is-active" style="height:31px;padding:0 14px;font-size:12.5px;font-weight:600">全部 28</button>
-    <button class="chip" style="height:31px;padding:0 14px;font-size:12.5px">置顶</button>
-    <button class="chip" style="height:31px;padding:0 14px;font-size:12.5px">待整理</button>
-  </div>
+  /* Exact 3-layer Figma Acrylic Pocket: Pocket Back -> Sandwiched Cards -> Translucent Front */
+  .fp-p3-hero {
+    position: relative;
+    height: 162px;
+    width: 100%;
+    flex: none;
+  }
+  .fp-p3-back {
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    top: 30px;
+    bottom: 0;
+    border-radius: 17px;
+    z-index: 1;
+  }
+  .fp-p3-front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56px;
+    bottom: 0;
+    border-radius: 19px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 0.9px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 6px 12px rgba(96, 89, 100, 0.16);
+    z-index: 4;
+  }
+  .fp-p3-card {
+    position: absolute;
+    z-index: 2;
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(42, 38, 48, 0.1);
+  }
+  .fp-p3-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+    row-gap: 16px;
+    flex: none;
+  }
+  .fp-p3-mini {
+    position: relative;
+    height: 132px;
+    width: 100%;
+  }
+  .fp-p3-mini .fp-p3-back { top: 32px; }
+  .fp-p3-mini .fp-p3-front { top: 58px; }
+  .fp-p3-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    padding-left: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #191B21;
+  }
+  .fp-p3-cnt {
+    min-width: 21px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: #F1EFF1;
+    border: 0.5px solid #DDDADF;
+    font-size: 11px;
+    font-weight: 500;
+    color: #191B21;
+    display: inline-grid;
+    place-items: center;
+  }
+  .fp-p3-stk {
+    position: absolute;
+    right: 11px;
+    bottom: 8px;
+    width: 30px;
+    height: 30px;
+    z-index: 6;
+    filter: drop-shadow(0 2px 3px rgba(69, 61, 71, 0.16));
+  }
+  .fp-p3-stk img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .fp-p3-hint {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: #9A98A0;
+    padding-bottom: 4px;
+  }
+</style>
 
-  <!-- Row 1: Wide Featured Minimal Frosted Pocket -->
-  <div class="fp-unit">
-    <div class="pocket-box" style="padding-top:26px">
-      <div class="pocket-back is-warm"></div>
-      <div class="peek-doc" style="left:22px;width:34%;height:72px;transform:rotate(-6deg)"></div>
-      <div class="peek-doc is-amber" style="left:34%;width:34%;height:76px;top:0;transform:rotate(2deg)"></div>
-      <div class="peek-doc is-mint" style="right:22px;width:32%;height:70px;transform:rotate(7deg)"></div>
-      <div class="pocket-glass is-warm" style="height:136px">
-        <span class="pocket-mark"></span>
-        <div class="die-sticker" style="background:#14161b">✦</div>
+<main class="fp-1to1">
+  <!-- Header -->
+  <header class="fp-hd" style="padding:2px 0 0;">
+    <h1 class="fp-title" style="font-size:25px;">灵感匣</h1>
+    <div style="display:flex;gap:8px;">
+      <div class="fp-ic-btn" style="width:35px;height:35px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </div>
+      <div class="fp-ic-btn" style="width:35px;height:35px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
       </div>
     </div>
-    <div class="fp-caption">春日视觉参考 <span class="cnt-pill">9</span></div>
+  </header>
+
+  <!-- Filter Chips -->
+  <div class="fp-pill-row" style="gap:10px;">
+    <span class="fp-chip-dark">全部 28</span>
+    <span class="fp-chip-light">置顶</span>
+    <span class="fp-chip-light">待整理</span>
   </div>
 
-  <!-- Row 2: Clean Minimal Pair -->
-  <div class="grid-2" style="gap:16px">
-    <div class="fp-unit">
-      <div class="pocket-box">
-        <div class="pocket-back"></div>
-        <div class="peek-doc" style="left:16px;width:54%;height:68px;transform:rotate(-6deg)"></div>
-        <div class="peek-doc is-sky" style="right:14px;width:48%;height:64px;top:5px;transform:rotate(6deg)"></div>
-        <div class="pocket-glass" style="height:132px">
-          <span class="pocket-mark"></span>
-          <div class="die-sticker" style="background:#2563eb">⌘</div>
+  <!-- Hero 3-Layer Frosted Pocket: 春日视觉参考 -->
+  <section class="fp-p3-hero">
+    <div class="fp-p3-back" style="background:linear-gradient(180deg, rgba(239,220,164,0.72) 0%, rgba(255,254,252,0.5) 100%);"></div>
+
+    <!-- Sandwiched Cards (extend behind translucent front!) -->
+    <div class="fp-p3-card" style="left:12px;top:10px;width:126px;height:74px;">
+      <img src="/style-assets/paper/architecture.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+    </div>
+    <div class="fp-p3-card" style="left:144px;top:12px;width:64px;height:78px;background:#FFFAEB;transform:rotate(7deg);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:28px;font-weight:400;color:#191B21;">
+      Aa
+    </div>
+    <div class="fp-p3-card" style="right:14px;top:10px;width:104px;height:82px;background:#FFFDF5;transform:rotate(7deg);padding:10px 11px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;align-items:start;">
+      <div style="height:34px;border-radius:3px;background:#F4D676;"></div>
+      <div style="height:34px;border-radius:3px;background:#FBE4A6;"></div>
+      <div style="height:34px;border-radius:3px;background:#D8D1B6;"></div>
+    </div>
+
+    <!-- Translucent Pocket Front -->
+    <div class="fp-p3-front" style="background:linear-gradient(180deg, rgba(255,254,247,0.52) 0%, rgba(239,220,164,0.76) 100%);padding:36px 24px 16px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:15px;height:15px;border-radius:50%;background:#63C5A6;color:#fff;display:grid;place-items:center;">
+          <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
+        </span>
+        <span style="font-size:17px;font-weight:700;color:#191B21;">春日视觉参考</span>
+      </div>
+      <div style="font-size:12px;color:#8C8A92;margin-top:4px;padding-left:23px;">9 张</div>
+    </div>
+
+    <div class="fp-p3-stk" style="width:32px;height:32px;right:14px;bottom:10px;transform:rotate(-5deg);">
+      <img src="/style-assets/paper/sticker-sparkle.svg" alt="" />
+    </div>
+  </section>
+
+  <!-- 2x2 Grid of 3-Layer Frosted Pockets -->
+  <section class="fp-p3-grid">
+    <!-- 1. 组件碎片 -->
+    <div>
+      <div class="fp-p3-mini">
+        <div class="fp-p3-back" style="background:linear-gradient(180deg, rgba(207,221,242,0.74) 0%, rgba(255,254,252,0.5) 100%);"></div>
+        <div class="fp-p3-card" style="left:6px;top:0;width:106px;height:78px;background:#FFFFFF;transform:rotate(-6deg);padding:9px 8px;font-size:7.5px;line-height:1.35;color:#545888;font-family:ui-monospace,monospace;">
+          const Button = () =&gt; {<br/>&nbsp;return (<br/>&nbsp;&nbsp;&lt;button /&gt;<br/>&nbsp;);
+        </div>
+        <div class="fp-p3-card" style="right:10px;top:22px;width:68px;height:62px;background:#E4ECFF;display:flex;align-items:flex-start;justify-content:center;padding-top:12px;">
+          <div style="width:28px;height:14px;border-radius:7px;background:#8DABFC;padding:1.5px;display:flex;justify-content:flex-end;">
+            <div style="width:11px;height:11px;border-radius:50%;background:#FFFFFF;"></div>
+          </div>
+        </div>
+        <div class="fp-p3-front" style="background:linear-gradient(180deg, rgba(255,254,247,0.5) 0%, rgba(207,221,242,0.78) 100%);"></div>
+        <div class="fp-p3-stk" style="transform:rotate(6deg);"><img src="/style-assets/paper/sticker-command.svg" alt="" /></div>
+      </div>
+      <div class="fp-p3-label"><span>组件碎片</span><span class="fp-p3-cnt">6</span></div>
+    </div>
+
+    <!-- 2. 胶片小样 -->
+    <div>
+      <div class="fp-p3-mini">
+        <div class="fp-p3-back" style="background:linear-gradient(180deg, rgba(240,216,209,0.74) 0%, rgba(255,254,252,0.5) 100%);"></div>
+        <div class="fp-p3-card" style="left:6px;top:2px;width:70px;height:78px;">
+          <img src="/style-assets/paper/blossom.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div class="fp-p3-card" style="right:10px;top:10px;width:64px;height:74px;">
+          <img src="/style-assets/paper/architecture.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div class="fp-p3-front" style="background:linear-gradient(180deg, rgba(255,254,247,0.5) 0%, rgba(240,216,209,0.78) 100%);"></div>
+        <div class="fp-p3-stk" style="transform:rotate(6deg);"><img src="/style-assets/paper/sticker-camera.svg" alt="" /></div>
+      </div>
+      <div class="fp-p3-label"><span>胶片小样</span><span class="fp-p3-cnt">8</span></div>
+    </div>
+
+    <!-- 3. 风味豆单 -->
+    <div>
+      <div class="fp-p3-mini">
+        <div class="fp-p3-back" style="background:linear-gradient(180deg, rgba(239,218,158,0.74) 0%, rgba(255,254,252,0.5) 100%);"></div>
+        <div class="fp-p3-card" style="left:12px;top:0;width:118px;height:82px;background:#F6EAD3;transform:rotate(-5deg);padding:10px 10px;">
+          <div style="font-size:15px;font-weight:700;line-height:1.25;color:#191B21;">Espresso<br/>Blend</div>
+          <div style="font-size:8px;color:#5A5346;margin-top:3px;">中深烘焙</div>
+        </div>
+        <div class="fp-p3-front" style="background:linear-gradient(180deg, rgba(255,254,247,0.5) 0%, rgba(239,218,158,0.78) 100%);"></div>
+        <div class="fp-p3-stk" style="transform:rotate(6deg);"><img src="/style-assets/paper/sticker-coffee.svg" alt="" /></div>
+      </div>
+      <div class="fp-p3-label"><span>风味豆单</span><span class="fp-p3-cnt">3</span></div>
+    </div>
+
+    <!-- 4. 字体排印 -->
+    <div>
+      <div class="fp-p3-mini">
+        <div class="fp-p3-back" style="background:linear-gradient(180deg, rgba(222,218,231,0.74) 0%, rgba(255,254,252,0.5) 100%);"></div>
+        <div class="fp-p3-card" style="left:14px;top:2px;width:64px;height:80px;background:#F9F7FB;transform:rotate(-5deg);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:29px;font-weight:400;color:#191B21;">
+          Ag
+        </div>
+        <div class="fp-p3-card" style="right:14px;top:12px;width:64px;height:76px;background:#FBFAFE;transform:rotate(6deg);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:24px;font-family:Georgia,serif;color:#191B21;">
+          Ag
+        </div>
+        <div class="fp-p3-front" style="background:linear-gradient(180deg, rgba(255,254,247,0.5) 0%, rgba(222,218,231,0.78) 100%);"></div>
+        <div class="fp-p3-stk" style="width:32px;height:32px;transform:rotate(-4deg);">
+          <img src="/style-assets/paper/sticker-aa-bg.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;" />
+          <img src="/style-assets/paper/sticker-aa-inner.svg" alt="" style="position:absolute;inset:12%;width:76%;height:76%;" />
+          <span style="position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:500;color:#3F3E3A;">Aa</span>
         </div>
       </div>
-      <div class="fp-caption">组件碎片 <span class="cnt-pill">6</span></div>
+      <div class="fp-p3-label"><span>字体排印</span><span class="fp-p3-cnt">2</span></div>
     </div>
 
-    <div class="fp-unit">
-      <div class="pocket-box">
-        <div class="pocket-back"></div>
-        <div class="peek-doc is-coral" style="left:14px;width:54%;height:68px;transform:rotate(-7deg)"></div>
-        <div class="peek-doc" style="right:16px;width:48%;height:64px;top:5px;transform:rotate(5deg)"></div>
-        <div class="pocket-glass" style="height:132px">
-          <span class="pocket-mark"></span>
-          <div class="die-sticker is-round" style="background:#ff6a5b"><i data-icon="camera" style="width:17px;height:17px"></i></div>
+    <!-- 5. 书店光影 (Row 3 Left) -->
+    <div>
+      <div class="fp-p3-mini">
+        <div class="fp-p3-back" style="background:linear-gradient(180deg, rgba(196,228,214,0.74) 0%, rgba(255,254,252,0.5) 100%);"></div>
+        <div class="fp-p3-card" style="left:6px;top:2px;width:78px;height:78px;transform:rotate(-3deg);">
+          <img src="/style-assets/paper/bookstore.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div class="fp-p3-card" style="right:8px;top:10px;width:68px;height:72px;background:#F4FBF7;transform:rotate(5deg);padding:8px 7px;font-size:9px;font-weight:600;color:#2E5A47;line-height:1.3;">
+          Daikanyama<br/>T-Site
+        </div>
+        <div class="fp-p3-front" style="background:linear-gradient(180deg, rgba(255,254,247,0.5) 0%, rgba(196,228,214,0.78) 100%);"></div>
+        <div class="fp-p3-stk" style="background:#CBE8D8;border-radius:8px;border:2px solid #FFFFFF;display:grid;place-items:center;transform:rotate(5deg);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#285844" stroke-width="2" stroke-linecap="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
         </div>
       </div>
-      <div class="fp-caption">胶片小样 <span class="cnt-pill">8</span></div>
-    </div>
-  </div>
-
-  <!-- Row 3: Second Clean Minimal Pair (Fills Full Screen Naturally!) -->
-  <div class="grid-2" style="gap:16px">
-    <div class="fp-unit">
-      <div class="pocket-box">
-        <div class="pocket-back is-warm"></div>
-        <div class="peek-doc is-amber" style="left:16px;width:54%;height:68px;transform:rotate(-5deg)"></div>
-        <div class="peek-doc" style="right:14px;width:48%;height:64px;top:5px;transform:rotate(6deg)"></div>
-        <div class="pocket-glass is-warm" style="height:132px">
-          <span class="pocket-mark"></span>
-          <div class="die-sticker is-round" style="background:#10b981"><i data-icon="cup" style="width:17px;height:17px"></i></div>
-        </div>
-      </div>
-      <div class="fp-caption">风味豆单 <span class="cnt-pill">3</span></div>
+      <div class="fp-p3-label"><span>书店光影</span><span class="fp-p3-cnt">5</span></div>
     </div>
 
-    <div class="fp-unit">
-      <div class="pocket-box">
-        <div class="pocket-back"></div>
-        <div class="peek-doc is-mint" style="left:16px;width:54%;height:68px;transform:rotate(-6deg)"></div>
-        <div class="peek-doc is-sky" style="right:14px;width:48%;height:64px;top:5px;transform:rotate(5deg)"></div>
-        <div class="pocket-glass" style="height:132px">
-          <span class="pocket-mark"></span>
-          <div class="die-sticker" style="background:#18181b">Aa</div>
+    <!-- 6. 纸纹肌理 (Row 3 Right) -->
+    <div>
+      <div class="fp-p3-mini">
+        <div class="fp-p3-back" style="background:linear-gradient(180deg, rgba(232,214,238,0.74) 0%, rgba(255,254,252,0.5) 100%);"></div>
+        <div class="fp-p3-card" style="left:6px;top:2px;width:82px;height:78px;transform:rotate(-4deg);">
+          <img src="/style-assets/paper/warm-cream.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div class="fp-p3-card" style="right:8px;top:12px;width:62px;height:70px;background:#FFFFFF;transform:rotate(5deg);padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+          <div style="border-radius:4px;background:#F4D676;"></div>
+          <div style="border-radius:4px;background:#E2D1F0;"></div>
+          <div style="border-radius:4px;background:#D6E2F5;"></div>
+          <div style="border-radius:4px;background:#F5D4CC;"></div>
+        </div>
+        <div class="fp-p3-front" style="background:linear-gradient(180deg, rgba(255,254,247,0.5) 0%, rgba(232,214,238,0.78) 100%);"></div>
+        <div class="fp-p3-stk" style="background:#E6D6F5;border-radius:50%;border:2px solid #FFFFFF;display:grid;place-items:center;transform:rotate(-6deg);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#7D5BA6"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
         </div>
       </div>
-      <div class="fp-caption">字体排印 <span class="cnt-pill">2</span></div>
+      <div class="fp-p3-label"><span>纸纹肌理</span><span class="fp-p3-cnt">4</span></div>
     </div>
-  </div>
+  </section>
 </main>
 
-<div class="liquid-dock-wrap">
-  <nav class="liquid-bar">
-    <button class="paper-tab is-active"><i data-icon="grid"></i><span>插袋</span></button>
-    <button class="paper-tab"><i data-icon="list"></i><span>流览</span></button>
-    <button class="paper-tab"><i data-icon="tag"></i><span>贴纸</span></button>
-    <button class="liquid-add-btn" aria-label="新建"><i data-icon="plus" style="width:18px;height:18px"></i></button>
+<div style="position:fixed;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg, rgba(242,239,243,0) 0%, rgba(242,239,243,0.9) 55%, #F2EFF3 100%);pointer-events:none;z-index:15;"></div>
+
+<div class="fp-nav-wrap">
+  <nav class="fp-nav">
+    <div class="fp-tab is-on">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>插袋</span>
+    </div>
+    <div class="fp-tab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>浏览</span>
+    </div>
+    <div class="fp-tab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l6.59-6.59a1 1 0 0 0 0-1.41L12 2Z"/><circle cx="7" cy="7" r="1"/></svg>
+      <span>贴纸</span>
+    </div>
   </nav>
+  <div class="fp-fab">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </div>
 </div>

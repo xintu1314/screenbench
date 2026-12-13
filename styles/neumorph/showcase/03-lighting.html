@@ -1,35 +1,194 @@
-<!-- title: 灯光调色 -->
-<header class="appbar" style="background:transparent">
-  <div class="appbar-left"><button class="neu-ic" style="width:36px;height:36px;box-shadow:var(--neu-sm)"><i data-icon="chevron-left"></i></button></div>
-  <div class="appbar-title">全屋灯光</div>
-  <div class="appbar-right"><button class="neu-btn-sm">全关</button></div>
-</header>
-<main class="page" style="gap:18px">
-  <div class="neu-card stack" style="--gap:18px">
-    <div class="spread"><b style="font-size:16px">客厅主灯 · 暖白</b><b class="t-num" style="font-size:18px">74%</b></div>
-    <div class="neu-well" style="height:16px;padding:3px">
-      <div style="width:74%;height:100%;border-radius:999px;background:#2b2f38"></div>
+<!-- title: 灯光 · 3D 雕塑灯具与色温光晕 -->
+<style>
+.lt-stage {
+  position: relative;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lt-lamp-img {
+  position: relative;
+  z-index: 2;
+  width: 286px;
+  height: 286px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06) brightness(1.07);
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 52%, #000 48%, transparent 92%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 52%, #000 48%, transparent 92%);
+}
+.lt-halo {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 230px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 165, 72, 0.48) 0%, rgba(240, 165, 72, 0) 72%);
+  transition: background 0.45s ease, opacity 0.25s ease, transform 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.lt-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.lt-kelvin-badge {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--warm-amber-soft);
+  color: var(--warm-amber);
+  font-size: 11.5px;
+  font-weight: 650;
+  transition: background 0.3s, color 0.3s;
+}
+.lt-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.lt-preset {
+  padding: 12px 10px;
+  border-radius: 18px;
+  background: #ECEFF3;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--neu-sm);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lt-preset.is-on {
+  background: #E2E6EC;
+  box-shadow: var(--neu-in);
+}
+.lt-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin: 0 auto 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.lt-preset b { display: block; font-size: 12.5px; color: var(--ink); }
+.lt-preset span { font-size: 10.5px; color: var(--muted); }
+
+.lt-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lt-range {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  background: #DDE1E7;
+  box-shadow: var(--neu-in);
+  outline: none;
+}
+.lt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--warm-amber);
+  box-shadow: 0 4px 10px rgba(28, 32, 41, 0.2);
+  cursor: pointer;
+}
+</style>
+
+<div class="neu-screen">
+  <section class="neu-hero-bleed">
+    <div class="neu-topbar">
+      <div class="neu-room-pill"><span class="neu-dot is-warm"></span><span>客厅主灯 · 陶瓷穹顶</span></div>
+      <div class="neu-sw is-on is-warm" id="ltPower"><i></i></div>
     </div>
-    <div class="spread"><b style="font-size:14px">色温调节</b><span class="t-caption">3800K 柔和阅读</span></div>
-    <div class="neu-well" style="height:16px;padding:3px">
-      <div style="width:52%;height:100%;border-radius:999px;background:linear-gradient(90deg,#d9a76a,#8a929f)"></div>
+
+    <div class="lt-stage">
+      <div class="lt-halo" id="ltHalo"></div>
+      <img class="lt-lamp-img" src="/style-assets/neumorph/lamp-hero.webp" alt="3D 极简陶瓷台灯">
+    </div>
+  </section>
+
+  <div class="neu-body">
+    <div class="lt-head">
+      <div>
+        <span style="font-size:11.5px;font-weight:600;color:var(--ink-2);display:block;margin-bottom:4px">当前光通量</span>
+        <span class="neu-hero-metric" id="ltBri">76</span><span class="neu-hero-unit">%</span>
+      </div>
+      <span class="lt-kelvin-badge" id="ltKBadge">2700K · 暖烛氛围</span>
+    </div>
+
+    <div class="neu-card">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:10px">
+        <span>无级调光</span>
+        <span id="ltLux">320 lux</span>
+      </div>
+      <div class="lt-slider-wrap">
+        <i data-icon="moon" style="width:15px;height:15px;color:var(--muted)"></i>
+        <input id="ltRange" class="lt-range" type="range" min="10" max="100" value="76">
+        <i data-icon="sun" style="width:16px;height:16px;color:var(--warm-amber)"></i>
+      </div>
+    </div>
+
+    <div class="lt-presets" id="ltPresets">
+      <button type="button" class="lt-preset is-on" data-k="2700K · 暖烛氛围" data-rgba="240,165,72" data-accent="#E58A3C" data-bg="rgba(229,138,60,0.14)">
+        <div class="lt-swatch" style="background:#F0A548"></div>
+        <b>暖烛</b><span>2700K</span>
+      </button>
+      <button type="button" class="lt-preset" data-k="4000K · 自然日光" data-rgba="245,222,175" data-accent="#9A7B4F" data-bg="rgba(154,123,79,0.14)">
+        <div class="lt-swatch" style="background:#F3E2BD"></div>
+        <b>自然</b><span>4000K</span>
+      </button>
+      <button type="button" class="lt-preset" data-k="5600K · 专注阅读" data-rgba="125,180,255" data-accent="#2F7CF6" data-bg="rgba(47,124,246,0.12)">
+        <div class="lt-swatch" style="background:#8CC0FF"></div>
+        <b>专注</b><span>5600K</span>
+      </button>
     </div>
   </div>
 
-  <div class="grid-3" style="gap:12px">
-    <div class="neu-card stack" style="align-items:center;padding:16px 8px;--gap:10px"><div class="neu-ic"><i data-icon="flame"></i></div><b style="font-size:12px">阅读</b></div>
-    <div class="neu-card stack" style="align-items:center;padding:16px 8px;--gap:10px;box-shadow:var(--neu-in)"><div class="neu-ic"><i data-icon="moon"></i></div><b style="font-size:12px">观影</b></div>
-    <div class="neu-card stack" style="align-items:center;padding:16px 8px;--gap:10px"><div class="neu-ic"><i data-icon="star"></i></div><b style="font-size:12px">会客</b></div>
-  </div>
+  <nav class="neu-dock" aria-label="主导航">
+    <span class="neu-tab"><i data-icon="home"></i><span>中控</span></span>
+    <span class="neu-tab"><i data-icon="flame"></i><span>能耗</span></span>
+    <span class="neu-tab is-active"><i data-icon="sun"></i><span>灯光</span></span>
+    <span class="neu-tab"><i data-icon="grid"></i><span>场景</span></span>
+  </nav>
+</div>
 
-  <div class="neu-pill" style="margin-top:auto">
-    <div class="grow stack" style="--gap:2px"><b style="font-size:14px">日落自动渐亮</b><span class="t-caption" style="font-size:11px">17:45 根据日照自动开启氛围灯</span></div>
-    <div class="switch is-on"></div>
-  </div>
-</main>
-<nav class="neu-dock">
-  <button class="neu-tab"><i data-icon="home" style="width:17px;height:17px"></i><span>中控</span></button>
-  <button class="neu-tab"><i data-icon="flame" style="width:17px;height:17px"></i><span>能耗</span></button>
-  <button class="neu-tab is-active"><i data-icon="sun" style="width:17px;height:17px"></i><span>灯光</span></button>
-  <button class="neu-tab"><i data-icon="grid" style="width:17px;height:17px"></i><span>场景</span></button>
-</nav>
+<script>
+(() => {
+  const halo = document.getElementById('ltHalo');
+  const range = document.getElementById('ltRange');
+  const briEl = document.getElementById('ltBri');
+  const luxEl = document.getElementById('ltLux');
+  const badge = document.getElementById('ltKBadge');
+  const pwr = document.getElementById('ltPower');
+  let rgb = '240,165,72', on = true;
+
+  function updateHalo() {
+    const v = Number(range.value);
+    briEl.textContent = String(v);
+    luxEl.textContent = Math.round(v * 4.2) + ' lux';
+    const alpha = on ? (0.14 + (v / 100) * 0.44).toFixed(2) : '0';
+    halo.style.background = `radial-gradient(circle, rgba(${rgb},${alpha}) 0%, rgba(${rgb},0) 72%)`;
+    halo.style.transform = `translate(-50%,-50%) scale(${on ? (0.8 + v / 250).toFixed(2) : 0.6})`;
+  }
+  range.addEventListener('input', updateHalo);
+  pwr.addEventListener('click', () => { on = !on; pwr.classList.toggle('is-on', on); updateHalo(); });
+  document.querySelectorAll('#ltPresets .lt-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#ltPresets .lt-preset').forEach((b) => b.classList.toggle('is-on', b === btn));
+      rgb = btn.dataset.rgba;
+      badge.textContent = btn.dataset.k;
+      badge.style.color = btn.dataset.accent;
+      badge.style.background = btn.dataset.bg;
+      updateHalo();
+    });
+  });
+  updateHalo();
+})();
+</script>

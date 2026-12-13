@@ -4,18 +4,25 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>42 套多屏 UI 风格库与 36 个微动效在线预览 — ScreenBench Studio</title>
-<meta name="description" content="在线交互预览 ScreenBench 42 套高定多屏 UI 风格（24 套免费 + 18 套商业 Pro）与 36 个微动效，一键复制 Design Tokens 与完整参考代码给 Claude Code、Cursor 与 Codex 1:1 复刻。">
+<title>多屏 UI 风格库与 50 个微动效在线预览 — ScreenBench Studio</title>
+<meta name="description" content="在线交互预览 ScreenBench 高定多屏 UI 风格（覆盖移动端 App、智能手表、折叠屏 Duo 与 SaaS 后台）与 50 个微动效（含 14 个原生 WebGL2 液态玻璃动效），一键复制 Design Tokens 与完整参考代码给 Claude Code、Cursor 与 Codex 1:1 复刻。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://screenbench.dev/studio/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='4' width='92' height='92' rx='18' fill='%23141414'/%3E%3Crect x='14' y='28' width='17' height='5' rx='1.8' fill='%23fff'/%3E%3Crect x='20' y='31' width='5' height='38' fill='%23fff'/%3E%3Crect x='14' y='67' width='17' height='5' rx='1.8' fill='%23fff'/%3E%3Crect x='38' y='26' width='48' height='13.5' fill='%23fff'/%3E%3Crect x='38' y='44' width='11.5' height='30' fill='%23fff'/%3E%3Crect x='53.5' y='44' width='32.5' height='30' fill='%23fff'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ScreenBench">
-<meta property="og:title" content="ScreenBench Studio — 42 套多屏 UI 风格库与微动效工作台">
-<meta property="og:description" content="24 套免费 + 18 套商业 Pro 多屏设计规范，36 个实时微动效，一键复制给 Claude Code / Cursor / Codex 复刻。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="ScreenBench Studio — 57 套多屏 UI 风格库与微动效工作台">
+<meta property="og:description" content="高定多屏设计规范（移动端/手表/折叠屏/SaaS），50 个实时微动效（含 14 个 WebGL2 液态玻璃动效），一键复制给 Claude Code / Cursor / Codex 复刻。">
 <meta property="og:url" content="https://screenbench.dev/studio/">
-<meta property="og:image" content="https://cdn.screenbench.dev/pro-previews/stillwave/01-today.png?v=3">
+<meta property="og:image" content="https://screenbench.dev/site/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DZhao63405">
+<meta name="twitter:title" content="ScreenBench Studio — 57 Multi-Screen UI Systems &amp; Micro-Motions">
+<meta name="twitter:description" content="Multi-screen UI design systems across Mobile, Watch, Foldable Duo &amp; SaaS Dashboard, plus 50 physics &amp; WebGL2 Liquid Optics micro-motions for AI coding agents.">
+<meta name="twitter:image" content="https://screenbench.dev/site/og-cover.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,9 +36,9 @@
     },
     {
       "@type": "Product",
-      "name": "ScreenBench Pro — 42 套多屏 UI 设计系统与微动效商业包",
-      "image": "https://cdn.screenbench.dev/pro-previews/stillwave/01-today.png?v=3",
-      "description": "解锁全部 18 套商业级多屏 UI 风格源码、36 个物理微动效与离线 CLI 资产包（支持 2 台个人设备）。",
+      "name": "ScreenBench Pro — 57 套多屏 UI 设计系统与微动效商业包",
+      "image": "https://screenbench.dev/site/og-cover.png",
+      "description": "解锁全部商业级多屏 UI 风格源码（覆盖移动端、手表、SaaS 后台）、50 个物理与 WebGL2 液态玻璃微动效与离线 CLI 资产包（支持 2 台个人设备）。",
       "brand": { "@type": "Brand", "name": "ScreenBench" },
       "offers": [
         { "@type": "Offer", "priceCurrency": "CNY", "price": "99.00", "availability": "https://schema.org/InStock", "url": "https://screenbench.dev/studio/" },
@@ -54,36 +61,64 @@
     <button class="sb-close-btn" id="sbCloseBtn" type="button" aria-label="关闭导航菜单">×</button>
   </div>
 
-  <div class="sb-side-sec">
-    <div class="sb-side-k" id="sbNavSec1">设计系统</div>
-    <nav class="mode sb-nav-list" id="mode" role="group" aria-label="视图">
-      <button data-m="gallery" class="is-on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span class="nav-lbl">移动端 App</span></button>
-      <button data-m="watch"><svg viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6V3.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V6M9 18v2.5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V18M17.5 10h1.5v2.5h-1.5"/></svg><span class="nav-lbl">手表超小屏</span></button>
-      <button data-m="fold"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="8.5" height="15" rx="2"/><rect x="12.5" y="4.5" width="8.5" height="15" rx="2"/><path d="M12 4.5v15" stroke-dasharray="2 2"/></svg><span class="nav-lbl">折叠屏 Duo</span><em class="sb-nav-tag">NEW</em></button>
-      <button data-m="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M9 11h12"/></svg><span class="nav-lbl">SaaS 看板</span><em class="sb-nav-tag">NEW</em></button>
-      <button data-m="web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="nav-lbl">网站设计</span></button>
-      <button data-m="game"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="4"/><path d="M7.5 12h3M9 10.5v3"/><circle cx="15.5" cy="11" r=".8" fill="currentColor"/><circle cx="17.5" cy="13" r=".8" fill="currentColor"/></svg><span class="nav-lbl">游戏 UI</span></button>
-      <button data-m="datascreen"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20h8M12 17v3M6.5 13l3-3 2.5 2 4.5-4.5"/></svg><span class="nav-lbl">数据大屏</span></button>
-      <button data-m="motion"><svg viewBox="0 0 24 24"><path d="M5 12c2.5-6 5.5-6 7 0s4.5 6 7 0"/><circle cx="12" cy="12" r="2"/></svg><span class="nav-lbl">微动效</span></button>
-      <div class="sb-side-k sb-side-k-in" id="sbNavSecWork">工作流</div>
-      <button data-m="project"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span class="nav-lbl">我的项目</span></button>
-      <button data-m="system"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="nav-lbl">规范</span></button>
-      <button data-m="agent"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span class="nav-lbl">AI 接入</span></button>
-    </nav>
-  </div>
+  <div class="sb-side-scroll">
+    <div class="sb-side-sec">
+      <div class="sb-side-k" id="sbNavSec1">设计系统</div>
+      <nav class="mode sb-nav-list" id="mode" role="group" aria-label="视图">
+        <div class="sb-tree is-open" data-tree="mobile">
+          <button class="sb-tree-head" type="button" aria-expanded="true">
+            <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+            <span class="sb-tree-lbl" id="sbTreeMobile">移动与穿戴</span>
+            <span class="sb-tree-pm" aria-hidden="true"></span>
+          </button>
+          <div class="sb-tree-list">
+            <button data-m="gallery" class="is-on"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span class="nav-lbl">移动端 App</span></button>
+            <button data-m="watch"><svg viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6V3.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V6M9 18v2.5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V18M17.5 10h1.5v2.5h-1.5"/></svg><span class="nav-lbl">手表超小屏</span></button>
+            <button data-m="fold"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="8.5" height="15" rx="2"/><rect x="12.5" y="4.5" width="8.5" height="15" rx="2"/><path d="M12 4.5v15" stroke-dasharray="2 2"/></svg><span class="nav-lbl">折叠屏 Duo</span></button>
+          </div>
+        </div>
 
-  <div class="sb-side-sec">
-    <div class="sb-side-k" id="sbNavSec2">成品与笔记</div>
-    <div class="sb-nav-list">
-      <button class="sb-nav-item sites-nav-link" id="sitesNavBtn" type="button" data-m="sites" title="独立授权的可上线商业整站源码（不含在 Pro 买断内）">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>
-        <span class="nav-lbl">整站源码</span>
-        <em class="sb-nav-tag" id="sitesNavTag">独立授权</em>
-      </button>
-      <a class="sb-nav-item" href="/notes/" title="AI 设计学习笔记">
-        <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13l-4-2.5L11 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
-        <span class="nav-lbl" id="notesNavLbl">设计笔记</span>
-      </a>
+        <div class="sb-tree is-open" data-tree="desktop">
+          <button class="sb-tree-head" type="button" aria-expanded="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M9 11h12"/></svg>
+            <span class="sb-tree-lbl" id="sbTreeDesktop">桌面与大屏</span>
+            <span class="sb-tree-pm" aria-hidden="true"></span>
+          </button>
+          <div class="sb-tree-list">
+            <button data-m="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M9 11h12"/></svg><span class="nav-lbl">SaaS 后台</span></button>
+            <button data-m="web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="nav-lbl">网站设计</span></button>
+            <button data-m="game"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="4"/><path d="M7.5 12h3M9 10.5v3"/><circle cx="15.5" cy="11" r=".8" fill="currentColor"/><circle cx="17.5" cy="13" r=".8" fill="currentColor"/></svg><span class="nav-lbl">游戏 UI</span></button>
+            <button data-m="datascreen"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20h8M12 17v3M6.5 13l3-3 2.5 2 4.5-4.5"/></svg><span class="nav-lbl">数据大屏</span></button>
+          </div>
+        </div>
+
+        <button data-m="motion"><svg viewBox="0 0 24 24"><path d="M5 12c2.5-6 5.5-6 7 0s4.5 6 7 0"/><circle cx="12" cy="12" r="2"/></svg><span class="nav-lbl">微动效</span></button>
+        <button data-m="appmotion"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M9.5 12c1.1-2.4 2.2-2.4 3.3 0s2.2 2.4 3.3 0"/></svg><span class="nav-lbl">App 动效</span></button>
+        <div class="sb-side-k sb-side-k-in" id="sbNavSecWork">工作流</div>
+        <button data-m="project"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span class="nav-lbl">我的项目</span></button>
+        <button data-m="system"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="nav-lbl">规范</span></button>
+        <button data-m="agent"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span class="nav-lbl">AI 接入</span></button>
+      </nav>
+    </div>
+
+    <div class="sb-side-sec">
+      <div class="sb-side-k" id="sbNavSec2">成品与笔记</div>
+      <div class="sb-nav-list">
+        <button class="sb-nav-item" id="customUiNavBtn" type="button" title="提交你的产品需求，1v1 定制专属 UI，¥199 起，定制即赠 Pro 永久会员">
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3Z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg>
+          <span class="nav-lbl" id="customUiNavLbl">定制 UI</span>
+          <em class="sb-nav-tag" id="customUiNavTag">送 Pro</em>
+        </button>
+        <button class="sb-nav-item sites-nav-link" id="sitesNavBtn" type="button" data-m="sites" title="独立授权的可上线商业整站源码（不含在 Pro 买断内）">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg>
+          <span class="nav-lbl">整站源码</span>
+          <em class="sb-nav-tag" id="sitesNavTag">独立授权</em>
+        </button>
+        <a class="sb-nav-item" href="/notes/" title="AI 设计学习笔记">
+          <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13l-4-2.5L11 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+          <span class="nav-lbl" id="notesNavLbl">设计笔记</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -92,6 +127,25 @@
       <div class="sb-pro-top"><b>Pro 买断</b><span>¥99</span></div>
       <div class="sb-pro-sub" id="sbProSub">含全部 UI 与动效 · 不含独立站</div>
     </button>
+    <div class="auth-wrap" id="authWrap">
+      <button class="auth-btn" id="authBtn" type="button">登录</button>
+      <div class="auth-menu" id="authMenu" hidden>
+        <div class="auth-menu-head">
+          <div class="auth-menu-row">
+            <b id="authMenuName">—</b>
+            <span class="auth-tier-pill" id="authMenuTier">FREE</span>
+          </div>
+          <span class="auth-menu-email" id="authMenuEmail">—</span>
+        </div>
+        <button type="button" id="authAgentSetupBtn"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span class="am-lbl">Agent 接入</span></button>
+        <button type="button" id="authUpgradeBtn"><svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><span class="am-lbl">升级 Pro</span></button>
+        <div class="auth-menu-sep" id="authDevSep"></div>
+        <button type="button" id="authSyncTokBtn" hidden><svg viewBox="0 0 24 24"><path d="M17.5 19H9a5 5 0 1 1 .9-9.9A6 6 0 0 1 21 12a4.5 4.5 0 0 1-3.5 7Z"/></svg><span class="am-lbl">云同步口令</span><svg class="am-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        <button type="button" id="authLicenseBtn" hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M18.5 4.5 21 7"/></svg><span class="am-lbl">CLI 激活命令</span><svg class="am-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        <div class="auth-menu-sep"></div>
+        <button type="button" id="authLogoutBtn" class="is-danger"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="am-lbl">退出登录</span></button>
+      </div>
+    </div>
   </div>
 </aside>
 
@@ -106,7 +160,27 @@
     </a>
   </div>
   <div class="center">
-    <nav class="cats" id="cats" aria-label="风格分类"></nav>
+    <div class="top-mod-bar" id="galleryTopBar">
+      <h1 class="top-mod-title" id="galleryTopTitle">UI 设计系统</h1>
+      <span class="top-mod-sep" aria-hidden="true"></span>
+      <nav class="cats" id="cats" aria-label="风格分类"></nav>
+      <span class="top-mod-count" id="galleryCount"></span>
+    </div>
+    <div class="top-mod-bar" id="motionTopBar" hidden>
+      <h2 class="top-mod-title" id="motionTopTitle">微交互动效</h2>
+      <span class="top-mod-sep" aria-hidden="true"></span>
+      <div class="mcats" id="mcats"></div>
+    </div>
+    <div class="top-mod-bar" id="sectionTopBar" hidden>
+      <h2 class="top-mod-title" id="sectionTopTitle"></h2>
+      <span class="top-mod-sep" id="sectionTopSep" aria-hidden="true" hidden></span>
+      <span class="top-mod-sub" id="sectionTopSub" hidden></span>
+      <span class="top-mod-count" id="sectionTopCount" hidden></span>
+      <div class="ag-dir-box top-ag-dir" id="topAgDirBox" hidden>
+        <label for="agDirInput" id="agDirLbl">目录</label>
+        <input id="agDirInput" type="text" value="./design" spellcheck="false" autocomplete="off">
+      </div>
+    </div>
     <div class="detail-bar" id="detailBar" hidden>
       <button class="back-btn" id="backBtn">← 返回</button>
       <span class="detail-name" id="detailName"></span>
@@ -146,25 +220,6 @@
       <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>真机
     </button>
     <button class="tool" id="fbBtn" aria-expanded="false" hidden>反馈<span class="count" id="fbCount">0</span></button>
-    <div class="auth-wrap" id="authWrap">
-      <button class="auth-btn" id="authBtn" type="button">登录</button>
-      <div class="auth-menu" id="authMenu" hidden>
-        <div class="auth-menu-head">
-          <div class="auth-menu-row">
-            <b id="authMenuName">—</b>
-            <span class="auth-tier-pill" id="authMenuTier">FREE</span>
-          </div>
-          <span class="auth-menu-email" id="authMenuEmail">—</span>
-        </div>
-        <button type="button" id="authAgentSetupBtn"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span class="am-lbl">Agent 接入</span></button>
-        <button type="button" id="authUpgradeBtn"><svg viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><span class="am-lbl">升级 Pro</span></button>
-        <div class="auth-menu-sep" id="authDevSep"></div>
-        <button type="button" id="authSyncTokBtn" hidden><svg viewBox="0 0 24 24"><path d="M17.5 19H9a5 5 0 1 1 .9-9.9A6 6 0 0 1 21 12a4.5 4.5 0 0 1-3.5 7Z"/></svg><span class="am-lbl">云同步口令</span><svg class="am-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-        <button type="button" id="authLicenseBtn" hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M18.5 4.5 21 7"/></svg><span class="am-lbl">CLI 激活命令</span><svg class="am-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-        <div class="auth-menu-sep"></div>
-        <button type="button" id="authLogoutBtn" class="is-danger"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="am-lbl">退出登录</span></button>
-      </div>
-    </div>
   </div>
 </header>
 
@@ -173,46 +228,27 @@
 <main class="stage" id="stage">
   <!-- 1. 风格库 -->
   <section class="gallery" id="gallery">
-    <div class="gallery-head">
-      <div>
-        <h1>UI 设计系统</h1>
-        <p hidden></p>
-      </div>
-      <span class="gallery-count" id="galleryCount"></span>
-    </div>
     <div class="grid" id="grid"></div>
   </section>
 
   <!-- 1.5 动效库 -->
   <section class="gallery" id="motionSec" hidden>
-    <div class="gallery-head">
-      <div>
-        <h2 class="sec-h2">微交互动效</h2>
-        <p hidden></p>
-      </div>
-      <div class="mcats" id="mcats"></div>
-    </div>
     <div class="mgrid" id="mgrid"></div>
+  </section>
+
+  <!-- 1.6 App 整屏交互动效 -->
+  <section class="gallery" id="appMotionSec" hidden>
+    <div class="am-grid" id="amGrid"></div>
   </section>
 
   <!-- 1.7 独立站源码 -->
   <section class="gallery site-shelf" id="siteSec" hidden></section>
 
-  <!-- 1.75 宽屏多端品类（SaaS 看板 / 网站设计 / 游戏 UI / 数据大屏） -->
+  <!-- 1.75 宽屏多端品类（SaaS 后台 / 网站设计 / 游戏 UI / 数据大屏） -->
   <section class="gallery wide-sec" id="wideSec" hidden></section>
 
   <!-- 1.8 Agent 接入 -->
   <section class="gallery agent-hub" id="agentSec" hidden>
-    <div class="gallery-head">
-      <div>
-        <h2 class="sec-h2" id="agTitle">接入 AI Agent</h2>
-        <p id="agSub" hidden></p>
-      </div>
-      <div class="ag-dir-box">
-        <label for="agDirInput" id="agDirLbl">目录</label>
-        <input id="agDirInput" type="text" value="./design" spellcheck="false" autocomplete="off">
-      </div>
-    </div>
 
     <div class="ag-quick-grid">
       <div class="ag-qcard">
@@ -505,15 +541,61 @@
       </div>
     </div>
     <ul class="pro-perks" id="proPerks">
-      <li>✓ 44 套多屏设计系统（含 20 套商业 Pro）</li>
-      <li>✓ 36 个原生微交互动效</li>
+      <li>✓ 68 套多屏设计系统（含 39 套商业 Pro）</li>
+      <li>✓ 50 个原生与 WebGL2 液态玻璃微动效</li>
       <li>✓ 20 个云端项目空间与在线分享</li>
       <li>✓ 2 台设备本地 CLI / MCP 离线激活</li>
     </ul>
     <p class="pro-scope-note" id="proScopeNote">注：Pro 买断包含全部 UI 风格、微动效与后续更新，不包含按套单独授权的「整站源码」。</p>
-    <div class="pro-pay-row">
-      <button class="pro-pay-btn is-primary" id="proBuyCn" type="button">微信支付 · ¥99</button>
-      <button class="pro-pay-btn" id="proBuyGlobal" type="button">PayPal · $14.9</button>
+    <div class="pro-pay-stack" id="proPayStack">
+      <div class="pro-pay-cn-grid">
+        <button class="pro-pay-tile is-primary" id="proBuyCn" type="button">
+          <span class="pay-ico pay-ico-wx" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M9.4 4C5.3 4 2 6.8 2 10.3c0 2 1.1 3.7 2.8 4.9l-.7 2.2 2.4-1.2c.9.2 1.9.4 2.9.4h.7c-.2-.6-.3-1.2-.3-1.9 0-3.3 3-5.9 6.8-5.9.3 0 .6 0 .9.1C16.8 6.1 13.4 4 9.4 4Zm-2.5 4.9a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2ZM16.6 10c-3.1 0-5.6 2.1-5.6 4.8s2.5 4.8 5.6 4.8c.7 0 1.4-.1 2.1-.3l1.9 1-.5-1.8c1.3-.9 2.1-2.2 2.1-3.7 0-2.7-2.5-4.8-5.6-4.8Zm-1.9 3.8a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm3.8 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg>
+          </span>
+          <span class="pay-tile-txt">
+            <b id="proBuyCnTitle">微信支付</b>
+            <em id="proBuyCnSub">原生扫码</em>
+          </span>
+          <span class="pay-tile-price" id="proBuyCnPrice">¥99</span>
+        </button>
+
+        <button class="pro-pay-tile" id="proBuyAlipay" type="button">
+          <span class="pay-ico pay-ico-ali" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm8.6 3.5h-1.8v2H7.2v1.3h3.6v1.3H7.8v1.2h5.9c-.4 1-.9 1.9-1.6 2.7-1.4-.7-2.8-1.1-4.1-1.1-1.9 0-3.1.9-3.1 2.3 0 1.3 1.1 2.2 2.9 2.2 1.8 0 3.4-.9 4.8-2.3 1.9.9 4 1.6 5.9 2l.7-1.6c-1.8-.3-3.7-.9-5.5-1.7.8-1 1.4-2.2 1.8-3.5h1.8v-1.2h-4.7V9.8h4V8.5h-4v-2Zm-4.8 10.6c-.8 0-1.3-.3-1.3-.9 0-.6.6-1 1.6-1 .9 0 1.9.3 2.9.8-1 .7-2.1 1.1-3.2 1.1Z"/></svg>
+          </span>
+          <span class="pay-tile-txt">
+            <b id="proBuyAliTitle">支付宝</b>
+            <em id="proBuyAliSub">快捷付款</em>
+          </span>
+          <span class="pay-tile-price" id="proBuyAliPrice">¥99</span>
+        </button>
+      </div>
+
+      <button class="pro-pay-global-card" id="proBuyGlobal" type="button">
+        <span class="pg-top">
+          <span class="pg-title" id="proBuyGlobalTitle">全球支付 · 银行卡 / 移动钱包</span>
+          <span class="pg-right">
+            <b id="proBuyGlobalPrice">$14.9</b>
+            <span class="pg-arr" aria-hidden="true">→</span>
+          </span>
+        </span>
+        <span class="pg-brands" aria-label="Apple Pay, Google Pay, Visa, Mastercard">
+          <span class="pg-chip pg-chip-ap">
+            <svg viewBox="0 0 16 18" width="10" height="11" aria-hidden="true"><path fill="currentColor" d="M12.9 9.5c0-1.9 1.6-2.9 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.6.6 2.6.6 1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.1ZM10.8 3.4c.6-.7.9-1.6.8-2.6-.8 0-1.8.6-2.4 1.3-.5.6-.9 1.5-.8 2.5.9.1 1.8-.5 2.4-1.2Z"/></svg>
+            <span>Pay</span>
+          </span>
+          <span class="pg-chip pg-chip-gp">
+            <svg viewBox="0 0 18 18" width="11" height="11" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.8H9v3.4h4.8c-.2 1.1-.9 2.1-1.8 2.7v2.2h3c1.7-1.6 2.6-3.9 2.6-6.5Z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-3-2.2c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H1v2.3C2.5 16 5.5 18 9 18Z"/><path fill="#FBBC05" d="M4 10.8c-.2-.5-.3-1.2-.3-1.8s.1-1.3.3-1.8V4.9H1C.4 6.1 0 7.5 0 9s.4 2.9 1 4.1l3-2.3Z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6C13.5.9 11.4 0 9 0 5.5 0 2.5 2 1 4.9l3 2.3c.7-2.1 2.7-3.6 5-3.6Z"/></svg>
+            <span>Pay</span>
+          </span>
+          <span class="pg-chip pg-chip-visa">VISA</span>
+          <span class="pg-chip pg-chip-mc">
+            <svg viewBox="0 0 22 14" width="18" height="11" aria-hidden="true"><circle cx="7.5" cy="7" r="6" fill="#EB001B"/><circle cx="14.5" cy="7" r="6" fill="#F79E1B" fill-opacity=".9"/></svg>
+            <span>Mastercard</span>
+          </span>
+        </span>
+      </button>
     </div>
     <div class="wx-qr-box" id="wxQrBox" hidden>
       <img class="wx-qr-img" id="wxQrImg" alt="微信支付二维码" width="168" height="168">

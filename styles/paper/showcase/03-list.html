@@ -1,67 +1,145 @@
-<!-- title: 剪藏时间流 -->
-<header class="appbar" style="background:transparent;justify-content:space-between;padding:6px var(--pad) 2px">
-  <h1 class="t-title" style="font-size:25px;font-weight:750;letter-spacing:-.02em">最近收入</h1>
-  <div class="row" style="gap:6px">
-    <button class="chip is-active" style="height:30px;padding:0 13px;font-size:12px">全部</button>
-    <button class="chip" style="height:30px;padding:0 13px;font-size:12px">未归袋</button>
-  </div>
-</header>
+<!-- title: 最近收入 -->
+<style>
+  .fp-sec-hd { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); padding: 2px 0; }
+  .fp-sec-dot { width: 5px; height: 5px; border-radius: 50%; background: #9da4b2; }
+  .fp-list-card { background: #ffffff; border-radius: 18px; border: 1px solid rgba(24,28,36,0.055); padding: 2px 14px; }
+  .fp-list-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .fp-list-row:last-child { border-bottom: 0; }
+  .fp-thumb { width: 42px; height: 42px; border-radius: 11px; flex: none; overflow: hidden; border: 1px solid rgba(24,28,36,0.06); }
+  .fp-row-mid { flex: 1; min-width: 0; }
+  .fp-row-t { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fp-row-s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .fp-cat-tag { height: 22px; padding: 0 9px; border-radius: 99px; background: #f2f3f6; color: var(--ink-2); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; }
+  .fp-auto-card { margin-top: auto; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .fp-dark-sw { width: 42px; height: 24px; border-radius: 99px; background: #1b1d22; padding: 2.5px; display: flex; justify-content: flex-end; flex: none; }
+  .fp-dark-sw::after { content: ""; width: 19px; height: 19px; border-radius: 50%; background: #fff; }
+</style>
 
-<main class="page" style="gap:14px;padding-bottom:8px">
-  <div class="panel is-list">
-    <div class="list">
-      <div class="list-item">
-        <div class="mini-pocket"><div class="mini-pocket-slip" style="background:#fbe296"></div><div class="mini-pocket-front"></div></div>
-        <div class="list-main"><span class="list-title">暖奶油与磨砂银色卡</span><span class="list-sub">春日视觉参考 · 12 分钟前</span></div>
-        <span class="cnt-pill">色卡</span>
-      </div>
-      <div class="list-item">
-        <div class="mini-pocket"><div class="mini-pocket-slip" style="background:#ffd4cb"></div><div class="mini-pocket-front"></div></div>
-        <div class="list-main"><span class="list-title">代官山书店橱窗光影</span><span class="list-sub">胶片小样 · 2 小时前</span></div>
-        <span class="cnt-pill">照片</span>
-      </div>
-      <div class="list-item">
-        <div class="mini-pocket"><div class="mini-pocket-slip" style="background:#daebff"></div><div class="mini-pocket-front"></div></div>
-        <div class="list-main"><span class="list-title">液态玻璃悬浮导航参数</span><span class="list-sub">组件碎片 · 昨天 21:40</span></div>
-        <span class="cnt-pill">CSS</span>
-      </div>
-      <div class="list-item">
-        <div class="mini-pocket"><div class="mini-pocket-slip" style="background:#d6f5e4"></div><div class="mini-pocket-front"></div></div>
-        <div class="list-main"><span class="list-title">埃塞俄比亚水洗风味签</span><span class="list-sub">风味豆单 · 3 天前</span></div>
-        <span class="cnt-pill">手冲</span>
-      </div>
-      <div class="list-item">
-        <div class="mini-pocket"><div class="mini-pocket-slip" style="background:#e5e7eb"></div><div class="mini-pocket-front"></div></div>
-        <div class="list-main"><span class="list-title">衬线与无衬线混排比例</span><span class="list-sub">字体排印 · 4 天前</span></div>
-        <span class="cnt-pill">排版</span>
-      </div>
-      <div class="list-item">
-        <div class="mini-pocket"><div class="mini-pocket-slip" style="background:#fbe296"></div><div class="mini-pocket-front"></div></div>
-        <div class="list-main"><span class="list-title">3px 模切贴纸投影层级</span><span class="list-sub">春日视觉参考 · 1 周前</span></div>
-        <span class="cnt-pill">细节</span>
-      </div>
-      <div class="list-item">
-        <div class="mini-pocket"><div class="mini-pocket-slip" style="background:#daebff"></div><div class="mini-pocket-front"></div></div>
-        <div class="list-main"><span class="list-title">网格呼吸留白间距表</span><span class="list-sub">组件碎片 · 2 周前</span></div>
-        <span class="cnt-pill">布局</span>
-      </div>
+<main class="fp-page" style="gap:9px;">
+  <header class="fp-hd">
+    <h1 class="fp-title">最近收入</h1>
+    <div style="display:flex;gap:6px;">
+      <span class="fp-pill is-on" style="height:28px;padding:0 12px;">全部</span>
+      <span class="fp-pill" style="height:28px;padding:0 12px;">未归袋</span>
     </div>
-  </div>
+  </header>
 
-  <div class="panel row" style="padding:14px 16px">
-    <div class="grow stack" style="--gap:2px">
-      <span class="list-title">截图自动识别入袋</span>
-      <span class="t-caption">按主色调与内容自动归入对应插袋</span>
+  <!-- Today -->
+  <div class="fp-sec-hd"><span class="fp-sec-dot"></span><span>今天</span></div>
+  <section class="fp-list-card">
+    <div class="fp-list-row">
+      <div class="fp-thumb" style="background:#faf8f2;padding:5px;display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+        <div style="border-radius:3px;background:#f6d979;"></div>
+        <div style="border-radius:3px;background:#d8dbe0;"></div>
+        <div style="border-radius:3px;background:#fff6e3;"></div>
+        <div style="border-radius:3px;background:#2e2f33;"></div>
+      </div>
+      <div class="fp-row-mid">
+        <div class="fp-row-t">暖奶油与磨砂银色卡</div>
+        <div class="fp-row-s">春日视觉参考 · 12 分钟前</div>
+      </div>
+      <span class="fp-cat-tag">配色</span>
+      <span style="color:var(--muted);font-size:14px;">›</span>
     </div>
-    <div class="switch is-on"></div>
-  </div>
+
+    <div class="fp-list-row">
+      <div class="fp-thumb">
+        <img src="/style-assets/paper/bookstore.png" alt="代官山书店" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+      <div class="fp-row-mid">
+        <div class="fp-row-t">代官山书店橱窗光影</div>
+        <div class="fp-row-s">胶片小样 · 2 小时前</div>
+      </div>
+      <span class="fp-cat-tag">照片</span>
+      <span style="color:var(--muted);font-size:14px;">›</span>
+    </div>
+  </section>
+
+  <!-- Yesterday -->
+  <div class="fp-sec-hd"><span class="fp-sec-dot"></span><span>昨天</span></div>
+  <section class="fp-list-card">
+    <div class="fp-list-row">
+      <div class="fp-thumb" style="background:#edf3ff;display:grid;place-items:center;">
+        <div style="width:26px;height:14px;border-radius:99px;background:#6b98f7;padding:2px;display:flex;justify-content:flex-end;">
+          <div style="width:10px;height:10px;border-radius:50%;background:#fff;"></div>
+        </div>
+      </div>
+      <div class="fp-row-mid">
+        <div class="fp-row-t">液态玻璃悬浮导航参数</div>
+        <div class="fp-row-s">组件碎片 · 昨天 21:40</div>
+      </div>
+      <span class="fp-cat-tag">CSS</span>
+      <span style="color:var(--muted);font-size:14px;">›</span>
+    </div>
+
+    <div class="fp-list-row">
+      <div class="fp-thumb" style="background:#f5f7fb;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px;">
+        <div style="background:#e2e8f6;border-radius:2px;"></div>
+        <div style="background:#e2e8f6;border-radius:2px;"></div>
+        <div style="background:#e2e8f6;border-radius:2px;"></div>
+        <div style="background:#e2e8f6;border-radius:2px;"></div>
+      </div>
+      <div class="fp-row-mid">
+        <div class="fp-row-t">网格呼吸留白间距表</div>
+        <div class="fp-row-s">组件碎片 · 昨天 17:08</div>
+      </div>
+      <span class="fp-cat-tag">布局</span>
+      <span style="color:var(--muted);font-size:14px;">›</span>
+    </div>
+  </section>
+
+  <!-- Earlier -->
+  <div class="fp-sec-hd"><span class="fp-sec-dot"></span><span>更早</span></div>
+  <section class="fp-list-card">
+    <div class="fp-list-row">
+      <div class="fp-thumb" style="background:#f7f4ec;padding:4px;display:flex;flex-direction:column;justify-content:center;font-size:7px;font-weight:700;color:#3d362c;line-height:1.25;">
+        Ethiopia<br/>Washed<span style="font-size:6px;color:#8a8072;font-weight:500;">单品豆</span>
+      </div>
+      <div class="fp-row-mid">
+        <div class="fp-row-t">埃塞俄比亚水洗风味签</div>
+        <div class="fp-row-s">风味豆单 · 4 天前</div>
+      </div>
+      <span class="fp-cat-tag">手冲</span>
+      <span style="color:var(--muted);font-size:14px;">›</span>
+    </div>
+
+    <div class="fp-list-row">
+      <div class="fp-thumb" style="background:#f6f7f9;display:grid;place-items:center;font-size:19px;font-weight:600;color:#2c3038;">Ag</div>
+      <div class="fp-row-mid">
+        <div class="fp-row-t">衬线与无衬线混排比例</div>
+        <div class="fp-row-s">字体排印 · 6 天前</div>
+      </div>
+      <span class="fp-cat-tag">排版</span>
+      <span style="color:var(--muted);font-size:14px;">›</span>
+    </div>
+  </section>
+
+  <!-- Auto-Sort Setting -->
+  <section class="fp-card fp-auto-card">
+    <div>
+      <div style="font-size:13.5px;font-weight:700;color:var(--ink);">截图自动识别入袋</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">按内容匹配到对应插袋</div>
+    </div>
+    <div class="fp-dark-sw"></div>
+  </section>
 </main>
 
-<div class="liquid-dock-wrap">
-  <nav class="liquid-bar">
-    <button class="paper-tab"><i data-icon="grid"></i><span>插袋</span></button>
-    <button class="paper-tab is-active"><i data-icon="list"></i><span>流览</span></button>
-    <button class="paper-tab"><i data-icon="tag"></i><span>贴纸</span></button>
-    <button class="liquid-add-btn" aria-label="新建"><i data-icon="plus" style="width:18px;height:18px"></i></button>
+<div class="fp-nav-wrap">
+  <nav class="fp-nav">
+    <div class="fp-tab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>插袋</span>
+    </div>
+    <div class="fp-tab is-on">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>浏览</span>
+    </div>
+    <div class="fp-tab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l6.59-6.59a1 1 0 0 0 0-1.41L12 2Z"/><circle cx="7" cy="7" r="1"/></svg>
+      <span>贴纸</span>
+    </div>
   </nav>
+  <div class="fp-fab">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </div>
 </div>

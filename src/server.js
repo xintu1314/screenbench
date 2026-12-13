@@ -23,7 +23,7 @@ import {
   listRegisteredProjects,
 } from './project.js';
 import { renderScreen, renderComponent } from './render.js';
-import { MOTIONS, renderMotion, motionPrompt } from './motions.js';
+import { MOTIONS, renderMotion, motionPrompt, motionStandaloneCode } from './motions.js';
 import { rewriteAssetUrls } from './cdn.js';
 import { getLocalVersion, checkLatestVersion, runSelfUpdateAsync } from './updater.js';
 import { syncProjectToCloud, saveCloudSyncCredential, getLocalCloudAuth } from './cloud-sync.js';
@@ -42,6 +42,7 @@ export function mcpConfig(dir) {
 const STATIC = {
   '/': 'index.html',
   '/app.js': 'app.js',
+  '/app-motions.js': 'app-motions.js',
   '/app.css': 'app.css',
   '/supabase.min.js': 'supabase.min.js',
   '/qrcode.esm.js': 'qrcode.esm.js',
@@ -335,7 +336,11 @@ export function startServer({ dir: initialDir, port, quiet = false, autoPort = f
             );
           return send(res, 200, html, 'text/html', extra);
         }
-        return send(res, 200, fs.readFileSync(path.join(ROOT, 'workbench', f)), TYPES[path.extname(f)], extra);
+        const fp = path.join(ROOT, 'workbench', f);
+        if (p === '/app-motions.js' && !fs.existsSync(fp)) {
+          return send(res, 200, 'export const APP_MOTIONS = [];\n', 'text/javascript', extra);
+        }
+        return send(res, 200, fs.readFileSync(fp), TYPES[path.extname(f)], extra);
       }
       if (p === '/api/motions' && req.method === 'GET') {
         return send(
@@ -345,6 +350,7 @@ export function startServer({ dir: initialDir, port, quiet = false, autoPort = f
             id: m.id,
             num: m.num,
             orig: !!m.orig,
+            defaultTheme: m.defaultTheme || 'dark',
             tier: FREE_MOTIONS.has(m.id) ? 'free' : 'pro',
             name: m.name,
             en: m.en,
@@ -353,7 +359,7 @@ export function startServer({ dir: initialDir, port, quiet = false, autoPort = f
             html: m.html,
             css: m.css,
             js: m.js,
-            code: `<!-- ${m.name} (${m.en}) -->\n<style>\n${m.css}\n</style>\n${m.html}${m.js ? `\n<script>\nconst root = document;\n${m.js}\n</script>` : ''}`,
+            code: motionStandaloneCode(m),
             claude: motionPrompt(m, 'Claude Code'),
             codex: motionPrompt(m, 'Codex / Cursor'),
           })),
@@ -361,7 +367,7 @@ export function startServer({ dir: initialDir, port, quiet = false, autoPort = f
       }
       if (p.startsWith('/motion/') && req.method === 'GET') {
         const id = decodeURIComponent(p.slice(8));
-        const html = renderMotion(id, url.searchParams.get('theme') || 'dark');
+        const html = renderMotion(id, url.searchParams.get('theme') || undefined);
         if (!html) return send(res, 404, 'not found', 'text/plain');
         return send(res, 200, html, 'text/html', { 'content-security-policy': PREVIEW_CSP });
       }

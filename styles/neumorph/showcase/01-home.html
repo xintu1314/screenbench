@@ -1,82 +1,242 @@
-<!-- title: 温控中控 -->
-<main class="page" style="gap:18px;padding-top:10px">
-  <div class="row" style="gap:12px">
-    <div style="width:52px;height:52px;border-radius:999px;padding:4px;background:#e6e8ec;box-shadow:var(--neu-sm);flex:none">
-      <div class="avatar" style="--size:44px;background-image:url('/style-assets/studio/client-2.jpg')"></div>
-    </div>
-    <div class="neu-pill grow" style="padding:10px 16px">
-      <div class="grow stack" style="--gap:1px">
-        <b style="font-size:15px">Hi, 林森</b>
-        <span class="t-caption" style="font-size:11px">7 台智能设备在线</span>
-      </div>
-      <i data-icon="sliders" style="width:16px;height:16px;opacity:.6"></i>
-    </div>
-  </div>
+<!-- title: 中控 · 3D 新风与恒温 -->
+<style>
+.hm-stage {
+  position: relative;
+  height: 332px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 20px 18px;
+}
+.hm-bg-img {
+  position: absolute;
+  right: -24px;
+  top: 22px;
+  width: 274px;
+  height: 274px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: contrast(1.05) brightness(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 52%, #000 50%, transparent 94%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 52%, #000 50%, transparent 94%);
+  pointer-events: none;
+  z-index: 1;
+}
+.hm-glow {
+  position: absolute;
+  right: 36px;
+  top: 72px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 124, 246, 0.24) 0%, rgba(47, 124, 246, 0) 72%);
+  transition: background 0.45s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.hm-glow.is-warm {
+  background: radial-gradient(circle, rgba(229, 138, 60, 0.28) 0%, rgba(229, 138, 60, 0) 72%);
+}
+.hm-left {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+.hm-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+.hm-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--air-blue-soft);
+  color: var(--air-blue);
+  font-size: 11px;
+  font-weight: 650;
+  transition: background 0.3s, color 0.3s;
+}
+.hm-mode-tag.is-warm {
+  background: var(--warm-amber-soft);
+  color: var(--warm-amber);
+}
+.hm-step-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.hm-step-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #EEF1F5;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--neu-sm);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.hm-step-btn:active { box-shadow: var(--neu-in); transform: scale(0.95); }
 
-  <div class="neu-card stack" style="--gap:14px">
-    <div class="spread">
-      <div class="row" style="gap:10px">
-        <div class="neu-ic"><i data-icon="star" style="width:16px;height:16px"></i></div>
-        <div class="stack" style="--gap:1px">
-          <b style="font-size:15px">客厅空调</b>
-          <span class="t-caption" style="font-size:11px">自动新风制冷 · 2h</span>
+.hm-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.hm-m {
+  padding: 12px 10px;
+  border-radius: 18px;
+  background: #ECEFF3;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--neu-sm);
+  text-align: center;
+}
+.hm-m b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.hm-m span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.hm-dev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hm-dev {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #F1F3F6 0%, #E7EAEE 100%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: var(--neu-sm);
+}
+.hm-dev-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: #E2E6EB;
+  box-shadow: var(--neu-in);
+  display: grid;
+  place-items: center;
+  color: var(--air-blue);
+  flex: none;
+}
+.hm-dev-ic.is-warm { color: var(--warm-amber); }
+.hm-dev-ic .icon { width: 18px; height: 18px; stroke-width: 1.9; }
+.hm-dev-info { flex: 1; min-width: 0; }
+.hm-dev-info b { display: block; font-size: 14px; font-weight: 650; color: var(--ink); }
+.hm-dev-info span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+</style>
+
+<div class="neu-screen">
+  <section class="neu-hero-bleed">
+    <div class="neu-topbar">
+      <div class="neu-room-pill"><span class="neu-dot" id="hmDot"></span><span>林森的客厅 · 在线</span></div>
+      <div class="neu-icon-btn"><i data-icon="sliders"></i></div>
+    </div>
+
+    <div class="hm-stage">
+      <div class="hm-glow" id="hmGlow"></div>
+      <img class="hm-bg-img" src="/style-assets/neumorph/climate-tower.webp" alt="智能新风恒温主机">
+      <div class="hm-left">
+        <span class="hm-kicker">目标恒温 · 自动新风</span>
+        <div>
+          <span class="neu-hero-metric" id="hmTemp">23.5</span><span class="neu-hero-unit">°C</span>
+        </div>
+        <span class="hm-mode-tag" id="hmMode">清风制冷 · 静音</span>
+        <div class="hm-step-row">
+          <button type="button" class="hm-step-btn" id="hmMinus">−</button>
+          <button type="button" class="hm-step-btn" id="hmPlus">+</button>
         </div>
       </div>
-      <button class="neu-btn-sm">On <span style="width:18px;height:18px;border-radius:999px;box-shadow:var(--neu-in);display:grid;place-items:center;font-size:10px">⏻</span></button>
+    </div>
+  </section>
+
+  <div class="neu-body">
+    <div class="hm-metrics">
+      <div class="hm-m"><b>12</b><span>PM2.5 优</span></div>
+      <div class="hm-m"><b>48%</b><span>室内湿度</span></div>
+      <div class="hm-m"><b>24 dB</b><span>超静音运行</span></div>
     </div>
 
-    <div style="display:flex;flex-direction:column;align-items:center;padding:6px 0 4px">
-      <svg viewBox="0 0 240 148" width="232" height="142">
-        <path d="M 32 132 A 92 92 0 1 1 208 132" fill="none" stroke="#c4cad3" stroke-width="14" stroke-dasharray="2.5 4.8"/>
-        <path d="M 32 132 A 92 92 0 0 1 168 46" fill="none" stroke="#2b2f38" stroke-width="14" stroke-dasharray="2.5 4.8"/>
-        <line x1="168" y1="46" x2="177" y2="33" stroke="#2b2f38" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="179" cy="30" r="4" fill="#e6e8ec" stroke="#2b2f38" stroke-width="2.5"/>
-        <text x="120" y="114" text-anchor="middle" font-size="38" font-weight="600" fill="#2b2f38">24°</text>
-        <text x="120" y="134" text-anchor="middle" font-size="11" fill="#8b929f">当前室温 · 23.5°</text>
-      </svg>
+    <div class="hm-dev-list">
+      <div class="hm-dev">
+        <div class="hm-dev-ic"><i data-icon="sparkle"></i></div>
+        <div class="hm-dev-info">
+          <b>客厅新风净化塔</b>
+          <span>HEPA 滤芯余量 84% · 换气 1.2次/h</span>
+        </div>
+        <div class="neu-sw is-on" data-sw><i></i></div>
+      </div>
+
+      <div class="hm-dev">
+        <div class="hm-dev-ic is-warm"><i data-icon="sun"></i></div>
+        <div class="hm-dev-info">
+          <b>客厅间接氛围灯带</b>
+          <span>2700K 暖光 · 亮度 76%</span>
+        </div>
+        <div class="neu-sw is-on is-warm" data-sw><i></i></div>
+      </div>
+
+      <div class="hm-dev">
+        <div class="hm-dev-ic"><i data-icon="shield"></i></div>
+        <div class="hm-dev-info">
+          <b>玄关门锁与安防</b>
+          <span>已反锁 · 今日 18:42 回家</span>
+        </div>
+        <div class="neu-sw" data-sw><i></i></div>
+      </div>
     </div>
   </div>
 
-  <div class="grid-2" style="gap:14px">
-    <div class="neu-card stack" style="--gap:22px;padding:16px">
-      <div class="spread">
-        <div class="neu-ic" style="width:34px;height:34px"><i data-icon="flame" style="width:15px;height:15px"></i></div>
-        <div class="neu-dots"><i></i><i></i></div>
-      </div>
-      <div class="stack" style="--gap:2px"><b style="font-size:14px">晨起模式</b><span class="t-caption" style="font-size:11px">7 台设备联动</span></div>
-    </div>
-    <div class="neu-card stack" style="--gap:18px;padding:16px">
-      <div class="spread">
-        <div class="neu-ic" style="width:34px;height:34px"><i data-icon="moon" style="width:15px;height:15px"></i></div>
-        <div class="neu-dots"><i></i><i class="off"></i></div>
-      </div>
-      <div class="stack" style="--gap:2px"><b style="font-size:14px">夜间睡眠</b><span class="t-caption" style="font-size:11px">2 台设备联动</span></div>
-    </div>
-    <div class="neu-card stack" style="--gap:18px;padding:16px">
-      <div class="spread">
-        <div class="neu-ic" style="width:34px;height:34px"><i data-icon="sun" style="width:15px;height:15px"></i></div>
-        <b class="t-num" style="font-size:12px;color:#5c6370">74%</b>
-      </div>
-      <div class="stack" style="--gap:2px"><b style="font-size:14px">客厅主灯</b><span class="t-caption" style="font-size:11px">3800K 暖白</span></div>
-    </div>
-    <div class="neu-card stack" style="--gap:18px;padding:16px">
-      <div class="spread">
-        <div class="neu-ic" style="width:34px;height:34px"><i data-icon="compass" style="width:15px;height:15px"></i></div>
-        <b class="t-num" style="font-size:12px;color:#5c6370">PM 12</b>
-      </div>
-      <div class="stack" style="--gap:2px"><b style="font-size:14px">空气净化</b><span class="t-caption" style="font-size:11px">静音优级运行</span></div>
-    </div>
-  </div>
+  <nav class="neu-dock" aria-label="主导航">
+    <span class="neu-tab is-active"><i data-icon="home"></i><span>中控</span></span>
+    <span class="neu-tab"><i data-icon="flame"></i><span>能耗</span></span>
+    <span class="neu-tab"><i data-icon="sun"></i><span>灯光</span></span>
+    <span class="neu-tab"><i data-icon="grid"></i><span>场景</span></span>
+  </nav>
+</div>
 
-  <div class="neu-pill">
-    <div class="neu-ic" style="width:34px;height:34px"><i data-icon="plus" style="width:15px;height:15px"></i></div>
-    <div class="grow stack" style="--gap:1px"><b style="font-size:13px">已创建 8 个场景</b><span class="t-caption" style="font-size:11px">24 台设备已接入</span></div>
-    <button class="neu-btn-sm">全部</button>
-  </div>
-</main>
-<nav class="neu-dock">
-  <button class="neu-tab is-active"><i data-icon="home" style="width:17px;height:17px"></i><span>中控</span></button>
-  <button class="neu-tab"><i data-icon="flame" style="width:17px;height:17px"></i><span>能耗</span></button>
-  <button class="neu-tab"><i data-icon="sun" style="width:17px;height:17px"></i><span>灯光</span></button>
-  <button class="neu-tab"><i data-icon="grid" style="width:17px;height:17px"></i><span>场景</span></button>
-</nav>
+<script>
+(() => {
+  let temp = 23.5;
+  const tEl = document.getElementById('hmTemp');
+  const mEl = document.getElementById('hmMode');
+  const gEl = document.getElementById('hmGlow');
+  const dEl = document.getElementById('hmDot');
+  function sync() {
+    tEl.textContent = temp.toFixed(1);
+    const warm = temp >= 25.0;
+    mEl.textContent = warm ? '舒享暖风 · 低噪' : '清风制冷 · 静音';
+    mEl.classList.toggle('is-warm', warm);
+    gEl.classList.toggle('is-warm', warm);
+    dEl.classList.toggle('is-warm', warm);
+  }
+  document.getElementById('hmMinus').addEventListener('click', () => { temp = Math.max(18, +(temp - 0.5).toFixed(1)); sync(); });
+  document.getElementById('hmPlus').addEventListener('click', () => { temp = Math.min(30, +(temp + 0.5).toFixed(1)); sync(); });
+  document.querySelectorAll('[data-sw]').forEach((sw) => sw.addEventListener('click', () => sw.classList.toggle('is-on')));
+})();
+</script>

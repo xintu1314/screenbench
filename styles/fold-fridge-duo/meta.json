@@ -1,0 +1,14 @@
+{
+  "id": "fold-fridge-duo",
+  "name": "复古冰箱 · Fridge Duo",
+  "en": "Fridge Duo Foldable Cover",
+  "category": "潮流",
+  "platform": "fold",
+  "tier": "free",
+  "order": 60,
+  "cover": "01-welcome",
+  "tagline": "专为 iPhone Duo 打造的复古冰箱收纳完整系统：11 屏 466×678 pt 折叠外屏 + 3 屏 1180×900 pt 展开大屏，14 屏同一画布完整闭环",
+  "scene": "折叠屏 Duo · 外屏 11 屏 + 展开大屏 3 屏",
+  "swatches": ["#ECEAE3", "#6D7B3B", "#3B3E31", "#F8F7F3"],
+  "tags": ["折叠屏 Duo", "外屏交互", "生活收纳", "复古橄榄绿", "免费"]
+}

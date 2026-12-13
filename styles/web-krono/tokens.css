@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+:root {
+  /* Phase A — Obsidian Studio */
+  --kr-bg: #0E0E10;
+  --kr-surface: #16161A;
+  --kr-ink: #F5F2EA;
+  --kr-muted: rgba(245, 242, 234, 0.56);
+  --kr-accent: #DFB958;
+  --kr-accent-ink: #0E0E10;
+  --kr-rule: rgba(245, 242, 234, 0.14);
+
+  /* Phase B — Archival Paper & Titanium Brass */
+  --kr-paper: #F4F1EA;
+  --kr-paper-ink: #141515;
+  --kr-paper-muted: rgba(20, 21, 21, 0.54);
+  --kr-paper-rule: rgba(20, 21, 21, 0.14);
+
+  /* Typography */
+  --kr-disp: 'Anton', 'Noto Sans SC', sans-serif;
+  --kr-serif: 'Newsreader', Georgia, 'Songti SC', serif;
+  --kr-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  --kr-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion Curves */
+  --kr-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --kr-ease-drawer: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1280px;
+  min-height: 800px;
+  height: auto;
+  overflow-x: hidden;
+  background: var(--kr-bg);
+  color: var(--kr-ink);
+  font-family: var(--kr-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.kr-page {
+  position: relative;
+  width: 1280px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.kr-stage {
+  position: relative;
+  width: 1280px;
+  height: 860px;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Tactile Film Grain & Optical Vignette (Pointer-Events None) */
+.kr-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.kr-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 48%, transparent 60%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+/* Swiss Registration Crosshair */
+.kr-cross {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  opacity: 0.38;
+}
+.kr-cross::before,
+.kr-cross::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.kr-cross::before { left: 0; right: 0; top: 6px; height: 1px; }
+.kr-cross::after  { top: 0; bottom: 0; left: 6px; width: 1px; }
+
+/* Shared Top Navigation Bar */
+.kr-nav {
+  position: relative;
+  z-index: 30;
+  height: 76px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kr-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--kr-disp);
+  font-size: 21px;
+  letter-spacing: 0.04em;
+}
+.kr-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kr-accent);
+}
+.kr-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.kr-nav-links a {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity 0.2s;
+}
+.kr-nav-links a:hover,
+.kr-nav-links a.is-on { opacity: 1; }
+.kr-pill {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--kr-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s var(--kr-ease-expo), background 0.25s, color 0.25s;
+}
+.kr-pill:hover { transform: translateY(-1px); }
+.kr-pill.is-solid {
+  background: var(--kr-accent);
+  border-color: var(--kr-accent);
+  color: var(--kr-accent-ink);
+  font-weight: 500;
+}

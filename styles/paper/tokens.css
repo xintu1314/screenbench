@@ -1,266 +1,203 @@
-/* Frosted Pocket — ultra-clean translucent frosted sleeves, blank peeking slips, die-cut stickers & pinned liquid glass dock */
+/* Frosted Pocket · 磨砂收纳（灵感剪藏 · 贴纸收纳匣 · Native ScreenBench Shell） */
 :root {
-  --bg: #f8f9fc;
-  --surface: #f1f3f7;
-  --surface-2: #e7eaf0;
-  --ink: #111318;
-  --ink-2: #525866;
-  --muted: #8c93a3;
-  --line: rgba(17, 19, 24, 0.07);
-  --accent: #111318;
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --surface-2: #f0f1f4;
+  --ink: #1b1d22;
+  --ink-2: #4f5561;
+  --muted: #888f9c;
+  --line: rgba(24, 28, 36, 0.075);
+  --accent: #1b1d22;
   --accent-ink: #ffffff;
-  --accent-soft: #eef0f5;
-  --accent-text: #111318;
-  --pad: 18px;
-  --card-pad: 16px;
-  --section-gap: 14px;
-  --radius: 24px;
-  --radius-btn: 999px;
-  --radius-chip: 999px;
-  --radius-input: 16px;
-  --card-border: 1px solid rgba(17, 19, 24, 0.06);
-  --line-style: solid;
-  --font: -apple-system, 'SF Pro Text', 'PingFang SC', sans-serif;
-  --font-heading: -apple-system, 'SF Pro Display', 'PingFang SC', sans-serif;
-  --font-display: -apple-system, 'SF Pro Display', 'PingFang SC', sans-serif;
-  --font-sans: -apple-system, 'SF Pro Text', 'PingFang SC', sans-serif;
-  --heading-weight: 650;
-  --display-weight: 750;
-  --title-size: 24px;
-  --heading-size: 15.5px;
-  --shadow: 0 12px 28px -14px rgba(15, 22, 36, 0.13);
-  --shadow-lg: 0 20px 44px -16px rgba(15, 22, 36, 0.2);
+  --pad: 16px;
+  --radius: 22px;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Inter', sans-serif;
+  --font-heading: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Inter', sans-serif;
 }
 
 .screen {
-  background: linear-gradient(180deg, #fbfcfe 0%, #f3f5f9 100%);
+  background: linear-gradient(180deg, #FBF9FA 0%, #F2EFF3 100%) !important;
+  color: var(--ink) !important;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Minimalists Translucent Frosted Pocket */
-.fp-unit {
+.statusbar {
+  color: #1b1d22 !important;
+  background: transparent !important;
+}
+
+.fp-page {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  cursor: pointer;
-  transition: transform 0.35s var(--spring);
-}
-.fp-unit:active { transform: scale(0.97); }
-
-.pocket-box {
+  padding: 4px 16px 84px;
+  gap: 12px;
   position: relative;
-  width: 100%;
-  padding-top: 22px;
+  overflow: hidden;
 }
 
-.pocket-back {
-  position: absolute;
-  inset: 10px 4px 2px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, #e7eaf1 0%, #dddfe8 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+/* ============ Header & Pills ============ */
+.fp-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 0;
+  flex: none;
 }
-.pocket-back.is-warm {
-  background: linear-gradient(180deg, #efe4c4 0%, #e5d5ab 100%);
+.fp-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.15;
 }
-
-/* Clean minimal blank paper slips peeking out (no noisy text) */
-.peek-doc {
-  position: absolute;
-  top: 2px;
-  border-radius: 11px;
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 5px 12px -4px rgba(15, 20, 32, 0.12);
-}
-.peek-doc::before {
-  content: '';
-  position: absolute;
-  top: 7px;
-  left: 8px;
-  width: 7px;
-  height: 7px;
+.fp-ic-btn {
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #34c759;
-}
-.peek-doc.is-amber { background: linear-gradient(145deg, #fbe296 0%, #f4ca64 100%); }
-.peek-doc.is-amber::before { background: rgba(17, 19, 24, 0.25); }
-.peek-doc.is-coral { background: linear-gradient(145deg, #ffd4cb 0%, #f9b5a8 100%); }
-.peek-doc.is-coral::before { background: #ff6a5b; }
-.peek-doc.is-sky   { background: linear-gradient(145deg, #daebff 0%, #bedaff 100%); }
-.peek-doc.is-sky::before { background: #3b82f6; }
-.peek-doc.is-mint  { background: linear-gradient(145deg, #d6f5e4 0%, #b6ebd0 100%); }
-
-/* Pure uncluttered frosted glass front */
-.pocket-glass {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  height: 112px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(248, 249, 252, 0.68) 0%, rgba(232, 236, 243, 0.84) 100%);
-  backdrop-filter: blur(15px) saturate(150%);
-  -webkit-backdrop-filter: blur(15px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.94);
-  box-shadow:
-    0 14px 26px -14px rgba(15, 22, 36, 0.18),
-    inset 0 1.5px 0 #ffffff;
-}
-.pocket-glass.is-warm {
-  background: linear-gradient(180deg, rgba(250, 240, 206, 0.64) 0%, rgba(239, 224, 180, 0.82) 100%);
-}
-
-/* Subtle corner mark + single crisp white-rimmed sticker */
-.pocket-mark {
-  position: absolute;
-  left: 14px;
-  bottom: 13px;
-  width: 16px;
-  height: 5px;
-  border-radius: 99px;
-  background: rgba(17, 19, 24, 0.12);
-}
-
-.die-sticker {
-  position: absolute;
-  right: 12px;
-  bottom: 11px;
-  z-index: 4;
-  width: 38px;
-  height: 38px;
-  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(24, 28, 36, 0.06);
+  box-shadow: 0 3px 10px -4px rgba(18, 22, 32, 0.08);
   display: grid;
   place-items: center;
-  color: #fff;
-  font-weight: 800;
-  font-size: 14px;
-  border: 3px solid #ffffff;
-  box-shadow: 0 7px 15px -4px rgba(15, 20, 32, 0.22);
-  transform: rotate(-6deg);
+  color: var(--ink);
 }
-.die-sticker.is-round { border-radius: 999px; }
-.die-sticker.is-static { position: relative; right: auto; bottom: auto; }
+.fp-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.fp-pill {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 99px;
+  background: #eceef2;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.fp-pill.is-on {
+  background: #1b1d22;
+  color: #ffffff;
+}
 
-.fp-caption {
+/* ============ Frosted Acrylic Pocket Sleeve ============ */
+.fp-pocket-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.fp-sleeve {
+  position: relative;
+  z-index: 4;
+  border-radius: 22px;
+  backdrop-filter: blur(20px) saturate(1.45);
+  -webkit-backdrop-filter: blur(20px) saturate(1.45);
+  border: 1.2px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 14px 28px -12px rgba(18, 24, 38, 0.22),
+    0 2px 6px -1px rgba(18, 24, 38, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 6px rgba(24, 30, 44, 0.06);
+}
+.fp-sleeve-warm {
+  background: linear-gradient(165deg, rgba(255, 247, 224, 0.84) 0%, rgba(245, 228, 178, 0.76) 100%);
+}
+.fp-sleeve-blue {
+  background: linear-gradient(165deg, rgba(235, 243, 255, 0.84) 0%, rgba(206, 223, 252, 0.74) 100%);
+}
+.fp-sleeve-rose {
+  background: linear-gradient(165deg, rgba(254, 240, 237, 0.84) 0%, rgba(242, 218, 212, 0.74) 100%);
+}
+.fp-sleeve-sand {
+  background: linear-gradient(165deg, rgba(252, 246, 232, 0.84) 0%, rgba(236, 226, 200, 0.76) 100%);
+}
+.fp-sleeve-silver {
+  background: linear-gradient(165deg, rgba(248, 250, 253, 0.86) 0%, rgba(224, 229, 238, 0.76) 100%);
+}
+
+/* Die-cut White-border Sticker */
+.fp-sticker {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px -2px rgba(20, 24, 34, 0.18);
+  display: grid;
+  place-items: center;
+  z-index: 6;
+}
+
+/* ============ White Surface Card ============ */
+.fp-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(24, 28, 36, 0.06);
+  box-shadow: 0 6px 18px -10px rgba(20, 24, 34, 0.08);
+}
+
+/* ============ Bottom Floating Liquid Glass Nav + Dark Plus FAB ============ */
+.fp-nav-wrap {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 30;
+}
+.fp-nav {
+  flex: 1;
+  height: 54px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 26px -10px rgba(20, 24, 34, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+}
+.fp-tab {
+  height: 44px;
+  border-radius: 99px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
 }
-
-.cnt-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 19px;
-  padding: 0 7px;
-  border-radius: 999px;
-  background: #e9ecf2;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.mini-pocket {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  flex: none;
-  padding-top: 8px;
-}
-.mini-pocket-slip {
-  position: absolute;
-  top: 2px;
-  left: 7px;
-  right: 7px;
-  height: 24px;
-  border-radius: 6px;
-  transform: rotate(-6deg);
-}
-.mini-pocket-front {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 34px;
-  border-radius: 11px;
-  background: linear-gradient(180deg, rgba(248, 249, 252, 0.78), rgba(232, 236, 243, 0.9));
-  border: 1px solid #fff;
-  box-shadow: 0 6px 12px -6px rgba(15, 20, 30, 0.18);
-}
-
-/* Always-Pinned Bottom Liquid Glass Bar (never floats up!) */
-.liquid-dock-wrap {
-  position: sticky;
-  bottom: 0;
-  z-index: 30;
-  padding: 6px 18px 20px;
-  margin-top: auto;
-  pointer-events: none;
-}
-.liquid-bar {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  padding: 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(24px) saturate(185%);
-  -webkit-backdrop-filter: blur(24px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 16px 34px -10px rgba(15, 22, 36, 0.2),
-    inset 0 1px 0 #ffffff;
-}
-.paper-tab {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  height: 38px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 650;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-.paper-tab .icon { width: 16px; height: 16px; }
-.paper-tab.is-active {
+.fp-tab.is-on {
   background: #ffffff;
   color: var(--ink);
-  box-shadow: 0 4px 12px -3px rgba(15, 20, 30, 0.12);
+  font-weight: 600;
+  box-shadow: 0 3px 10px -3px rgba(20, 24, 34, 0.12);
 }
-.liquid-add-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
+.fp-fab {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #1b1d22;
+  color: #ffffff;
   display: grid;
   place-items: center;
+  box-shadow: 0 10px 22px -6px rgba(20, 24, 34, 0.42);
   flex: none;
-  box-shadow: 0 6px 14px -4px rgba(17, 19, 24, 0.35);
-}
-
-:root {
-  --tabbar-bg: rgba(255, 255, 255, 0.78);
-  --tab-active: #111318;
-  --chip-bg: #eceff4;
-  --chip-active-bg: #111318;
-  --chip-active-ink: #ffffff;
-  --tag-bg: #fbe296;
-  --tag-ink: #1b1914;
-  --cart-bg: #111318;
-  --cart-ink: #ffffff;
-}
-.card, .panel {
-  background: linear-gradient(180deg, rgba(250, 251, 254, 0.88), rgba(239, 242, 248, 0.92));
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 12px 24px -14px rgba(15, 20, 30, 0.14), inset 0 1px 0 #fff;
 }

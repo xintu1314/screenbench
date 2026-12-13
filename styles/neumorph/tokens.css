@@ -1,103 +1,272 @@
-/* Neumorphism — monochromatic soft grey surface with dual-direction raised & inset shadows */
+/* Neumorphism 2.0 — Soft Ceramic Tactile Hardware UI (Ian 5-Step Method Upgrade) */
 :root {
-  --bg: #e6e8ec;
-  --surface: #e6e8ec;
-  --surface-2: #dfe2e7;
-  --ink: #2b2f38;
-  --ink-2: #5c6370;
-  --muted: #8b929f;
-  --line: rgba(43,47,56,.07);
-  --accent: #2b2f38;
-  --accent-ink: #ffffff;
-  --accent-soft: #dce0e6;
-  --accent-text: #2b2f38;
+  --bg: #E7EAEE;
+  --surface: #ECEFF3;
+  --surface-2: #E1E5EA;
+  --ink: #1C2029;
+  --ink-2: #565E6D;
+  --muted: #848D9C;
+  --line: rgba(28, 32, 41, 0.07);
+  --accent: #1C2029;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #DCE1E8;
+  --accent-text: #1C2029;
+
+  /* Semantic Hardware Accents (Restrained, Purposeful) */
+  --air-blue: #2F7CF6;
+  --air-blue-soft: rgba(47, 124, 246, 0.12);
+  --warm-amber: #E58A3C;
+  --warm-amber-soft: rgba(229, 138, 60, 0.14);
+
   --pad: 18px;
-  --card-pad: 18px;
-  --section-gap: 16px;
-  --radius: 26px;
+  --card-pad: 16px;
+  --section-gap: 14px;
+  --radius: 24px;
   --radius-btn: 999px;
   --radius-chip: 999px;
-  --radius-input: 20px;
-  --card-border: 1px solid rgba(255,255,255,.45);
+  --radius-input: 18px;
+  --card-border: 1px solid rgba(255, 255, 255, 0.72);
   --line-style: solid;
-  --font: -apple-system, 'SF Pro Text', 'PingFang SC', sans-serif;
+  --font: -apple-system, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', sans-serif;
   --font-display: -apple-system, 'SF Pro Display', 'PingFang SC', sans-serif;
   --font-heading: -apple-system, 'SF Pro Display', 'PingFang SC', sans-serif;
-  --heading-weight: 600;
-  --display-weight: 600;
-  --title-size: 22px;
-  --heading-size: 15px;
-  --neu-up: -7px -7px 14px rgba(255,255,255,.86), 7px 7px 15px rgba(163,171,184,.52);
-  --neu-sm: -4px -4px 9px rgba(255,255,255,.85), 4px 4px 10px rgba(163,171,184,.48);
-  --neu-in: inset 4px 4px 8px rgba(163,171,184,.5), inset -4px -4px 8px rgba(255,255,255,.88);
+  --heading-weight: 650;
+  --display-weight: 700;
+  --title-size: 21px;
+  --heading-size: 14.5px;
+
+  /* Refined Clean Ceramic Shadows (Zero Muddy Grey!) */
+  --neu-up: -5px -5px 12px rgba(255, 255, 255, 0.88), 6px 8px 16px rgba(148, 158, 175, 0.28);
+  --neu-sm: -3px -3px 8px rgba(255, 255, 255, 0.86), 4px 5px 10px rgba(148, 158, 175, 0.24);
+  --neu-in: inset 3px 3px 7px rgba(148, 158, 175, 0.32), inset -3px -3px 7px rgba(255, 255, 255, 0.92);
   --shadow: var(--neu-up);
+
+  --tabbar-bg: rgba(236, 239, 243, 0.94);
+  --tab-active: #1C2029;
+  --chip-bg: #ECEFF3;
+  --chip-active-bg: #1C2029;
+  --chip-active-ink: #FFFFFF;
+  --input-bg: #E1E5EA;
+  --cart-bg: #1C2029;
+  --cart-ink: #FFFFFF;
+}
+
+.neu-screen {
+  position: relative;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 92px;
+}
+
+/* Full-Bleed 3D Hardware Hero Stage (No Hard Box Borders!) */
+.neu-hero-bleed {
+  position: relative;
+  margin: -54px 0 0;
+  padding-top: 54px;
+  overflow: hidden;
+}
+.neu-hero-bleed::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  background: linear-gradient(180deg, rgba(231, 234, 238, 0) 0%, #E7EAEE 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+.neu-hero-bleed::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 68px;
+  background: linear-gradient(180deg, rgba(231, 234, 238, 0.78) 0%, rgba(231, 234, 238, 0) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.neu-topbar {
+  position: relative;
+  z-index: 6;
+  padding: 6px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.neu-room-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(148, 158, 175, 0.16);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.neu-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--air-blue);
+  box-shadow: 0 0 8px rgba(47, 124, 246, 0.5);
+}
+.neu-dot.is-warm {
+  background: var(--warm-amber);
+  box-shadow: 0 0 8px rgba(229, 138, 60, 0.55);
+}
+.neu-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--neu-sm);
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+}
+
+/* Cross-Screen Unified Primary Metric Typography (Aligned across all 4 screens!) */
+.neu-hero-metric {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.neu-hero-unit {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-left: 2px;
+}
+
+.neu-body {
+  position: relative;
+  z-index: 5;
+  padding: 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .neu-card {
-  background: #e6e8ec; border-radius: 28px; padding: 18px;
-  border: 1px solid rgba(255,255,255,.48);
+  background: linear-gradient(145deg, #F2F4F7 0%, #E7EAEE 100%);
+  border-radius: 22px;
+  padding: 15px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow: var(--neu-up);
 }
-.neu-pill {
-  background: #e6e8ec; border-radius: 999px; padding: 12px 16px;
-  border: 1px solid rgba(255,255,255,.48);
-  box-shadow: var(--neu-sm);
-  display: flex; align-items: center; gap: 12px;
-}
-.neu-well {
-  background: #e2e5ea; border-radius: 999px;
+.neu-card-in {
+  background: #E2E6EB;
+  border-radius: 18px;
+  padding: 12px 14px;
   box-shadow: var(--neu-in);
 }
-.neu-ic {
-  width: 38px; height: 38px; border-radius: 999px;
-  background: #e6e8ec; box-shadow: var(--neu-in);
-  display: grid; place-items: center; color: #5c6370; flex: none;
-}
-.neu-btn-sm {
-  height: 32px; padding: 0 14px; border-radius: 999px;
-  background: #e6e8ec; box-shadow: var(--neu-sm);
-  border: 1px solid rgba(255,255,255,.5);
-  font-size: 12px; font-weight: 600; color: #2b2f38;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.neu-btn-sm:active { box-shadow: var(--neu-in); }
-.neu-dots { display: flex; gap: 5px; }
-.neu-dots i { width: 5px; height: 5px; border-radius: 999px; background: #2b2f38; display: block; }
-.neu-dots i.off { background: #b8bfc9; }
 
-/* ---- 通用项目换肤规则（单色柔灰新拟物） ---- */
-:root {
-  --tabbar-bg: rgba(230,232,236,.94);
-  --tab-active: #2b2f38;
-  --chip-bg: #e6e8ec;
-  --chip-active-bg: #2b2f38;
-  --chip-active-ink: #ffffff;
-  --input-bg: #e2e5ea;
-  --cart-bg: #2b2f38;
-  --cart-ink: #ffffff;
+.neu-pill-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #ECEFF3;
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: var(--neu-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
-.card, .panel { background: #e6e8ec; border: 1px solid rgba(255,255,255,.5); box-shadow: var(--neu-up); }
-.quick-ic { background: #e6e8ec; border: 1px solid rgba(255,255,255,.5); box-shadow: var(--neu-sm); border-radius: 50%; }
-.search, .input, .segmented { background: #e2e5ea; border: 0; box-shadow: var(--neu-in); }
-.btn { background: #e6e8ec; border: 1px solid rgba(255,255,255,.55); box-shadow: var(--neu-sm); }
-.btn-primary { background: #2b2f38; color: #fff; box-shadow: 4px 4px 12px rgba(43,47,56,.3); }
-.chip { background: #e6e8ec; border: 0; box-shadow: var(--neu-sm); }
-.tabbar { border-top: 1px solid rgba(255,255,255,.6); box-shadow: 0 -6px 16px rgba(163,171,184,.25); }
+.neu-pill-btn.is-active {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+  box-shadow: 0 6px 14px rgba(28, 32, 41, 0.22);
+}
 
-/* 新拟物专属微凸底栏（选中态内凹按压感） */
+/* Tactile Toggle Switch */
+.neu-sw {
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #DDE1E7;
+  box-shadow: var(--neu-in);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.22s ease;
+  flex: none;
+}
+.neu-sw i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 5px rgba(28, 32, 41, 0.2);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.neu-sw.is-on {
+  background: var(--air-blue);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+.neu-sw.is-on.is-warm { background: var(--warm-amber); }
+.neu-sw.is-on i { transform: translateX(18px); }
+
+/* Floating Ceramic Bottom Dock (Fixed cleanly inside 390x844 frame) */
 .neu-dock {
-  position: sticky; bottom: 14px; z-index: 30;
-  margin: auto 18px 0; height: 60px; padding: 6px 10px;
-  border-radius: 999px; background: #e6e8ec;
-  border: 1px solid rgba(255,255,255,.55);
+  position: fixed;
+  left: 18px;
+  right: 18px;
+  bottom: 24px;
+  z-index: 40;
+  height: 58px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(240, 242, 246, 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow: var(--neu-up);
-  display: flex; align-items: center; justify-content: space-around; gap: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
 }
 .neu-tab {
-  flex: 1; height: 46px; border-radius: 999px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  font-size: 10px; font-weight: 600; color: #8b929f;
+  flex: 1;
+  height: 46px;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 0.2s ease;
 }
+.neu-tab .icon { width: 18px; height: 18px; stroke-width: 1.8; }
 .neu-tab.is-active {
-  box-shadow: var(--neu-in); color: #2b2f38;
+  background: #E4E8EE;
+  box-shadow: var(--neu-in);
+  color: var(--ink);
 }

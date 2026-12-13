@@ -1,0 +1,80 @@
+<!-- title: 14 · 展开 · 上下折叠布局 -->
+<div class="fu-shell">
+  <header class="fu-top">
+    <span>9:41</span>
+    <div class="fu-top-r">
+      <svg viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20v-12"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/></svg>
+    </div>
+  </header>
+  <section class="fu-clam-top">
+    <aside class="fu-clam-nav">
+      <div class="fu-brand-row" style="margin-bottom:8px;padding-left:6px">Fridge Duo</div>
+      <div class="fu-cnav-item is-on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20H3Z"/></svg>我的冰箱</div>
+      <div class="fu-cnav-item"><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>食材管理</div>
+      <div class="fu-cnav-item"><svg viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5 5 0 0 1 9.18 0A4 4 0 0 1 18 13.87V21H6Z"/></svg>AI 食谱</div>
+      <div class="fu-cnav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>临期提醒</div>
+      <div class="fu-cnav-item"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14h18V6l-3-4Z"/></svg>采购清单</div>
+      <div class="fu-cnav-item"><svg viewBox="0 0 24 24"><path d="M6 20V14M12 20V8M18 20V11"/></svg>数据统计</div>
+    </aside>
+    <div class="fu-clam-fridge">
+      <img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/clamshell.png" alt="Dual Door Retro Fridge">
+      <div class="fu-zone-bar" style="left:28px;right:28px;bottom:18px;gap:28px">
+        <div class="fu-zone-pill">🥬 冷藏区 4°C</div>
+        <div class="fu-zone-pill">❄ 冷冻区 −18°C</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fu-clam-bot">
+    <div class="fu-hrow">
+      <div style="display:flex;align-items:center;gap:8px"><b style="font-size:15.5px">待收纳食材</b><span class="fu-badge">6</span><span style="font-size:12px;color:var(--fu-muted)">拖拽到上方冰箱中收纳</span></div>
+      <div class="fu-pills">
+        <span class="fu-pill is-on">按食材</span>
+        <span class="fu-pill">按分区</span>
+        <span class="fu-pill">⌕</span>
+      </div>
+    </div>
+    <div class="fu-strip">
+      <div class="fu-strip-card"><img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/food-tomato.png" alt=""><span>番茄</span></div>
+      <div class="fu-strip-card"><img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/food-lettuce.png" alt=""><span>生菜</span></div>
+      <div class="fu-strip-card"><img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/mushroom.png" alt=""><span>香菇</span></div>
+      <div class="fu-strip-card"><img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/food-salmon.png" alt=""><span>三文鱼</span></div>
+      <div class="fu-strip-card"><img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/grapes.png" alt=""><span>青提</span></div>
+      <div class="fu-strip-card"><img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/food-milk.png" alt=""><span>牛奶</span></div>
+      <div class="fu-strip-card" style="justify-content:center;border-style:dashed"><b style="font-size:20px;color:var(--fu-muted)">+</b><span>添加食材</span></div>
+    </div>
+    <div class="fu-bento-3">
+      <div class="fu-card">
+        <b style="font-size:14px">临期提醒 <span class="fu-badge">3</span></b>
+        <div class="fu-exp-mini" style="margin-top:10px;gap:8px">
+          <div class="fu-exp-row"><img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/strawberry.png" alt=""><b>草莓</b><em>剩余 2 天</em></div>
+          <div class="fu-exp-row"><img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/food-milk.png" alt=""><b>牛奶</b><em>剩余 3 天</em></div>
+          <div class="fu-exp-row"><img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/food-lettuce.png" alt=""><b>生菜</b><em>剩余 4 天</em></div>
+        </div>
+      </div>
+      <div class="fu-card" style="display:flex;flex-direction:column;gap:8px">
+        <div><b style="font-size:14px">✦ AI 食谱</b><div style="font-size:11px;color:var(--fu-muted)">根据冰箱食材，推荐今日可做的菜</div></div>
+        <div class="fu-ai-main" style="flex:1;min-height:92px">
+          <img src="https://cdn.screenbench.dev/style-assets/fold-fridge-duo/clampasta.png" alt="番茄奶油意面">
+          <div class="fu-ai-ov" style="padding:16px 12px 10px">
+            <b style="font-size:14.5px">番茄奶油意面</b>
+            <p style="font-size:10.5px">20 分钟 · 3 种食材</p>
+          </div>
+        </div>
+      </div>
+      <div class="fu-card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <b style="font-size:14px">本周食材概览</b>
+        <div style="display:flex;align-items:center;gap:16px;margin:auto 0">
+          <div class="fu-donut"><div class="fu-donut-in"><b>70%</b><span>总容量</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;flex:1">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--fu-muted)">● 冷藏区</span><b>12 件</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--fu-muted)">● 冷冻区</span><b>6 件</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--fu-muted)">● 临期食材</span><b>3 件</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

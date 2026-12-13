@@ -1,3 +1,5 @@
+import { APP_MOTIONS } from './app-motions.js';
+let appMotionDetailPack = null;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const safeCssColor = (c) => (/^#[0-9a-fA-F]{3,8}$|^(?:rgb|hsl)a?\([0-9.,%\s]+\)$/.test(String(c || '').trim()) ? String(c).trim() : '#888888');
@@ -21,6 +23,14 @@ const isSafePaypalUrl = (s) => {
   try {
     const u = new URL(s);
     return u.protocol === 'https:' && (u.hostname === 'www.paypal.com' || u.hostname === 'www.sandbox.paypal.com');
+  } catch {
+    return false;
+  }
+};
+const isSafeWaffoUrl = (s) => {
+  try {
+    const u = new URL(s);
+    return u.protocol === 'https:' && (u.hostname === 'waffo.ai' || u.hostname.endsWith('.waffo.ai') || u.hostname.endsWith('.waffo.com'));
   } catch {
     return false;
   }
@@ -106,7 +116,36 @@ async function loadCheckoutConfig() {
       checkout: { cnUrl: '', globalUrl: '', contact: '' },
     };
   }
+  syncGlobalPayButtonLabel();
   return checkoutCfg;
+}
+
+function syncGlobalPayButtonLabel(usdOverride = '', cnyOverride = '') {
+  const en = typeof abLang !== 'undefined' && abLang === 'en';
+  const stack = $('#proPayStack');
+  if (stack) stack.classList.toggle('is-en', en);
+
+  const usd = usdOverride || (checkoutSku === 'global-pro' ? '14.9' : '');
+  const cny = cnyOverride || (checkoutSku === 'global-pro' ? '99' : '');
+  if (cny) {
+    if ($('#proBuyCnPrice')) $('#proBuyCnPrice').textContent = `¥${cny}`;
+    if ($('#proBuyAliPrice')) $('#proBuyAliPrice').textContent = `¥${cny}`;
+  }
+  if ($('#proBuyCnTitle')) $('#proBuyCnTitle').textContent = en ? 'WeChat Pay' : '微信支付';
+  if ($('#proBuyCnSub')) $('#proBuyCnSub').textContent = en ? 'Instant QR' : '原生扫码';
+  if ($('#proBuyAliTitle')) $('#proBuyAliTitle').textContent = en ? 'Alipay' : '支付宝';
+  if ($('#proBuyAliSub')) $('#proBuyAliSub').textContent = en ? 'CNY Checkout' : '快捷付款';
+
+  const hasWaffo = checkoutCfg ? Boolean(checkoutCfg.waffo?.enabled) : true;
+  if ($('#proBuyAlipay')) $('#proBuyAlipay').hidden = !hasWaffo;
+  if ($('#proBuyGlobalTitle')) {
+    $('#proBuyGlobalTitle').textContent = hasWaffo
+      ? (en ? 'Card, Apple Pay & Google Pay' : '全球支付 · 银行卡 / 移动钱包')
+      : 'PayPal';
+  }
+  if (usd && $('#proBuyGlobalPrice')) {
+    $('#proBuyGlobalPrice').textContent = `$${usd}`;
+  }
 }
 
 function setPayNotice(msg) {
@@ -187,9 +226,10 @@ function openProModal(label = '', meta = {}) {
   trackJourney('open_pro', trigger, { label: label || detailData?.style?.name || '', styleId: meta.styleId || detailData?.style?.id || '' });
   const en = typeof abLang !== 'undefined' && abLang === 'en';
   if (label) $('#proTitle').textContent = en ? `Unlock Pro to copy "${label}"` : `首发 ¥99 买断，一键复刻「${label}」`;
-  else $('#proTitle').textContent = en ? 'Unlock All 17 Commercial Pro Styles & 36 Motions' : '解锁全部 18 套商业 Pro 风格与 36 个微动效';
+  else $('#proTitle').textContent = en ? 'Unlock All Commercial Pro Styles & 50 Motions' : '解锁全部商业 Pro 风格与 50 个微动效';
   setPayNotice('');
   hideWxQr();
+  if (!meta.keepSku) syncGlobalPayButtonLabel('14.9', '99');
   m.hidden = false;
   loadCheckoutConfig();
 }
@@ -232,8 +272,7 @@ async function openSiteOffer(sku) {
   if ($('#proSub')) $('#proSub').textContent = site.summary || '';
   if ($('#proPriceNow')) $('#proPriceNow').textContent = en ? `$${usd}` : `¥${cny}`;
   if ($('#proPriceOrig')) $('#proPriceOrig').textContent = includesPro ? (en ? `$${(Number(site.priceUsd) + 14.9).toFixed(2)}` : `¥${site.priceCny + 99}`) : '';
-  if ($('#proBuyCn')) $('#proBuyCn').textContent = en ? `WeChat Pay · ¥${cny}` : `微信支付 · ¥${cny}`;
-  if ($('#proBuyGlobal')) $('#proBuyGlobal').textContent = `PayPal · $${usd}`;
+  syncGlobalPayButtonLabel(usd, String(cny));
   siteModalMode(true, site, includesPro);
 }
 function siteModalMode(on, site, includesPro = false) {
@@ -255,14 +294,14 @@ function siteModalMode(on, site, includesPro = false) {
   if (!on && $('#proPerks')) {
     $('#proPerks').innerHTML = en
       ? [
-          '<li>✓ All 42 multi-screen UI systems (18 Pro)</li>',
-          '<li>✓ All 36 native micro-motions</li>',
+          '<li>✓ All 68 multi-screen UI systems (39 Pro)</li>',
+          '<li>✓ All 50 native & WebGL2 Liquid Optics motions</li>',
           '<li>✓ Expand to 20 cloud projects (Free: 1)</li>',
           '<li>✓ Offline CLI & MCP activation (2 devices)</li>',
         ].join('')
       : [
-          '<li>✓ 全部 42 套多屏设计系统（含 18 套商业 Pro）</li>',
-          '<li>✓ 全部 36 个原生微交互动效</li>',
+          '<li>✓ 全部 68 套多屏设计系统（含 39 套商业 Pro）</li>',
+          '<li>✓ 全部 50 个原生与 WebGL2 液态玻璃微动效</li>',
           '<li>✓ 扩容至 20 个官网云端项目空间（免费版 1 个）</li>',
           '<li>✓ 支持 2 台个人设备 CLI / MCP 离线激活</li>',
         ].join('');
@@ -356,7 +395,56 @@ async function launchCheckout(channel) {
     return;
   }
 
-  // Preferred Global path: PayPal REST API. Creates the order server-side so the amount and
+  // Preferred Global & Alipay path: Waffo Pancake (Card, Apple Pay, Google Pay in USD; Alipay in CNY)
+  if ((channel === 'global' || channel === 'alipay') && cfg.waffo?.enabled) {
+    const isAlipay = channel === 'alipay';
+    setPayNotice(
+      isAlipay
+        ? (en ? 'Opening Alipay checkout…' : '正在跳转支付宝收银台…')
+        : (en ? 'Opening secure checkout…' : '正在跳转全球收银台（支持银行卡 / Apple Pay / Google Pay）…'),
+    );
+    try {
+      const r = await fetch('/api/checkout/create-order', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          ...(authAccessToken ? { authorization: `Bearer ${authAccessToken}` } : {}),
+        },
+        body: JSON.stringify({
+          sku: checkoutSku,
+          provider: 'waffo',
+          currency: isAlipay ? 'CNY' : 'USD',
+          method: isAlipay ? 'alipay' : 'global',
+          lang: en ? 'en' : 'zh',
+          dark: document.body.classList.contains('is-dark'),
+          userId: currentUser?.id || '',
+          journey: getJourneySnapshot(),
+        }),
+      });
+      const data = await r.json().catch(() => ({}));
+      const targetUrl = data.checkoutUrl || data.approveUrl;
+      if (r.ok && targetUrl && isSafeWaffoUrl(targetUrl)) {
+        try {
+          sessionStorage.setItem('ab-pending-order', data.orderId);
+          sessionStorage.setItem('ab-pending-provider', 'waffo');
+          if (data.pollToken) sessionStorage.setItem('ab-pending-pt', data.pollToken);
+        } catch {}
+        location.href = targetUrl;
+        return;
+      }
+      setPayNotice(
+        data.error ||
+          (isAlipay
+            ? (en ? 'Could not start Alipay checkout.' : '支付宝下单失败，请稍后重试。')
+            : (en ? 'Could not start global checkout.' : '全球收银台下单失败，请稍后重试。')),
+      );
+    } catch {
+      setPayNotice(en ? 'Network error starting checkout.' : '网络异常，收银台下单失败。');
+    }
+    return;
+  }
+
+  // Fallback Global path #2: PayPal REST API. Creates the order server-side so the amount and
   // the buyer's user id are authoritative, and enables automatic Pro provisioning.
   if (channel === 'global' && cfg.paypal?.enabled) {
     setPayNotice(en ? 'Opening PayPal…' : '正在跳转 PayPal…');
@@ -417,6 +505,7 @@ async function launchCheckout(channel) {
 }
 
 $('#proBuyCn')?.addEventListener('click', () => launchCheckout('cn'));
+$('#proBuyAlipay')?.addEventListener('click', () => launchCheckout('alipay'));
 $('#proBuyGlobal')?.addEventListener('click', () => launchCheckout('global'));
 
 $('#proUnlockBtn')?.addEventListener('click', async () => {
@@ -550,10 +639,30 @@ async function openDetail(styleId) {
   render();
 }
 
+function openAppMotionCanvas(packId) {
+  const pack = APP_MOTIONS.find((p) => p.id === packId);
+  if (!pack) return;
+  appMotionDetailPack = pack;
+  view = 'appmotionDetail';
+  const nextHash = `#appmotion=${encodeURIComponent(pack.id)}`;
+  if (location.hash !== nextHash) history.pushState(null, '', `${location.pathname}${location.search}${nextHash}`);
+  $('#stage').scrollTo({ top: 0, left: 0 });
+  render();
+}
+
 function backToGallery() {
+  if (view === 'appmotionDetail') {
+    appMotionDetailPack = null;
+    view = 'appmotion';
+    if (location.hash !== '#appmotion') history.replaceState(null, '', `${location.pathname}${location.search}#appmotion`);
+    render();
+    return;
+  }
   const plat = detailData?.style?.platform;
-  document.body.classList.remove('is-watch-detail', 'is-desk-detail');
+  document.body.classList.remove('is-watch-detail', 'is-fold-detail', 'is-fold-wide-detail', 'is-desk-detail', 'is-web-detail');
   view = plat && plat !== 'mobile' && WIDE_CHANNELS[plat] ? plat : 'gallery';
+  const backHash = view === 'gallery' ? '' : `#${view}`;
+  if (location.hash !== backHash) history.replaceState(null, '', `${location.pathname}${location.search}${backHash}`);
   render();
   if (view === 'gallery') requestAnimationFrame(() => $('#stage').scrollTo({ top: galleryScroll, left: 0 }));
 }
@@ -705,22 +814,22 @@ $('#empty')?.addEventListener('click', async (e) => {
 
 function render() {
   if (!state) return;
-  document.querySelectorAll('#mode button').forEach((b) =>
-    b.classList.toggle(
-      'is-on',
-      (b.dataset.m === 'gallery' && (view === 'gallery' || view === 'detail')) ||
-        (b.dataset.m === 'watch' && view === 'watch') ||
-        (b.dataset.m === 'fold' && view === 'fold') ||
-        (b.dataset.m === 'dashboard' && view === 'dashboard') ||
-        (b.dataset.m === 'web' && view === 'web') ||
-        (b.dataset.m === 'game' && view === 'game') ||
-        (b.dataset.m === 'datascreen' && view === 'datascreen') ||
-        (b.dataset.m === 'motion' && view === 'motion') ||
-        (b.dataset.m === 'project' && (view === 'project' || view === 'share')) ||
-        (b.dataset.m === 'system' && view === 'system') ||
-        (b.dataset.m === 'agent' && view === 'agent'),
-    ),
+  const detailPlat = view === 'detail' ? (detailData?.style?.platform || 'mobile') : '';
+  const activeMode = view === 'detail'
+    ? (detailPlat && detailPlat !== 'mobile' && WIDE_CHANNELS[detailPlat] ? detailPlat : 'gallery')
+    : (view === 'share' ? 'project' : view === 'appmotionDetail' ? 'appmotion' : view);
+  document.querySelectorAll('#mode button[data-m]').forEach((b) =>
+    b.classList.toggle('is-on', b.dataset.m === activeMode),
   );
+  document.querySelectorAll('#mode .sb-tree').forEach((tree) => {
+    const active = Boolean(tree.querySelector('button[data-m].is-on'));
+    tree.classList.toggle('has-active', active);
+    if (active && !tree.classList.contains('is-open')) {
+      tree.classList.add('is-open');
+      const head = tree.querySelector('.sb-tree-head');
+      if (head) head.setAttribute('aria-expanded', 'true');
+    }
+  });
   $('#sitesNavBtn')?.classList.toggle('is-on', view === 'sites' || view === 'siteDetail');
   requestAnimationFrame(() => moveGlider($('#mode')));
 
@@ -730,13 +839,27 @@ function render() {
     : view === 'project' && state.screens.length > 0;
 
   // top bar center & tools
-  const isRail = hasProjectRail || view === 'detail' || view === 'share';
+  const isRail = hasProjectRail || view === 'detail' || view === 'share' || view === 'appmotionDetail';
   const canAnnotate = (!IS_PUBLIC_DEMO && view === 'project') || (IS_PUBLIC_DEMO && (hasProjectRail || view === 'share'));
   document.body.classList.toggle('is-rail-view', isRail);
-  if (view !== 'detail') document.body.classList.remove('is-watch-detail', 'is-desk-detail');
+  if (view !== 'detail') document.body.classList.remove('is-watch-detail', 'is-fold-detail', 'is-fold-wide-detail', 'is-desk-detail', 'is-web-detail');
+  const showProjBar = IS_PUBLIC_DEMO ? (view === 'project' && Boolean(currentUser) && cloudProjects.length > 0) : (view === 'project' || view === 'system');
+  const isDetailView = view === 'detail' || view === 'share' || view === 'appmotionDetail';
+  const isWideView = view === 'watch' || view === 'fold' || view === 'dashboard' || view === 'web' || view === 'game' || view === 'datascreen';
+  const isSectionBarView = isWideView || view === 'appmotion' || view === 'sites' || view === 'siteDetail' || view === 'agent' || (view === 'project' && !showProjBar);
+  if ($('#galleryTopBar')) $('#galleryTopBar').hidden = view !== 'gallery';
+  if ($('#motionTopBar')) $('#motionTopBar').hidden = view !== 'motion';
+  if ($('#sectionTopBar')) $('#sectionTopBar').hidden = !isSectionBarView;
   $('#cats').hidden = view !== 'gallery';
-  $('#detailBar').hidden = view !== 'detail' && view !== 'share';
-  $('#projBar').hidden = IS_PUBLIC_DEMO ? !(view === 'project' && Boolean(currentUser) && cloudProjects.length > 0) : (view !== 'project' && view !== 'system');
+  $('#detailBar').hidden = !isDetailView;
+  $('#projBar').hidden = !showProjBar;
+  if (view === 'project' && !showProjBar) {
+    const en = typeof abLang !== 'undefined' && abLang === 'en';
+    setSectionTopBar({ title: en ? 'My Projects' : '我的项目' });
+  } else if (view === 'agent') {
+    const en = typeof abLang !== 'undefined' && abLang === 'en';
+    setSectionTopBar({ title: en ? 'Connect AI Agent' : '接入 AI Agent', showDir: true });
+  }
   $('#canvasBar').hidden = !isRail;
   if (!isRail) clearSelectedScreens();
   else syncSelectionUI();
@@ -751,13 +874,17 @@ function render() {
   $('#qrBtn').hidden = !isRail;
   $('#fbBtn').hidden = !canAnnotate;
 
-  if ($('#copyStyleBtn')) $('#copyStyleBtn').hidden = view === 'share';
+  if ($('#copyStyleBtn')) {
+    $('#copyStyleBtn').hidden = view === 'share';
+    if (view !== 'appmotionDetail') $('#copyStyleBtn').textContent = (typeof abLang !== 'undefined' && abLang === 'en') ? 'Copy Code' : '复制源码';
+  }
+  if ($('#applyBtn')) $('#applyBtn').hidden = view === 'appmotionDetail';
   if ($('#protoBtn')) $('#protoBtn').hidden = !(view === 'detail' && detailData?.style?.tier === 'pro' && (detailData?.screens?.length || 0) > 1);
 
   // main stage sections
-  const isWideView = view === 'watch' || view === 'fold' || view === 'dashboard' || view === 'web' || view === 'game' || view === 'datascreen';
   $('#gallery').hidden = view !== 'gallery';
   $('#motionSec').hidden = view !== 'motion';
+  if ($('#appMotionSec')) $('#appMotionSec').hidden = view !== 'appmotion';
   $('#system').hidden = view !== 'system';
   if ($('#agentSec')) $('#agentSec').hidden = view !== 'agent';
   if ($('#siteSec')) $('#siteSec').hidden = view !== 'sites' && view !== 'siteDetail';
@@ -775,6 +902,47 @@ function render() {
     $('#rail').hidden = true;
     $('#empty').hidden = true;
     renderMotions();
+  } else if (view === 'appmotion') {
+    $('#rail').hidden = true;
+    $('#empty').hidden = true;
+    renderAppMotions();
+  } else if (view === 'appmotionDetail' && appMotionDetailPack) {
+    const en = typeof abLang !== 'undefined' && abLang === 'en';
+    const isPro = !!(currentProfile?.tier === 'pro' || state?.localPro?.installed || proUnlocked);
+    const pack = appMotionDetailPack;
+    $('#empty').hidden = true;
+    $('#detailName').textContent = en ? pack.en : pack.name;
+    $('#detailEn').textContent = en
+      ? `PRO · ${pack.screens.length} Live Interactive Screens`
+      : `PRO 专属 · 共 ${pack.screens.length} 屏 · 每屏均可直接点击拖拽交互`;
+    if ($('#copyStyleBtn')) {
+      $('#copyStyleBtn').textContent = pack.tier === 'pro' && !isPro
+        ? (en ? 'Unlock Pro to Copy' : '解锁 Pro 复制')
+        : (en ? 'Copy Motion Pack' : '复制整套动效');
+    }
+    const list = pack.screens.map((sc) => ({
+      name: sc.name,
+      title: en ? sc.titleEn : sc.title,
+      renderedHtml: typeof sc.buildDoc === 'function' ? sc.buildDoc() : undefined,
+      directUrl: sc.url || '',
+    }));
+    renderRail(list, {
+      isProject: false,
+      styleId: pack.id,
+      isShowcase: false,
+      cloudKey: `am:${pack.id}`,
+    });
+    // Enable direct live interaction on every phone in the App Motion canvas immediately
+    railEl.querySelectorAll('.phone').forEach((ph) => {
+      ph.classList.add('is-live');
+      const liveBtn = ph.querySelector('.cap-live');
+      if (liveBtn) liveBtn.hidden = true;
+      const copyBtn = ph.querySelector('.cap-copy');
+      if (copyBtn) {
+        copyBtn.hidden = false;
+        copyBtn.textContent = en ? 'Copy Screen Motion' : '复制此屏动效';
+      }
+    });
   } else if (view === 'agent') {
     $('#rail').hidden = true;
     $('#empty').hidden = true;
@@ -808,7 +976,10 @@ function render() {
       ? (en ? 'Applied' : '已应用')
       : (en ? 'Apply Style' : '应用风格');
     document.body.classList.toggle('is-watch-detail', ds.platform === 'watch');
-    document.body.classList.toggle('is-desk-detail', ['dashboard', 'web', 'game', 'datascreen'].includes(ds.platform));
+    document.body.classList.toggle('is-fold-detail', ds.platform === 'fold' && ds.viewport !== '1180x900');
+    document.body.classList.toggle('is-fold-wide-detail', ds.platform === 'fold' && ds.viewport === '1180x900');
+    document.body.classList.toggle('is-desk-detail', ['dashboard', 'game', 'datascreen'].includes(ds.platform));
+    document.body.classList.toggle('is-web-detail', ds.platform === 'web');
     const dv = $('#detailVotes');
     if (dv) {
       dv.dataset.voteFor = ds.id;
@@ -819,6 +990,10 @@ function render() {
       styleId: ds.id,
       isShowcase: detailData.isShowcase,
     });
+    if (ds.platform === 'web' && !commenting) {
+      const firstWebFrame = railEl.querySelector('.phone');
+      if (firstWebFrame && !firstWebFrame.classList.contains('is-live')) setLive(firstWebFrame, true);
+    }
   } else if (view === 'project') {
     const en = typeof abLang !== 'undefined' && abLang === 'en';
     if (IS_PUBLIC_DEMO) {
@@ -941,7 +1116,7 @@ const WIDE_CHANNELS = {
     ],
   },
   dashboard: {
-    zhTitle: 'SaaS 看板',
+    zhTitle: 'SaaS 后台',
     enTitle: 'SaaS Dashboards',
     vp: '1440 × 900 · Desktop / iPad',
     zhDesc: '面向 AI 应用、财务运营与团队协作的 Soft Bento 叙事型仪表盘设计系统——告别死板后台表格，让关键指标与异常归因一眼可读。',
@@ -1010,6 +1185,19 @@ const WIDE_CHANNELS = {
   },
 };
 
+function setSectionTopBar({ title = '', sub = '', count = '', showDir = false } = {}) {
+  const tEl = $('#sectionTopTitle');
+  const sEl = $('#sectionTopSub');
+  const sepEl = $('#sectionTopSep');
+  const cEl = $('#sectionTopCount');
+  const dEl = $('#topAgDirBox');
+  if (tEl) tEl.textContent = title;
+  if (sEl) { sEl.textContent = sub; sEl.hidden = !sub; }
+  if (sepEl) sepEl.hidden = !sub;
+  if (cEl) { cEl.textContent = count; cEl.hidden = !count; }
+  if (dEl) dEl.hidden = !showDir;
+}
+
 function renderWideChannelView(channel) {
   const box = $('#wideSec');
   if (!box) return;
@@ -1022,30 +1210,81 @@ function renderWideChannelView(channel) {
   const channelStyles = sortStylesByLikes((state?.styles || []).filter((s) => s.platform === channel));
   if (channelStyles.length > 0) {
     const isWatch = channel === 'watch';
-    const isDesk = ['dashboard', 'web', 'game', 'datascreen'].includes(channel);
+    const isFold = channel === 'fold';
+    const isWeb = channel === 'web';
+    const isDesk = ['dashboard', 'game', 'datascreen'].includes(channel);
+    if (isWeb) {
+      setSectionTopBar({
+        title,
+        sub: en ? 'Live Motion Preview · Click any card for full-length interactive UI' : '动态效果实时巡演 · 点进卡片查看完整长网页 UI 与源码',
+        count: en ? `${channelStyles.length} Sites` : `${channelStyles.length} 套`,
+      });
+      box.innerHTML = `
+        <div class="web-grid" id="wideGrid">
+          ${channelStyles.map((s, i) => {
+            const coverName = s.cover ? String(s.cover).replace(/\.html$/i, '') : '01-fullpage';
+            const src = `/showcase/${encodeURIComponent(s.id)}/${encodeURIComponent(coverName)}.html?reel=1`;
+            const titlePrimary = en ? (s.en || s.name) : s.name;
+            const catTxt = en ? (s.category || 'Landing Page') : (s.category || '动效官网');
+            const copyLabel = s.tier === 'pro' && !proUnlocked ? (en ? 'Unlock' : '解锁') : (en ? 'Copy' : '复制');
+            return `<article class="web-card gcard${s.tier === 'pro' ? ' is-pro' : ''}" data-id="${esc(s.id)}" style="--i:${i}">
+              <div class="web-stage">
+                <div class="web-vp">
+                  <iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>
+                </div>
+                <span class="web-live-pill">LIVE MOTION</span>
+              </div>
+              <div class="web-bar">
+                <b class="web-title">${esc(titlePrimary)}${s.tier === 'pro' ? '<span class="gcard-pro-pill">PRO</span>' : ''}</b>
+                <span class="web-cat">${esc(catTxt)}</span>
+                <button class="web-copy-btn" type="button" data-copy-style="${esc(s.id)}">${esc(copyLabel)}</button>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>`;
+      const syncWebScale = () => {
+        box.querySelectorAll('.web-vp').forEach((vp) => {
+          const w = vp.clientWidth;
+          if (w) vp.style.setProperty('--web-s', String(w / 1280));
+        });
+      };
+      requestAnimationFrame(syncWebScale);
+      window.addEventListener('resize', syncWebScale, { passive: true });
+      box.querySelector('#wideGrid')?.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('button[data-copy-style]');
+        if (copyBtn) { e.stopPropagation(); copyStylePrompt(copyBtn.dataset.copyStyle, '', copyBtn); return; }
+        const card = e.target.closest('.web-card');
+        if (card) openDetail(card.dataset.id);
+      });
+      return;
+    }
+    setSectionTopBar({
+      title,
+      sub: cfg.vp || '',
+      count: en ? `${channelStyles.length} Systems` : `${channelStyles.length} 套`,
+    });
     box.innerHTML = `
-      <div class="gallery-head">
-        <div>
-          <h2 class="sec-h2">${esc(title)}</h2>
-          <p>${esc(cfg.vp)}</p>
-        </div>
-        <span class="gallery-count">${en ? `${channelStyles.length} Systems` : `${channelStyles.length} 套`}</span>
-      </div>
-      <div class="${isDesk ? 'wide-grid' : 'grid'}" id="wideGrid">
+      <div class="${isDesk || isFold ? 'wide-grid' : 'grid'}" id="wideGrid">
         ${channelStyles.map((s, i) => {
           const coverName = s.cover ? String(s.cover).replace(/\.html$/i, '') : '';
           const src = coverName ? (s.coverUrl || `/showcase/${encodeURIComponent(s.id)}/${encodeURIComponent(coverName)}.html`) : '';
           const titlePrimary = en ? (s.en || s.name) : s.name;
           const sceneTxt = en ? (STYLE_SCENE_EN[s.id] || s.en || s.category) : (s.scene || s.en);
-          const pagesLabel = en ? `${s.screens || 4}p` : `${s.screens || 4} 页`;
+          const scCount = s.showcaseCount || s.screens || 4;
+          const pagesLabel = en ? `${scCount}p` : `${scCount} 页`;
           const copyLabel = s.tier === 'pro' && !proUnlocked ? (en ? 'Unlock Pro' : '解锁 Pro') : (en ? 'Copy' : '复制');
+          const isFoldWide = isFold && s.viewport === '1180x900';
           const devHtml = isWatch
             ? `<div class="watch-dev"><div class="watch-bezel">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="410" height="502" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`
-            : isDesk
-              ? `<div class="desk-dev"><div class="desk-chrome"><i></i><i></i><i></i></div><div class="desk-vp">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="1280" height="946" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`
-              : `<div class="mini-dev"><div class="mini-bezel">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="390" height="844" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`;
-          return `<article class="gcard${s.tier === 'pro' ? ' is-pro' : ''}" data-id="${esc(s.id)}" style="--i:${i};--card-tint:${esc((s.swatches && s.swatches[0]) || '#a1a1aa')}">
-            <div class="gcard-stage${isWatch ? ' watch-stage' : isDesk ? ' desk-stage' : ''}">
+            : isFoldWide
+              ? `<div class="fold-wide-dev"><div class="fold-wide-vp">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="1180" height="900" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`
+              : isFold
+                ? `<div class="duo-spread"><div class="duo-back"><div class="duo-cam-bar"><div class="duo-lens"></div><div class="duo-lens"></div><div class="duo-flash-col"><i class="duo-mic"></i><i class="duo-flash"></i></div></div><svg class="duo-mark" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><rect x="14" y="28" width="17" height="5" rx="1.8"/><rect x="20" y="31" width="5" height="38"/><rect x="14" y="67" width="17" height="5" rx="1.8"/><rect x="38" y="26" width="48" height="13.5"/><rect x="38" y="44" width="11.5" height="30"/><rect x="53.5" y="44" width="32.5" height="30"/></svg></div><div class="duo-hinge"></div><div class="duo-front"><div class="duo-vp">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="466" height="678" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div></div>`
+                : isDesk
+                  ? `<div class="desk-dev"><div class="desk-chrome"><i></i><i></i><i></i></div><div class="desk-vp">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="1280" height="946" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`
+                  : `<div class="mini-dev"><div class="mini-bezel">${s.previewImg ? `<img class="preview-shot" src="${esc(s.previewImg)}" width="390" height="844" loading="lazy" decoding="async" alt="${esc(titlePrimary)}">` : src ? `<iframe sandbox="allow-scripts" src="${esc(src)}" loading="lazy" tabindex="-1" title="${esc(titlePrimary)}"></iframe>` : ''}</div></div>`;
+          return `<article class="gcard${s.tier === 'pro' ? ' is-pro' : ''}${isFoldWide ? ' is-fold-wide' : ''}" data-id="${esc(s.id)}" style="--i:${i};--card-tint:${esc((s.swatches && s.swatches[0]) || '#a1a1aa')}">
+            <div class="gcard-stage${isWatch ? ' watch-stage' : isFoldWide ? ' fold-wide-stage' : isFold ? ' fold-stage' : isDesk ? ' desk-stage' : ''}">
               <div class="gcard-dock">
                 ${s.tier === 'pro' ? `<button class="gcard-proto" type="button" data-proto-style="${esc(s.id)}">▶ ${en ? 'Prototype' : '交互原型'}</button><span class="gcard-dock-sep" aria-hidden="true"></span>` : ''}
                 <button class="gcard-copy" type="button" data-copy-style="${esc(s.id)}">${esc(copyLabel)}</button>
@@ -1062,15 +1301,23 @@ function renderWideChannelView(channel) {
           </article>`;
         }).join('')}
       </div>`;
-    if (isDesk) {
-      const syncDeskScale = () => {
+    if (isDesk || isFold) {
+      const syncWideScale = () => {
         box.querySelectorAll('.desk-vp').forEach((vp) => {
           const w = vp.clientWidth;
           if (w) vp.style.setProperty('--desk-s', String(w / 1280));
         });
+        box.querySelectorAll('.fold-wide-vp').forEach((vp) => {
+          const w = vp.clientWidth;
+          if (w) vp.style.setProperty('--fw-s', String(w / 1180));
+        });
+        box.querySelectorAll('.duo-vp').forEach((vp) => {
+          const w = vp.clientWidth;
+          if (w) vp.style.setProperty('--duo-s', String(w / 466));
+        });
       };
-      requestAnimationFrame(syncDeskScale);
-      window.addEventListener('resize', syncDeskScale, { passive: true });
+      requestAnimationFrame(syncWideScale);
+      window.addEventListener('resize', syncWideScale, { passive: true });
     }
     box.querySelector('#wideGrid')?.addEventListener('click', (e) => {
       const voteBtn = e.target.closest('button[data-vote-style]');
@@ -1085,13 +1332,12 @@ function renderWideChannelView(channel) {
     return;
   }
 
+  setSectionTopBar({
+    title,
+    sub: cfg.vp || '',
+    count: en ? 'Coming Soon' : '首批制作中',
+  });
   box.innerHTML = `
-    <div class="gallery-head">
-      <div>
-        <h2 class="sec-h2">${esc(title)}</h2>
-      </div>
-      <span class="gallery-count">${en ? 'Coming Soon' : '首批制作中'}</span>
-    </div>
     <div class="wide-empty">
       <div class="wide-empty-top">
         <span class="wide-vp-pill">${esc(cfg.vp)}</span>
@@ -1117,7 +1363,8 @@ function renderSiteShelfView() {
   if (authAccessToken) fetchOwnedSites();
   const en = typeof abLang !== 'undefined' && abLang === 'en';
   if (!siteCatalog) {
-    box.innerHTML = `<div class="gallery-head"><div><h2 class="sec-h2">${en ? 'Standalone Brand Sites' : '可买断的整站源码'}</h2></div></div><p class="site-empty">${en ? 'Loading available sites…' : '正在读取可购买的站点…'}</p>`;
+    setSectionTopBar({ title: en ? 'Standalone Brand Sites' : '可买断的整站源码' });
+    box.innerHTML = `<p class="site-empty">${en ? 'Loading available sites…' : '正在读取可购买的站点…'}</p>`;
     fetch(siteCatalogEndpoint())
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
@@ -1131,6 +1378,10 @@ function renderSiteShelfView() {
   }
   if (view === 'siteDetail') {
     const raw = siteCatalog.find((s) => s.id === siteFocus || s.sku === siteFocus);
+    setSectionTopBar({
+      title: raw ? pickSiteLocale(raw, en).name : (en ? 'Standalone Brand Sites' : '整站源码'),
+      sub: en ? 'Standalone Brand Site' : '整站源码详情',
+    });
     box.innerHTML = raw
       ? siteDetailMarkup(pickSiteLocale(raw, en), en)
       : `<p class="site-empty">${en ? 'Site not found.' : '没有这套站点。'} <button type="button" data-site-back>${en ? 'Back' : '返回'}</button></p>`;
@@ -1162,14 +1413,12 @@ function renderSiteShelfView() {
       </div>
     </article>`;
   }).join('');
+  setSectionTopBar({
+    title: en ? 'Standalone Brand Sites' : '可买断的整站源码',
+    sub: en ? 'Complete deployable Next.js codebases · Add $1.50 (¥9.8) for ScreenBench Pro' : '完整可上线工程源码，按套独立授权 · 加 ¥9.8 赠 Pro 终身会员',
+    count: `${siteCatalog.length} ${en ? (siteCatalog.length === 1 ? 'Site' : 'Sites') : '套'}`,
+  });
   box.innerHTML = `
-    <div class="gallery-head">
-      <div>
-        <h2 class="sec-h2">${en ? 'Standalone Brand Sites' : '可买断的整站源码'}</h2>
-        <p>${en ? 'Complete deployable Next.js codebases licensed individually (separate from the Pro UI library). Add $1.50 (¥9.8) to receive ScreenBench Pro lifetime ($14.90 value).' : '完整可上线工程源码，按套独立授权（独立于 ¥99 Pro UI 库）；购买任意整站加 ¥9.8 即可顺手解锁原价 ¥99 的 Pro 终身会员。'}</p>
-      </div>
-      <span class="gallery-count">${siteCatalog.length} ${en ? (siteCatalog.length === 1 ? 'Site' : 'Sites') : '套'}</span>
-    </div>
     <div class="site-grid${siteCatalog.length === 1 ? ' is-single' : ''}">${cards}</div>`;
 }
 let siteBundlePro = true;
@@ -1361,7 +1610,7 @@ function siteDetailMarkup(site, en) {
           <span class="site-addon-check">${siteBundlePro ? '✓' : ''}</span>
           <span class="site-addon-body">
             <b>${en ? `+$${esc(addonUsd)} Gift: ScreenBench Pro` : `+¥${esc(addonCny)} 赠送 ScreenBench Pro 会员`}<em>${en ? '$14.90 value' : '原价 ¥99'}</em></b>
-            <small>${en ? 'Lifetime · 42 UI systems · 36 motions · 20 cloud projects' : '终身会员 · 42 套 UI 系统 · 36 微动效 · 20 云端项目'}</small>
+            <small>${en ? 'Lifetime · All UI systems · 50 motions · 20 cloud projects' : '终身会员 · 全部 UI 系统 · 50 微动效 · 20 云端项目'}</small>
           </span>
         </button>
         <ul>${outcomes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -1737,16 +1986,23 @@ async function copyStylePrompt(styleId, screenName = '', triggerBtn = null) {
 
 let styleVoteCounts = {};
 let myStyleVotes = {};
-function sortStylesByLikes(list) {
-  return [...list].sort((a, b) => {
-    const ca = styleVoteCounts[a.id] || { up: 0, down: 0 };
-    const cb = styleVoteCounts[b.id] || { up: 0, down: 0 };
-    const upDiff = (cb.up || 0) - (ca.up || 0);
-    if (upDiff !== 0) return upDiff;
-    const netDiff = ((cb.up || 0) - (cb.down || 0)) - ((ca.up || 0) - (ca.down || 0));
-    if (netDiff !== 0) return netDiff;
-    return (Number(b.order) || 0) - (Number(a.order) || 0);
-  });
+function sortStylesByLikes(list, recentCount = 8) {
+  if (!Array.isArray(list) || list.length <= 1) return [...(list || [])];
+  const byOrderDesc = [...list].sort((a, b) => (Number(b.order) || 0) - (Number(a.order) || 0));
+  const pinned = recentCount > 0 ? byOrderDesc.slice(0, recentCount) : [];
+  const pinnedIds = new Set(pinned.map((s) => s.id));
+  const rest = list
+    .filter((s) => !pinnedIds.has(s.id))
+    .sort((a, b) => {
+      const ca = styleVoteCounts[a.id] || { up: 0, down: 0 };
+      const cb = styleVoteCounts[b.id] || { up: 0, down: 0 };
+      const upDiff = (cb.up || 0) - (ca.up || 0);
+      if (upDiff !== 0) return upDiff;
+      const netDiff = ((cb.up || 0) - (cb.down || 0)) - ((ca.up || 0) - (ca.down || 0));
+      if (netDiff !== 0) return netDiff;
+      return (Number(b.order) || 0) - (Number(a.order) || 0);
+    });
+  return [...pinned, ...rest];
 }
 const VOTE_UP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
 const VOTE_DOWN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
@@ -1873,10 +2129,21 @@ $('#grid').addEventListener('click', (e) => {
 
 /* ---------- navigation ---------- */
 $('#mode').addEventListener('click', (e) => {
+  const treeHead = e.target.closest('.sb-tree-head');
+  if (treeHead) {
+    const tree = treeHead.closest('.sb-tree');
+    if (tree) {
+      const open = tree.classList.toggle('is-open');
+      treeHead.setAttribute('aria-expanded', String(open));
+    }
+    return;
+  }
   const b = e.target.closest('button[data-m]');
   if (!b) return;
   if (view === 'gallery') galleryScroll = $('#stage').scrollTop;
   view = b.dataset.m;
+  const nextHash = view === 'gallery' ? '' : `#${view}`;
+  if (location.hash !== nextHash) history.replaceState(null, '', `${location.pathname}${location.search}${nextHash}`);
   if (view !== 'project' && commenting) setCommenting(false);
   render();
   if (view === 'gallery') requestAnimationFrame(() => $('#stage').scrollTo({ top: galleryScroll, left: 0 }));
@@ -1892,6 +2159,10 @@ $('#sitesNavBtn')?.addEventListener('click', () => {
 $('#backBtn').addEventListener('click', backToGallery);
 $('#projStyleBtn').addEventListener('click', backToGallery);
 $('#copyStyleBtn').addEventListener('click', (e) => {
+  if (view === 'appmotionDetail' && appMotionDetailPack) {
+    copyAppMotionPrompt(appMotionDetailPack);
+    return;
+  }
   if (!detailData) return;
   copyStylePrompt(detailData.style.id, '', e.currentTarget);
 });
@@ -2259,6 +2530,7 @@ $('#applyBtn').addEventListener('click', async () => {
 function mountMotionShadow(host, m, theme = 'dark') {
   const sr = host.shadowRoot || host.attachShadow({ mode: 'open' });
   const dark = theme !== 'light';
+  host.classList.toggle('is-light', !dark);
   sr.innerHTML = `<style>
 :host{
   --ease:cubic-bezier(.16,1,.3,1);
@@ -2288,10 +2560,96 @@ ${m.css}
   }
 }
 
+async function copyAppMotionPrompt(pack, screenName = "") {
+  const en = typeof abLang !== "undefined" && abLang === "en";
+  const isPro = !!(currentProfile?.tier === "pro" || state?.localPro?.installed || proUnlocked);
+  if (pack.tier === "pro" && !isPro) {
+    openProModal(en ? pack.en : pack.name);
+    return;
+  }
+  if (window.__APPBENCH_STATIC__ && pack.tier === "pro" && !authAccessToken) {
+    toast(en ? "Please sign in with your Pro account first" : "请先登录你的 Pro 账号");
+    openAuthModal();
+    return;
+  }
+  const sc = screenName ? pack.screens.find((x) => x.name === screenName) : null;
+  const getHtml = async (x) => {
+    if (typeof x.buildDoc === "function") return x.buildDoc();
+    if (x.url) { try { return await (await fetch(x.url)).text(); } catch {} }
+    return "";
+  };
+  const prompt = sc
+    ? (en
+      ? `Replicate screen "${sc.titleEn}" from "${pack.en}" (1:1 original UI + physics motion overlay, iOS 60fps):\n\n${await getHtml(sc)}`
+      : `请按当前项目技术栈 1:1 复刻「${pack.name} · ${sc.title}」（完整保留原 UI + 物理动效增强，iOS 满帧兼容）：\n\n${await getHtml(sc)}`)
+    : (en
+      ? `Replicate the full ${pack.screens.length}-screen interactive App motion pack "${pack.en}" (1:1 original UI + physics motion):\n\n${(await Promise.all(pack.screens.map(async (x) => `=== ${x.titleEn} ===\n${await getHtml(x)}`))).join("\n\n")}`
+      : `请按当前项目技术栈 1:1 复刻「${pack.name}」整套 ${pack.screens.length} 屏物理交互动效（保留原有界面 + 叠加物理动效）：\n\n${(await Promise.all(pack.screens.map(async (x) => `=== ${x.title} ===\n${await getHtml(x)}`))).join("\n\n")}`);
+  navigator.clipboard?.writeText(prompt).then(() => toast(en ? "Motion prompt copied ✓" : "已复制交互动效提示词 ✓"));
+}
+
+function renderAppMotions() {
+  const en = typeof abLang !== "undefined" && abLang === "en";
+  const isPro = !!(currentProfile?.tier === "pro" || state?.localPro?.installed || proUnlocked);
+  const grid = $("#amGrid");
+  if (!grid) return;
+  setSectionTopBar({
+    title: en ? "App Interactive Motions" : "App 交互动效",
+    sub: en ? "Live interactive multi-screen App motion packs · Pro Exclusive" : "Pro 专属 · 进入画布即可点击拖拽交互体验",
+    count: en ? `${APP_MOTIONS.length} Packs` : `共 ${APP_MOTIONS.length} 套`,
+  });
+  const sig = `${en ? "en" : "zh"}:${isPro ? "pro" : "free"}`;
+  if (grid.dataset.rendered === sig) return;
+  grid.dataset.rendered = sig;
+  grid.innerHTML = APP_MOTIONS.map(
+    (item) => `<article class="am-card" data-amid="${esc(item.id)}">
+      <div class="am-stage" data-am-open="${esc(item.id)}">
+        <span class="am-expand-pill">▶ ${en ? `${item.screens.length} Screens` : `${item.screens.length} 屏`}</span>
+        <div class="am-dev" style="pointer-events:none">
+          <div class="am-bezel"><iframe sandbox="allow-scripts" title="${esc(en ? item.en : item.name)}"></iframe></div>
+        </div>
+      </div>
+      <div class="am-meta">
+        <div class="am-meta-main" style="cursor:pointer" data-am-open="${esc(item.id)}">
+          <div class="am-title"><span title="${esc(en ? item.en : item.name)}">${esc(en ? item.en : item.name)}</span>${item.tier === "pro" ? '<span class="gcard-pro-pill">PRO</span>' : ""}</div>
+        </div>
+        <div class="am-acts">
+          <button class="am-open-btn" type="button" data-am-open="${esc(item.id)}">${en ? "Open" : "画布"}</button>
+          <button class="am-copy-btn" type="button" data-am-copy="${esc(item.id)}">${item.tier === "pro" && !isPro ? (en ? "Unlock" : "解锁") : (en ? "Copy" : "复制")}</button>
+        </div>
+      </div>
+    </article>`,
+  ).join("");
+  APP_MOTIONS.forEach((item) => {
+    const iframe = grid.querySelector(`.am-card[data-amid="${CSS.escape(item.id)}"] iframe`);
+    const first = item.screens?.[0];
+    if (!iframe || !first) return;
+    if (first.url) iframe.src = first.url;
+    else if (typeof first.buildDoc === 'function') iframe.srcdoc = first.buildDoc();
+  });
+  grid.querySelectorAll("[data-am-open]").forEach((el) => {
+    el.onclick = (ev) => {
+      ev.stopPropagation();
+      openAppMotionCanvas(el.dataset.amOpen);
+    };
+  });
+  grid.querySelectorAll("[data-am-copy]").forEach((btn) => {
+    btn.onclick = (ev) => {
+      ev.stopPropagation();
+      const item = APP_MOTIONS.find((x) => x.id === btn.dataset.amCopy);
+      if (item) copyAppMotionPrompt(item);
+    };
+  });
+}
+
 async function renderMotions() {
   if (!motions.length) motions = await (await fetch('/api/motions')).json();
   const en = typeof abLang !== 'undefined' && abLang === 'en';
-  const cats = ['全部', ...new Set(motions.map((m) => m.category))];
+  const rawCats = [...new Set(motions.map((m) => m.category))];
+  const orderedCats = rawCats.includes('液态玻璃')
+    ? ['液态玻璃', ...rawCats.filter((c) => c !== '液态玻璃')]
+    : rawCats;
+  const cats = ['全部', ...orderedCats];
   $('#mcats').innerHTML = cats
     .map((c) => {
       const count = c === '全部' ? motions.length : motions.filter((x) => x.category === c).length;
@@ -2306,11 +2664,13 @@ async function renderMotions() {
   grid.dataset.sig = sig;
   grid.innerHTML = list
     .map(
-      (m) => `<article class="mcard" data-mid="${esc(m.id)}">
+      (m) => {
+        const isLight = m.defaultTheme === 'light';
+        return `<article class="mcard${isLight ? ' is-light' : ''}" data-mid="${esc(m.id)}">
         <div class="mcard-stage">
           <span class="mcard-num">${esc(m.num || '')}${m.orig ? `<em class="mcard-orig">${en ? 'ORIGINAL' : '原创'}</em>` : ''}${m.tier === 'pro' ? '<em class="tier-pro-dark">PRO</em>' : ''}</span>
-          <button class="mcard-th" data-act="theme" title="${en ? 'Toggle light / dark stage' : '切换卡片浅/暗色'}">☀</button>
-          <div class="mcard-host"></div>
+          <button class="mcard-th" data-act="theme" title="${en ? 'Toggle light / dark stage' : '切换卡片浅/暗色'}">${isLight ? '☾' : '☀'}</button>
+          <div class="mcard-host${isLight ? ' is-light' : ''}"></div>
         </div>
         <div class="mcard-meta">
           <b>${esc(m.en)}</b>
@@ -2322,12 +2682,13 @@ async function renderMotions() {
           <button data-act="codex">Codex</button>
           <button data-act="code">&lt;/&gt;</button>
         </div>
-      </article>`,
+      </article>`;
+      },
     )
     .join('');
   grid.querySelectorAll('.mcard').forEach((card) => {
     const m = list.find((x) => x.id === card.dataset.mid);
-    if (m) mountMotionShadow(card.querySelector('.mcard-host'), m, 'dark');
+    if (m) mountMotionShadow(card.querySelector('.mcard-host'), m, m.defaultTheme === 'light' ? 'light' : 'dark');
   });
 }
 $('#mcats').addEventListener('click', (e) => {
@@ -2347,6 +2708,7 @@ $('#mgrid').addEventListener('click', async (e) => {
     const light = card.classList.toggle('is-light');
     btn.textContent = light ? '☾' : '☀';
     const host = card.querySelector('.mcard-host');
+    host.classList.toggle('is-light', light);
     const sr = host.shadowRoot;
     if (sr) {
       const style = sr.querySelector('style');
@@ -2605,7 +2967,7 @@ async function copySelectedScreens() {
 
 function makeFrame(s) {
   const el = document.createElement('article');
-  el.className = 'phone';
+  el.className = 'phone' + (/unfolded/i.test(String(s.name || '')) ? ' is-unfolded' : /flex/i.test(String(s.name || '')) ? ' is-flex' : '');
   el.dataset.name = s.name;
   el.innerHTML = `<div class="device"><div class="bezel"><iframe sandbox="allow-scripts" title="${esc(s.title)}" loading="lazy"></iframe></div><div class="pin-layer"></div></div>
     <div class="cap"><button class="cap-sel" type="button" aria-label="选择此屏" title="勾选多选此屏">✓</button><span class="num" title="点击聚焦此屏"></span><span class="ttl" title="点击聚焦此屏"></span><button class="pins" type="button"></button><button class="cap-live" type="button">交互</button><button class="cap-copy" type="button">复制此屏给 AI</button><button class="cap-btn" type="button">整屏批注</button></div>`;
@@ -2630,6 +2992,10 @@ function makeFrame(s) {
     openComposer({ screen: el.dataset.name, selector: null, target: '整屏', snippet: '', chain: [], rect: null, box: null });
   });
   el.querySelector('.cap-copy').addEventListener('click', (e) => {
+    if (view === 'appmotionDetail' && appMotionDetailPack) {
+      copyAppMotionPrompt(appMotionDetailPack, el.dataset.name);
+      return;
+    }
     const sid = el.dataset.styleId;
     if (sid) copyStylePrompt(sid, el.dataset.name, e.currentTarget);
   });
@@ -2672,7 +3038,13 @@ function renderRail(list, { isProject, styleId, isShowcase, cloudKey = '' }) {
     const open = canAnn ? (state.feedback || []).filter((x) => !x.resolved && x.screen === s.name).length : 0;
     f.el.querySelector('.pins').textContent = open ? (en ? `${open} notes` : `${open} 条批注`) : '';
     const bezel = f.el.querySelector('.bezel');
-    if (typeof s.renderedHtml === 'string' && s.renderedHtml) {
+    if (s.directUrl) {
+      if (f.src !== s.directUrl) {
+        f.src = s.directUrl;
+        bezel.innerHTML = `<iframe sandbox="allow-scripts" src="${esc(s.directUrl)}" title="${esc(s.title)}"></iframe>`;
+        f.iframe = bezel.querySelector('iframe');
+      }
+    } else if (typeof s.renderedHtml === 'string' && s.renderedHtml) {
       const docSig = `srcdoc:${projKey}:${s.name}:${s.renderedHtml.length}`;
       if (f.src !== docSig) {
         f.src = docSig;
@@ -2875,6 +3247,15 @@ function camForBox(box, maxZ = 1) {
 }
 function fitAll(animate = true) {
   if (!railEl.children.length || railEl.hidden) return;
+  if (document.body.classList.contains('is-web-detail')) {
+    const p = viewportPad();
+    const vw = Math.max(320, stageEl.clientWidth - p.l - p.r);
+    const w = railEl.offsetWidth || 1296;
+    const z = clampZ(Math.min(0.86, vw / w));
+    setCam({ x: p.l + (vw - w * z) / 2, y: p.t + 16, z }, animate);
+    camFitted = true;
+    return;
+  }
   setCam(camForBox({ x: 0, y: 0, w: railEl.offsetWidth, h: railEl.offsetHeight }, 1), animate);
   camFitted = true;
 }
@@ -2931,6 +3312,7 @@ function updateCurrentScreen() {
 }
 
 function gridCols(n) {
+  if (document.body.classList.contains('is-web-detail')) return 1;
   if (document.body.classList.contains('is-desk-detail')) return Math.min(2, Math.max(1, n));
   if (n <= 5) return n;
   if (n <= 12) return Math.min(6, Math.ceil(n / 2));
@@ -3028,7 +3410,7 @@ window.addEventListener('resize', () => {
 });
 
 /* live (interactive) phone: double-click a phone to click / scroll inside it, Esc or click outside to leave */
-function setLive(el) {
+function setLive(el, silent = false) {
   if (!el || !el.querySelector('.bezel iframe')) return;
   if (commenting) setCommenting(false);
   railEl.querySelectorAll('.phone.is-live').forEach((p) => p !== el && p.classList.remove('is-live'));
@@ -3036,7 +3418,7 @@ function setLive(el) {
   const en = typeof abLang !== 'undefined' && abLang === 'en';
   const btn = el.querySelector('.cap-live');
   if (btn) btn.textContent = en ? 'Exit' : '退出交互';
-  toast(en ? 'Interactive mode · click & scroll inside the phone · Esc to exit' : '交互模式：可直接点击、滚动手机内页面 · Esc 退出');
+  if (!silent) toast(en ? 'Interactive mode · click & scroll inside the page · Esc to exit' : '交互模式：可直接点击、滚动页面 · Esc 退出');
 }
 function exitLive() {
   const en = typeof abLang !== 'undefined' && abLang === 'en';
@@ -3272,8 +3654,10 @@ const hasLive = () => Boolean(railEl.querySelector('.phone.is-live'));
       stopCamAnim();
       if (d.zoom) {
         const ir = entry[1].iframe.getBoundingClientRect();
-        const s = ir.width / 390;
-        zoomAt(ir.left + (Number(d.x) || 195) * s, ir.top + (Number(d.y) || 422) * s, cam.z * wheelZoomFactor(Number(d.dy) || 0));
+        const iw = entry[1].iframe.clientWidth || 390;
+        const ih = entry[1].iframe.clientHeight || 844;
+        const s = ir.width / iw;
+        zoomAt(ir.left + (Number(d.x) || iw / 2) * s, ir.top + (Number(d.y) || ih / 2) * s, cam.z * wheelZoomFactor(Number(d.dy) || 0));
       } else {
         wheelPan(Number(d.dx) || 0, Number(d.dy) || 0, false);
       }
@@ -5395,14 +5779,27 @@ async function fetchProEntitlement({ withDownload = false } = {}) {
 }
 
 function refreshProCopyBadges() {
+  const en = typeof abLang !== 'undefined' && abLang === 'en';
+  const isPro = !!(currentProfile?.tier === 'pro' || state?.localPro?.installed || proUnlocked);
   document.querySelectorAll('.gcard-copy[data-copy-style]').forEach((b) => {
     const st = state?.styles?.find((x) => x.id === b.dataset.copyStyle);
     if (!st) return;
-    const en = typeof abLang !== 'undefined' && abLang === 'en';
-    b.textContent = st.tier === 'pro' && !proUnlocked
+    b.textContent = st.tier === 'pro' && !isPro
       ? '🔒 Pro'
       : (en ? 'Copy' : '复制');
   });
+  document.querySelectorAll('.am-copy-btn[data-am-copy]').forEach((b) => {
+    const item = APP_MOTIONS.find((x) => x.id === b.dataset.amCopy);
+    if (!item) return;
+    b.textContent = item.tier === 'pro' && !isPro
+      ? (en ? 'Unlock Pro' : '解锁 Pro 复制')
+      : (en ? 'Copy All' : '复制整套');
+  });
+  if (view === 'appmotionDetail' && appMotionDetailPack && $('#copyStyleBtn')) {
+    $('#copyStyleBtn').textContent = appMotionDetailPack.tier === 'pro' && !isPro
+      ? (en ? 'Unlock Pro to Copy' : '解锁 Pro 复制')
+      : (en ? 'Copy Motion Pack' : '复制整套动效');
+  }
 }
 
 function setMenuLbl(sel, txt) {
@@ -5446,7 +5843,7 @@ function renderAuthUi() {
   const isOwner = Boolean(proEntitlement?.isAdmin);
   btn.className = 'auth-btn is-user';
   btn.title = `${name} (${currentUser.email || ''})`;
-  btn.innerHTML = `${avatar ? `<img class="auth-avatar" src="${esc(avatar)}" referrerpolicy="no-referrer" alt="">` : `<span class="auth-avatar">${esc(name.slice(0, 1).toUpperCase())}</span>`}${isPro ? '<span class="auth-tier-pill is-pro">PRO</span>' : ''}<svg class="auth-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>`;
+  btn.innerHTML = `${avatar ? `<img class="auth-avatar" src="${esc(avatar)}" referrerpolicy="no-referrer" alt="">` : `<span class="auth-avatar">${esc(name.slice(0, 1).toUpperCase())}</span>`}<span class="auth-user-name">${esc(name)}</span>${isPro ? '<span class="auth-tier-pill is-pro">PRO</span>' : ''}<svg class="auth-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>`;
   if ($('#authMenuName')) $('#authMenuName').textContent = name;
   if ($('#authMenuEmail')) $('#authMenuEmail').textContent = currentUser.email || '';
   if ($('#authMenuTier')) {
@@ -5773,10 +6170,12 @@ $('#authLogoutBtn')?.addEventListener('click', async () => {
 });
 
 /* ---------- Global EN / ZH i18n for Workbench ---------- */
-let abLang = localStorage.getItem('ab-lang') || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+const _urlLang = new URLSearchParams(location.search).get('lang');
+let abLang = (_urlLang === 'en' || _urlLang === 'zh') ? _urlLang : (localStorage.getItem('ab-lang') || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en'));
 const CAT_EN = { '全部': 'All', '材质': 'Tactile', '极简': 'Minimal', '潮流': 'Trendy', '商业': 'Commercial', '科技': 'Tech', '生活': 'Lifestyle', '艺术': 'Art', '风格': 'Style' };
 const MCAT_EN = {
   '全部': 'All',
+  '液态玻璃': 'Liquid Optics',
   'AI 原生': 'AI Native',
   '移动手势': 'Gestures',
   '原创': 'Originals',
@@ -5823,6 +6222,9 @@ const STYLE_SCENE_EN = {
   'saas-relaydesk': 'Editorial Newsletter SaaS · Warm Linen & Pine Teal 4-Screen',
   'saas-studioform': 'Creative Ops SaaS · Warm Porcelain & Sunlit Amber 4-Screen',
   'saas-backline': 'Kitchen Inventory SaaS · Warm Stone & Cobalt Ops 4-Screen',
+  'setlist': 'Minimalist Strength Training · Dieter Rams & Liquid Glass 6-Screen',
+  'yiqiban': 'Family Co-Op · Warm Pearl & Apricot Glow 6-Screen',
+  'morrow': 'Gentle Planner · Lavender Rose Mist & Quiet Focus 6-Screen',
 };
 
 function humanizeScreenSlug(slugStr) {
@@ -5851,8 +6253,8 @@ function applyWorkbenchLang(nextLang) {
   if (lb) lb.textContent = en ? '中文' : 'EN';
 
   const modeLabels = en
-    ? { gallery: 'Mobile Apps', watch: 'Watch / Micro', fold: 'iPhone Duo', dashboard: 'Dashboards', web: 'Websites', game: 'Game UI', datascreen: 'Data Screens', motion: 'Motions', project: 'Projects', system: 'System', agent: 'Agent' }
-    : { gallery: '移动端 App', watch: '手表超小屏', fold: '折叠屏 Duo', dashboard: 'SaaS 看板', web: '网站设计', game: '游戏 UI', datascreen: '数据大屏', motion: '微动效', project: '我的项目', system: '规范', agent: 'AI 接入' };
+    ? { gallery: 'Mobile Apps', watch: 'Watch / Micro', fold: 'iPhone Duo', dashboard: 'Dashboards', web: 'Websites', game: 'Game UI', datascreen: 'Data Screens', motion: 'Micro Motions', appmotion: 'App Motions', project: 'Projects', system: 'System', agent: 'Agent' }
+    : { gallery: '移动端 App', watch: '手表超小屏', fold: '折叠屏 Duo', dashboard: 'SaaS 后台', web: '网站设计', game: '游戏 UI', datascreen: '数据大屏', motion: '微动效', appmotion: 'App 动效', project: '我的项目', system: '规范', agent: 'AI 接入' };
   document.querySelectorAll('#mode button').forEach((b) => {
     const lbl = b.querySelector('.nav-lbl');
     if (modeLabels[b.dataset.m]) {
@@ -5861,6 +6263,8 @@ function applyWorkbenchLang(nextLang) {
     }
   });
   if ($('#sbNavSec1')) $('#sbNavSec1').textContent = en ? 'Design Systems' : '设计系统';
+  if ($('#sbTreeMobile')) $('#sbTreeMobile').textContent = en ? 'Mobile & Wearables' : '移动与穿戴';
+  if ($('#sbTreeDesktop')) $('#sbTreeDesktop').textContent = en ? 'Desktop & Screens' : '桌面与大屏';
   if ($('#sbNavSecWork')) $('#sbNavSecWork').textContent = en ? 'Workflow' : '工作流';
   if ($('#sbNavSec2')) $('#sbNavSec2').textContent = en ? 'Store & Notes' : '成品与笔记';
   const sitesBtnLbl = $('#sitesNavBtn .nav-lbl');
@@ -5960,13 +6364,13 @@ function applyWorkbenchLang(nextLang) {
     $('#proPerks').innerHTML = en
       ? [
           '<li>✓ All 42 multi-screen UI systems (18 Pro)</li>',
-          '<li>✓ All 36 native micro-motions</li>',
+          '<li>✓ All 50 native & WebGL2 Liquid Optics motions</li>',
           '<li>✓ Expand to 20 cloud projects (Free: 1)</li>',
           '<li>✓ Offline CLI & MCP activation (2 devices)</li>',
         ].join('')
       : [
           '<li>✓ 全部 42 套多屏设计系统（含 18 套商业 Pro）</li>',
-          '<li>✓ 全部 36 个原生微交互动效</li>',
+          '<li>✓ 全部 50 个原生与 WebGL2 液态玻璃微动效</li>',
           '<li>✓ 扩容至 20 个官网云端项目空间（免费版 1 个）</li>',
           '<li>✓ 支持 2 台个人设备 CLI / MCP 离线激活</li>',
         ].join('');
@@ -5993,10 +6397,12 @@ function applyWorkbenchLang(nextLang) {
   if (state) renderAgentHub();
   if ($('#mcpOpenHubBtn')) $('#mcpOpenHubBtn').textContent = en ? 'More Agent setups →' : '更多 Agent 配置 →';
 
-  const gH1 = $('#gallery .gallery-head h1');
+  const gH1 = $('#galleryTopTitle, #gallery .gallery-head h1');
   if (gH1) gH1.textContent = en ? 'UI Design Systems' : 'UI 设计系统';
-  const mH1 = $('#motionSec .gallery-head .sec-h2, #motionSec .gallery-head h1');
+  const mH1 = $('#motionTopTitle, #motionSec .gallery-head .sec-h2, #motionSec .gallery-head h1');
   if (mH1) mH1.textContent = en ? 'Micro-Motions' : '微交互动效';
+  if (view === 'agent') setSectionTopBar({ title: en ? 'Connect AI Agent' : '接入 AI Agent', showDir: true });
+  else if (view === 'project' && $('#projBar')?.hidden) setSectionTopBar({ title: en ? 'My Projects' : '我的项目' });
 
   if ($('#backBtn')) $('#backBtn').textContent = en ? '← Back' : '← 返回';
   if ($('#copyStyleBtn')) $('#copyStyleBtn').textContent = en ? 'Copy Code' : '复制源码';
@@ -6022,8 +6428,7 @@ function applyWorkbenchLang(nextLang) {
   if ($('#proPriceNow')) $('#proPriceNow').textContent = en ? '$14.9' : '¥99';
   if ($('#proPriceOrig')) $('#proPriceOrig').textContent = en ? '$29' : '¥199';
   if ($('#proPriceDesc')) $('#proPriceDesc').textContent = en ? 'One-time · Lifetime updates' : '一次买断 · 终身更新';
-  if ($('#proBuyCn')) $('#proBuyCn').textContent = en ? 'WeChat Pay · ¥99' : '微信支付 · ¥99';
-  if ($('#proBuyGlobal')) $('#proBuyGlobal').textContent = 'PayPal · $14.9';
+  syncGlobalPayButtonLabel('14.9', '99');
   if ($('#wxQrTitle')) $('#wxQrTitle').textContent = en ? 'WeChat Pay ¥99.00' : '微信扫码 ¥99.00';
   if ($('#wxQrDesc')) $('#wxQrDesc').textContent = en ? 'Unlocks automatically after payment' : '付款后自动开通';
   if ($('#proKeyDivider')) $('#proKeyDivider').textContent = en ? 'Redeem License' : '兑换授权码';
@@ -6051,72 +6456,89 @@ async function handlePayPalReturn() {
   if (qs.get('paid') !== '1') return;
 
   const en = typeof abLang !== 'undefined' && abLang === 'en';
-  let orderId = qs.get('token') || '';
+  let orderId = qs.get('order') || qs.get('token') || '';
+  let provider = qs.get('provider') || '';
   let pollToken = '';
   try {
     if (!orderId) orderId = sessionStorage.getItem('ab-pending-order') || '';
+    if (!provider) provider = sessionStorage.getItem('ab-pending-provider') || '';
     pollToken = sessionStorage.getItem('ab-pending-pt') || '';
   } catch {}
 
-  // Strip PayPal's query params so a refresh does not re-trigger the flow.
+  // Strip return query params so a refresh does not re-trigger the flow.
   history.replaceState({}, '', location.pathname);
 
   if (!orderId) {
-    toast(en ? 'Payment returned but no order was found. Contact support with your PayPal receipt.' : '已从 PayPal 返回，但未找到订单号。请携带 PayPal 收据联系客服。');
+    toast(en ? 'Payment returned but no order was found. Contact support with your receipt.' : '已从收银台返回，但未找到订单号。请携带支付凭证联系客服。');
     return;
   }
 
   toast(en ? 'Confirming your payment…' : '正在确认支付…');
-  try {
-    const r = await fetch('/api/checkout/capture', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        ...(authAccessToken ? { authorization: `Bearer ${authAccessToken}` } : {}),
-      },
-      body: JSON.stringify({ orderId, pollToken }),
-    });
-    const data = await r.json().catch(() => ({}));
+  const maxAttempts = provider === 'waffo' ? 10 : 1;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 1800));
+    try {
+      const r = await fetch('/api/checkout/capture', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          ...(authAccessToken ? { authorization: `Bearer ${authAccessToken}` } : {}),
+        },
+        body: JSON.stringify({ orderId, pollToken }),
+      });
+      const data = await r.json().catch(() => ({}));
 
-    if (r.ok && data.ok) {
-      if (data.product === 'brand-site' && data.siteId) {
-        ownedSiteIds.add(data.siteId);
-        if (data.upgraded) {
+      if (r.ok && data.ok && data.pending) {
+        if (attempt === maxAttempts - 1) {
+          toast(en ? 'Payment received — unlocking shortly, please refresh in a moment.' : '支付已提交，权益将在几秒内自动到账，请稍后刷新。');
+          return;
+        }
+        continue;
+      }
+
+      if (r.ok && data.ok) {
+        if (data.product === 'brand-site' && data.siteId) {
+          ownedSiteIds.add(data.siteId);
+          if (data.upgraded) {
+            proUnlocked = true;
+            if (currentProfile) currentProfile.tier = 'pro';
+            await fetchProEntitlement();
+            renderAuthUi();
+          }
+          openSiteView(data.siteId);
+          toast(
+            data.upgraded
+              ? (en ? 'Payment succeeded! Pro unlocked & starting source download…' : '支付成功！Pro 会员已开通，正在拉起独立站源码下载…')
+              : (en ? 'Payment succeeded! Starting source archive download…' : '支付成功！正在为你拉起独立站源码下载…'),
+          );
+          downloadSiteArchive(data.siteId);
+        } else if (data.tier === 'pro') {
           proUnlocked = true;
           if (currentProfile) currentProfile.tier = 'pro';
           await fetchProEntitlement();
           renderAuthUi();
+          toast(en ? 'ScreenBench Pro unlocked ✓ Thank you!' : 'ScreenBench Pro 已解锁 ✓ 感谢支持！');
+        } else if (data.licenseKey) {
+          toast(en ? 'Payment received ✓ Pro unlocked!' : '支付成功 ✓ Pro 权益已绑定账号');
+        } else {
+          toast(en ? 'Payment received. Sign in to bind Pro to your account.' : '支付成功。请登录后绑定 Pro 权益到你的账号。');
+          openProModal();
         }
-        openSiteView(data.siteId);
-        toast(
-          data.upgraded
-            ? (en ? 'Payment succeeded! Pro unlocked & starting source download…' : '支付成功！Pro 会员已开通，正在拉起独立站源码下载…')
-            : (en ? 'Payment succeeded! Starting source archive download…' : '支付成功！正在为你拉起独立站源码下载…'),
-        );
-        downloadSiteArchive(data.siteId);
-      } else if (data.tier === 'pro') {
-        proUnlocked = true;
-        if (currentProfile) currentProfile.tier = 'pro';
-        await fetchProEntitlement();
-        renderAuthUi();
-        toast(en ? 'ScreenBench Pro unlocked ✓ Thank you!' : 'ScreenBench Pro 已解锁 ✓ 感谢支持！');
-      } else if (data.licenseKey) {
-        toast(en ? 'Payment received ✓ Pro unlocked!' : '支付成功 ✓ Pro 权益已绑定账号');
-      } else {
-        toast(en ? 'Payment received. Sign in to bind Pro to your account.' : '支付成功。请登录后绑定 Pro 权益到你的账号。');
-        openProModal();
+        try {
+          sessionStorage.removeItem('ab-pending-order');
+          sessionStorage.removeItem('ab-pending-pt');
+          sessionStorage.removeItem('ab-pending-provider');
+        } catch {}
+        return;
       }
-      try {
-        sessionStorage.removeItem('ab-pending-order');
-        sessionStorage.removeItem('ab-pending-pt');
-      } catch {}
-      return;
-    }
 
-    // Capture failed — often because the webhook already fulfilled it.
-    toast(data.error || (en ? 'Payment confirmation failed. Your webhook will still upgrade you.' : '支付确认失败，但 webhook 仍会自动为你开通。'));
-  } catch {
-    toast(en ? 'Network error while confirming payment.' : '确认支付时网络异常，请稍后刷新。');
+      toast(data.error || (en ? 'Payment confirmation failed. Your webhook will still upgrade you.' : '支付确认失败，但 webhook 仍会自动为你开通。'));
+      return;
+    } catch {
+      if (attempt === maxAttempts - 1) {
+        toast(en ? 'Network error while confirming payment.' : '确认支付时网络异常，请稍后刷新。');
+      }
+    }
   }
 }
 
@@ -6166,9 +6588,19 @@ load().then(() => {
     view = 'project';
     render();
     if (projSlug && IS_PUBLIC_DEMO && currentUser) fetchCloudProjects(projSlug);
+  } else if (location.hash.startsWith('#appmotion=')) {
+    const packId = decodeURIComponent(location.hash.slice(11));
+    const found = APP_MOTIONS.find((p) => p.id === packId);
+    if (found) { appMotionDetailPack = found; view = 'appmotionDetail'; } else { view = 'appmotion'; }
+    render();
+  } else if (['#watch', '#fold', '#dashboard', '#web', '#game', '#datascreen', '#motion', '#appmotion', '#system'].includes(location.hash)) {
+    view = location.hash.slice(1);
+    render();
   } else if (location.hash === '#agent' || qs.get('view') === 'agent') {
     view = 'agent';
     render();
+  } else if (location.hash === '#custom-ui') {
+    openCustomUiModal();
   } else if (location.hash === '#sites' || location.hash.startsWith('#site=')) {
     siteFocus = location.hash.startsWith('#site=') ? decodeURIComponent(location.hash.slice(6)) : '';
     view = siteFocus ? 'siteDetail' : 'sites';
@@ -6192,9 +6624,23 @@ window.addEventListener('hashchange', () => {
     view = 'project';
     render();
     if (slug && IS_PUBLIC_DEMO && currentUser) fetchCloudProjects(slug);
+  } else if (location.hash.startsWith('#appmotion=')) {
+    const packId = decodeURIComponent(location.hash.slice(11));
+    const found = APP_MOTIONS.find((p) => p.id === packId);
+    if (found) { appMotionDetailPack = found; view = 'appmotionDetail'; } else { view = 'appmotion'; }
+    render();
+  } else if (['#watch', '#fold', '#dashboard', '#web', '#game', '#datascreen', '#motion', '#appmotion', '#system'].includes(location.hash)) {
+    view = location.hash.slice(1);
+    render();
+    $('#stage')?.scrollTo({ top: 0, left: 0 });
+  } else if (!location.hash) {
+    view = 'gallery';
+    render();
   } else if (location.hash === '#agent') {
     view = 'agent';
     render();
+  } else if (location.hash === '#custom-ui') {
+    openCustomUiModal();
   } else if (location.hash === '#sites' || location.hash.startsWith('#site=')) {
     siteFocus = location.hash.startsWith('#site=') ? decodeURIComponent(location.hash.slice(6)) : '';
     view = siteFocus ? 'siteDetail' : 'sites';
@@ -6263,3 +6709,68 @@ checkCliUpdateInWorkbench();
 
 initAuth().then(handlePayPalReturn);
 
+/* ---------- 1v1 Custom UI Demand Modal (#customUiModal) ---------- */
+let lastCustomUiBrief = '';
+function buildCustomUiBrief() {
+  const plat = $('#cuiPlatChips .cui-chip.is-on')?.dataset.val || '移动端 App';
+  const size = $('#cuiSizeChips .cui-chip.is-on')?.dataset.val || '3-4 屏核心页';
+  const ref = ($('#cuiRef')?.value || '').trim();
+  const desc = ($('#cuiDesc')?.value || '').trim();
+  const lines = [
+    '【ScreenBench 1v1 定制 UI 需求】',
+    `· 产品形态：${plat}`,
+    `· 预计规模：${size}`,
+    ref ? `· 参考风格：${ref}` : '',
+    `· 详细需求：${desc || '（待微信沟通补充）'}`,
+    currentUser?.email ? `· 账号邮箱：${currentUser.email}` : '',
+  ].filter(Boolean);
+  return lines.join('\n');
+}
+
+function openCustomUiModal() {
+  const m = $('#customUiModal');
+  if (!m) return;
+  if ($('#cuiFormPane')) $('#cuiFormPane').hidden = false;
+  if ($('#cuiQrPane')) $('#cuiQrPane').hidden = true;
+  m.hidden = false;
+}
+
+function showCustomUiQr(withBrief = true) {
+  lastCustomUiBrief = buildCustomUiBrief();
+  const prev = $('#cuiBriefPreview');
+  const badge = $('#cuiQrBadge');
+  const copyBtn = $('#cuiCopyAgainBtn');
+  if (withBrief) {
+    if (prev) { prev.textContent = lastCustomUiBrief; prev.hidden = false; }
+    if (badge) badge.textContent = '✓ 需求单已复制到剪贴板';
+    if (copyBtn) copyBtn.hidden = false;
+    navigator.clipboard?.writeText(lastCustomUiBrief).then(() => toast('✓ 需求单已复制，扫码加微信直接粘贴发送')).catch(() => {});
+  } else {
+    if (prev) prev.hidden = true;
+    if (badge) badge.textContent = '微信扫码 · 1v1 定制沟通';
+    if (copyBtn) copyBtn.hidden = true;
+  }
+  if ($('#cuiFormPane')) $('#cuiFormPane').hidden = true;
+  if ($('#cuiQrPane')) $('#cuiQrPane').hidden = false;
+}
+
+$('#customUiNavBtn')?.addEventListener('click', openCustomUiModal);
+$('#cuiClose')?.addEventListener('click', () => { if ($('#customUiModal')) $('#customUiModal').hidden = true; });
+$('#customUiModal')?.addEventListener('click', (e) => { if (e.target.id === 'customUiModal') $('#customUiModal').hidden = true; });
+['#cuiPlatChips', '#cuiSizeChips'].forEach((sel) => {
+  $(sel)?.addEventListener('click', (e) => {
+    const b = e.target.closest('.cui-chip');
+    if (!b) return;
+    document.querySelectorAll(`${sel} .cui-chip`).forEach((x) => x.classList.toggle('is-on', x === b));
+  });
+});
+$('#cuiSubmitBtn')?.addEventListener('click', () => showCustomUiQr(true));
+$('#cuiDirectQrBtn')?.addEventListener('click', () => showCustomUiQr(false));
+$('#cuiBackFormBtn')?.addEventListener('click', () => {
+  if ($('#cuiQrPane')) $('#cuiQrPane').hidden = true;
+  if ($('#cuiFormPane')) $('#cuiFormPane').hidden = false;
+});
+$('#cuiCopyAgainBtn')?.addEventListener('click', () => {
+  if (!lastCustomUiBrief) lastCustomUiBrief = buildCustomUiBrief();
+  navigator.clipboard?.writeText(lastCustomUiBrief).then(() => toast('✓ 需求单已再次复制'));
+});

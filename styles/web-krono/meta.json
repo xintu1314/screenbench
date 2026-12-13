@@ -1,0 +1,14 @@
+{
+  "id": "web-krono",
+  "name": "声学黑胶 · KRONO",
+  "en": "KRONO Acoustic Monolith",
+  "category": "动效官网",
+  "platform": "web",
+  "tier": "free",
+  "order": 58,
+  "cover": "01-fullpage",
+  "tagline": "融合三明治景深排版、液态波浪昼夜反相、240Hz 弹簧声学分层拆解与速度感应动态模糊画廊的一镜到底高定落地页",
+  "scene": "Product Launch · 声学黑胶高定动效官网",
+  "swatches": ["#0E0E10", "#DFB958", "#F4F1EA", "#141515"],
+  "tags": ["网站设计", "动效落地页", "液态反相", "动态模糊", "瑞士网格", "免费"]
+}

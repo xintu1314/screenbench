@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="66" height="67" viewBox="0 0 66 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#232;&#180;&#180;&#231;&#186;&#184; / Sparkle" filter="url(#filter0_d_0_120)">
+<path id="Vector" d="M33 3L39 17L54 10L50 26L63 32L49 39L55 54L39 49L33 62L26 49L11 55L16 39L3 32L17 25L11 10L27 16L33 3Z" fill="#F0DFA6"/>
+<path id="Vector_2" d="M33 15C35 25 39 29 50 32C39 34 35 39 33 49C30 39 26 34 16 32C26 29 30 25 33 15Z" fill="#4C5144"/>
+<path id="Vector_3" d="M45 15C46.1046 15 47 14.1046 47 13C47 11.8954 46.1046 11 45 11C43.8954 11 43 11.8954 43 13C43 14.1046 43.8954 15 45 15Z" fill="#E6A66E"/>
+</g>
+<defs>
+<filter id="filter0_d_0_120" x="-2" y="-1" width="70" height="70" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.27 0 0 0 0 0.24 0 0 0 0 0.28 0 0 0 0.12 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_120"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_120" result="shape"/>
+</filter>
+</defs>
+</svg>

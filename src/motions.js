@@ -1,5 +1,5 @@
 // ScreenBench Open-Source Motion Library (8 Free Native Physics Micro-Motions)
-// Additional 28 commercial Pro micro-motions unlock automatically via `screenbench activate` or at https://screenbench.dev/studio/
+// Additional 42 commercial Pro micro-motions unlock automatically via `screenbench activate` or at https://screenbench.dev/studio/
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -115,12 +115,23 @@ function loadAllMotions() {
 
 export const MOTIONS = loadAllMotions();
 
-export function renderMotion(id, theme = 'dark') {
+export function motionStandaloneCode(m, headerComment) {
+  const hdr = headerComment || `${m.name} (${m.en})`;
+  const css = m.css.replace(/:host\(:not\(\.is-light\)\)\s*/g, '.is-dark ');
+  const isOptics = m.category === '液态玻璃';
+  const scriptBody = isOptics
+    ? `(() => {\nconst root = document.currentScript?.previousElementSibling || document;\n${m.js}\n})();`
+    : `(() => {\nconst root = document;\n${m.js}\n})();`;
+  return `<!-- ${hdr} -->\n<style>\n${css}\n</style>\n${m.html}${m.js ? `\n<script>\n${scriptBody}\n</script>` : ''}`;
+}
+
+export function renderMotion(id, theme) {
   const m = MOTIONS.find((x) => x.id === id);
   if (!m) return null;
-  const dark = theme !== 'light';
+  const effectiveTheme = theme || m.defaultTheme || 'dark';
+  const dark = effectiveTheme !== 'light';
   return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN" class="${dark ? 'is-dark' : 'is-light'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{
   --ease:cubic-bezier(.16,1,.3,1);
@@ -134,27 +145,31 @@ export function renderMotion(id, theme = 'dark') {
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--fg);font-family:'Inter','Alibaba PuHuiTi 3.0',-apple-system,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;display:grid;place-items:center;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-${m.css}
+${m.css.replaceAll(':host(:not(.is-light))', 'html.is-dark')}
 </style></head>
 <body>${m.html}<script>const root=document;${m.js}</script></body></html>`;
 }
 
 export function motionPrompt(m, agent = 'Claude') {
-  return `请将下面的极简物理微交互组件「${m.name} (${m.en})」按我当前项目的技术栈（React / Vue / CSS / Tailwind / Motion）1:1 无缝复刻，严格保留弹簧曲线（--spring: cubic-bezier(.34,1.56,.64,1)）、状态节奏与可交互细节：
+  const isOptics = m.category === '液态玻璃';
+  const head = isOptics
+    ? `请将下面的「WebGL2 液态玻璃动效」组件「${m.name} (${m.en})」按我当前项目的技术栈（React / Vue / CSS / Tailwind / SwiftUI / Motion）1:1 无缝复刻，严格保留真实二阶欠阻尼弹簧物理（X/Y 异频弹簧产生液态晃动）、原生 WebGL2 SDF 曲率折射着色器（Snell 折射 + smin 液滴融合 + 菲涅尔反光边）与纯净素白/素灰极简舞台：`
+    : `请将下面的极简物理微交互组件「${m.name} (${m.en})」按我当前项目的技术栈（React / Vue / CSS / Tailwind / Motion）1:1 无缝复刻，严格保留弹簧曲线（--spring: cubic-bezier(.34,1.56,.64,1)）、状态节奏与可交互细节：`;
+  return `${head}
 
 组件说明：${m.desc}
 
 --- 基础变量（请保留） ---
-:root { --ease: cubic-bezier(.16,1,.3,1); --spring: cubic-bezier(.34,1.56,.64,1); --bg: #0d0d0f; --fg: #f4f4f5; --surface: #1b1b1f; --muted: #71717a; --border: rgba(255,255,255,.10); }
+:root { --ease: cubic-bezier(.16,1,.3,1); --spring: cubic-bezier(.34,1.56,.64,1); --bg: ${m.defaultTheme === 'light' ? '#f5f5f7' : '#0d0d0f'}; --fg: ${m.defaultTheme === 'light' ? '#1d1d1f' : '#f4f4f5'}; --surface: ${m.defaultTheme === 'light' ? '#e8e8ed' : '#1b1b1f'}; --muted: #71717a; --border: ${m.defaultTheme === 'light' ? 'rgba(255,255,255,.78)' : 'rgba(255,255,255,.10)'}; }
 
 --- 参考 HTML ---
 ${m.html}
 
 --- 参考 CSS ---
-${m.css}
+${m.css.replace(/:host\(:not\(\.is-light\)\)\s*/g, '.is-dark ')}
 
---- 参考交互逻辑（root 为组件容器/document） ---
+--- 参考交互逻辑（root 为组件容器 .lg-wrap 或 document） ---
 ${m.js || '// 纯 CSS 物理关键帧驱动，零 JS 开销'}
 
-（由 AppBench Motion 为 ${agent} 生成）`;
+（由 ScreenBench Motion 为 ${agent} 生成）`;
 }

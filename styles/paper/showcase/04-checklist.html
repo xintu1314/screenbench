@@ -1,54 +1,273 @@
-<!-- title: 模切贴纸库 -->
-<header class="appbar" style="background:transparent;justify-content:space-between;padding:6px var(--pad) 2px">
-  <h1 class="t-title" style="font-size:25px;font-weight:750;letter-spacing:-.02em">贴纸与分拣</h1>
-  <span class="cnt-pill">8 枚常用</span>
-</header>
+<!-- title: 贴纸工坊 -->
+<style>
+  .fp-ws-page {
+    flex: 1;
+    min-height: 0;
+    padding: 4px 20px 84px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .fp-ws-page::-webkit-scrollbar { display: none; }
+  .fp-ws-stage {
+    position: relative;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 8px;
+    flex: none;
+  }
+  .fp-ws-prev-pill {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    height: 24px;
+    padding: 0 11px;
+    border-radius: 99px;
+    background: #F1EFF1;
+    border: 0.5px solid #DDDADF;
+    color: #4F5561;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+  }
+  .fp-ws-pocket {
+    position: relative;
+    width: 248px;
+    height: 132px;
+  }
+  .fp-ws-back {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 34px;
+    bottom: 0;
+    border-radius: 19px;
+    background: linear-gradient(180deg, rgba(207,221,242,0.72) 0%, rgba(255,254,252,0.52) 100%);
+    z-index: 1;
+  }
+  .fp-ws-card {
+    position: absolute;
+    z-index: 2;
+    border-radius: 11px;
+    box-shadow: 0 4px 12px rgba(42,38,48,0.1);
+  }
+  .fp-ws-front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 58px;
+    bottom: 0;
+    border-radius: 21px;
+    background: linear-gradient(180deg, rgba(255,254,247,0.52) 0%, rgba(207,221,242,0.78) 100%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 0.9px solid rgba(255,255,255,0.9);
+    box-shadow: 0 8px 16px rgba(96,89,100,0.16);
+    z-index: 4;
+  }
+  .fp-ws-live-stk {
+    position: absolute;
+    right: 16px;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
+    z-index: 6;
+    transform: rotate(6deg);
+    filter: drop-shadow(0 2px 4px rgba(69,61,71,0.18));
+    transition: transform .2s ease;
+  }
+  .fp-ws-live-stk img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .fp-stk-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 4px 0;
+  }
+  .fp-stk-cell {
+    height: 68px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: background .15s, border-color .15s;
+  }
+  .fp-stk-cell.is-sel {
+    background: #FFFFFF;
+    border-color: #9AB4EC;
+    box-shadow: 0 6px 16px -6px rgba(59,102,230,0.22);
+  }
+  .fp-stk-cell img.stk-art {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 3px rgba(69,61,71,0.14));
+  }
+  .fp-stk-check {
+    position: absolute;
+    right: -4px;
+    top: -4px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #3B66E6;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: none;
+    place-items: center;
+    border: 2px solid #FFFFFF;
+  }
+  .fp-stk-cell.is-sel .fp-stk-check { display: grid; }
+  .fp-slider-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+  .fp-sl-track { flex: 1; height: 4px; border-radius: 99px; background: #DFE2E8; position: relative; }
+  .fp-sl-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 46%; border-radius: 99px; background: #1B1D22; }
+  .fp-sl-thumb { position: absolute; left: 46%; top: 50%; transform: translate(-50%,-50%); width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; border: 1px solid rgba(24,28,36,0.08); box-shadow: 0 4px 12px rgba(20,24,34,0.18); }
+  .fp-align-box { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 12px; background: #ECEEF2; }
+  .fp-align-sq { width: 14px; height: 14px; border-radius: 3px; border: 1.4px solid #888F9C; }
+  .fp-apply-btn { height: 46px; border-radius: 99px; background: linear-gradient(180deg, #323438 0%, #191B21 100%); color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px -8px rgba(20,24,34,0.38); flex: none; }
+</style>
 
-<main class="page" style="gap:14px;padding-bottom:8px">
-  <div class="panel stack" style="--gap:14px">
-    <div class="spread">
-      <b style="font-size:14px">封面模切贴纸</b>
-      <span style="font-size:11.5px;color:var(--muted)">轻点更换</span>
+<main class="fp-ws-page">
+  <header class="fp-hd" style="padding:2px 0 0;">
+    <h1 class="fp-title" style="font-size:25px;">贴纸工坊</h1>
+    <span class="fp-pill" style="background:#F1EFF1;border:0.5px solid #DDDADF;gap:5px;font-weight:500;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      <span>整理设置</span>
+    </span>
+  </header>
+
+  <!-- 1:1 3-Layer Frosted Pocket Live Preview -->
+  <section class="fp-ws-stage">
+    <span class="fp-ws-prev-pill">预览</span>
+    <div class="fp-ws-pocket">
+      <div class="fp-ws-back"></div>
+      <div class="fp-ws-card" style="left:16px;top:6px;width:128px;height:78px;background:#FFFFFF;transform:rotate(-4deg);padding:12px 12px;font-size:11.5px;font-weight:600;color:#4E7DF2;font-family:ui-monospace,monospace;">&lt;Button /&gt;</div>
+      <div class="fp-ws-card" style="right:14px;top:14px;width:106px;height:74px;background:#DCE8FF;transform:rotate(5deg);padding:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">
+        <div style="border-radius:4px;background:#BFD4FC;"></div><div style="border-radius:4px;background:#BFD4FC;"></div><div style="border-radius:4px;background:#BFD4FC;"></div>
+        <div style="border-radius:4px;background:#BFD4FC;"></div><div style="border-radius:4px;background:#BFD4FC;"></div><div style="border-radius:4px;background:#BFD4FC;"></div>
+      </div>
+      <div class="fp-ws-front"></div>
+      <div class="fp-ws-live-stk" id="fpLiveStk">
+        <img src="/style-assets/paper/sticker-command.svg" alt="" />
+      </div>
     </div>
-    <div class="grid-4" style="gap:14px;justify-items:center;padding:4px 0">
-      <button class="die-sticker is-static" style="width:48px;height:48px;background:#14161b;transform:rotate(-6deg)">✦</button>
-      <button class="die-sticker is-static is-round" style="width:48px;height:48px;background:#ff6a5b;transform:rotate(5deg)"><i data-icon="camera" style="width:19px;height:19px"></i></button>
-      <button class="die-sticker is-static" style="width:48px;height:48px;background:#2563eb;transform:rotate(-4deg)">⌘</button>
-      <button class="die-sticker is-static is-round" style="width:48px;height:48px;background:#10b981;transform:rotate(7deg)"><i data-icon="cup" style="width:19px;height:19px"></i></button>
-      <button class="die-sticker is-static" style="width:48px;height:48px;background:#18181b;transform:rotate(-5deg)">Aa</button>
-      <button class="die-sticker is-static is-round" style="width:48px;height:48px;background:#f59e0b;transform:rotate(4deg)"><i data-icon="star" style="width:19px;height:19px"></i></button>
-      <button class="die-sticker is-static" style="width:48px;height:48px;background:#8b5cf6;transform:rotate(-6deg)"><i data-icon="heart" style="width:18px;height:18px"></i></button>
-      <button class="die-sticker is-static is-round" style="width:48px;height:48px;background:#eef0f5;color:var(--ink);box-shadow:none;border-style:dashed">+</button>
-    </div>
+  </section>
+
+  <div style="text-align:center;font-size:14.5px;font-weight:700;color:#191B21;margin-top:-4px;">组件碎片</div>
+
+  <!-- Category Chips -->
+  <div class="fp-pill-row" style="justify-content:space-between;">
+    <span class="fp-pill is-on" style="flex:1;">全部</span>
+    <span class="fp-pill" style="flex:1;">符号</span>
+    <span class="fp-pill" style="flex:1;">日常</span>
+    <span class="fp-pill" style="flex:1;">自定义</span>
   </div>
 
-  <div class="panel stack" style="--gap:10px">
-    <div class="spread">
-      <span class="t-heading">自动归袋规则</span>
-      <span class="t-caption">已开启</span>
+  <!-- 1:1 Original Figma Die-Cut Stickers Grid -->
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <span style="font-size:14.5px;font-weight:700;color:#191B21;">选一个贴纸</span>
+      <span style="font-size:11.5px;color:#8C8A92;">8 款常用</span>
     </div>
-    <div class="list">
-      <div class="list-item"><div class="check is-on"></div><div class="list-main"><span class="list-title">色值截图归入「春日视觉参考」</span><span class="list-sub">自动提取主色生成探出内页</span></div></div>
-      <div class="list-item"><div class="check is-on"></div><div class="list-main"><span class="list-title">相机胶片归入「胶片小样」</span><span class="list-sub">保留拍摄时间与焦段信息</span></div></div>
-      <div class="list-item"><div class="check is-on"></div><div class="list-main"><span class="list-title">代码片段归入「组件碎片」</span><span class="list-sub">支持一键复制 CSS 变量</span></div></div>
-      <div class="list-item"><div class="check"></div><div class="list-main"><span class="list-title">30 天未查看卡片自动归档</span><span class="list-sub">保持首页插袋清爽精简</span></div></div>
+    <div class="fp-stk-grid" id="fpStkGrid">
+      <div class="fp-stk-cell" data-src="/style-assets/paper/sticker-sparkle.svg">
+        <span class="fp-stk-check">✓</span>
+        <img class="stk-art" src="/style-assets/paper/sticker-sparkle.svg" alt="星芒" />
+      </div>
+      <div class="fp-stk-cell" data-src="/style-assets/paper/sticker-camera.svg">
+        <span class="fp-stk-check">✓</span>
+        <img class="stk-art" src="/style-assets/paper/sticker-camera.svg" alt="相机" />
+      </div>
+      <div class="fp-stk-cell is-sel" data-src="/style-assets/paper/sticker-command.svg">
+        <span class="fp-stk-check">✓</span>
+        <img class="stk-art" src="/style-assets/paper/sticker-command.svg" alt="代码" />
+      </div>
+      <div class="fp-stk-cell" data-src="/style-assets/paper/sticker-coffee.svg">
+        <span class="fp-stk-check">✓</span>
+        <img class="stk-art" src="/style-assets/paper/sticker-coffee.svg" alt="咖啡" />
+      </div>
+      <div class="fp-stk-cell" data-aa="1">
+        <span class="fp-stk-check">✓</span>
+        <div style="position:relative;width:48px;height:48px;filter:drop-shadow(0 2px 3px rgba(69,61,71,0.14));">
+          <img src="/style-assets/paper/sticker-aa-bg.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;" />
+          <img src="/style-assets/paper/sticker-aa-inner.svg" alt="" style="position:absolute;inset:12%;width:76%;height:76%;" />
+          <span style="position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:500;color:#3F3E3A;">Aa</span>
+        </div>
+      </div>
+      <div class="fp-stk-cell" data-src="/style-assets/paper/sticker-star.svg">
+        <span class="fp-stk-check">✓</span>
+        <img class="stk-art" src="/style-assets/paper/sticker-star.svg" alt="星标" />
+      </div>
+      <div class="fp-stk-cell" data-src="/style-assets/paper/sticker-heart.svg">
+        <span class="fp-stk-check">✓</span>
+        <img class="stk-art" src="/style-assets/paper/sticker-heart.svg" alt="心动" />
+      </div>
+      <div class="fp-stk-cell">
+        <div style="width:42px;height:42px;border-radius:50%;border:1.5px dashed #B9C0CC;display:grid;place-items:center;color:#7E8592;font-size:20px;">+</div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="panel row" style="padding:13px 16px">
-    <div class="grow stack" style="--gap:1px">
-      <span class="list-title">iCloud 跨设备同步插袋</span>
-      <span class="t-caption">已使用 128 MB / 5 GB</span>
+  <!-- Position & Size -->
+  <section>
+    <div style="font-size:13.5px;font-weight:700;color:#191B21;margin-bottom:6px;">位置与大小</div>
+    <div class="fp-slider-row">
+      <div style="width:12px;height:12px;border-radius:3px;border:1.4px solid #888F9C;"></div>
+      <div class="fp-sl-track"><div class="fp-sl-fill"></div><div class="fp-sl-thumb"></div></div>
+      <div style="width:15px;height:15px;border-radius:4px;border:1.4px solid #888F9C;"></div>
+      <div class="fp-align-box">
+        <div class="fp-align-sq"></div><div class="fp-align-sq"></div><div class="fp-align-sq"></div>
+      </div>
     </div>
-    <div class="switch is-on"></div>
-  </div>
+  </section>
+
+  <div class="fp-apply-btn">应用到插袋</div>
 </main>
 
-<div class="liquid-dock-wrap">
-  <nav class="liquid-bar">
-    <button class="paper-tab"><i data-icon="grid"></i><span>插袋</span></button>
-    <button class="paper-tab"><i data-icon="list"></i><span>流览</span></button>
-    <button class="paper-tab is-active"><i data-icon="tag"></i><span>贴纸</span></button>
-    <button class="liquid-add-btn" aria-label="新建"><i data-icon="plus" style="width:18px;height:18px"></i></button>
+<div class="fp-nav-wrap">
+  <nav class="fp-nav">
+    <div class="fp-tab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>插袋</span>
+    </div>
+    <div class="fp-tab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>浏览</span>
+    </div>
+    <div class="fp-tab is-on">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l6.59-6.59a1 1 0 0 0 0-1.41L12 2Z"/><circle cx="7" cy="7" r="1"/></svg>
+      <span>贴纸</span>
+    </div>
   </nav>
+  <div class="fp-fab">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </div>
 </div>
+
+<script>
+(() => {
+  const grid = document.getElementById('fpStkGrid');
+  const live = document.getElementById('fpLiveStk');
+  if (!grid || !live) return;
+  grid.addEventListener('click', (e) => {
+    const cell = e.target.closest('.fp-stk-cell');
+    if (!cell || (!cell.dataset.src && !cell.dataset.aa)) return;
+    grid.querySelectorAll('.fp-stk-cell').forEach(c => c.classList.remove('is-sel'));
+    cell.classList.add('is-sel');
+    if (cell.dataset.aa) {
+      live.innerHTML = '<div style="position:relative;width:36px;height:36px;"><img src="/style-assets/paper/sticker-aa-bg.svg" style="position:absolute;inset:0;width:100%;height:100%" /><img src="/style-assets/paper/sticker-aa-inner.svg" style="position:absolute;inset:12%;width:76%;height:76%" /><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:500;color:#3F3E3A;">Aa</span></div>';
+    } else {
+      live.innerHTML = '<img src="' + cell.dataset.src + '" alt="" style="width:100%;height:100%;display:block;object-fit:contain;" />';
+    }
+  });
+})();
+</script>

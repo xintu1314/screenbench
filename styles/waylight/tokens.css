@@ -1,16 +1,16 @@
-/* Waylight Mist — Mist-blue atmospheric canvas + warm/lavender ambient light + frosted slate glass */
+/* Waylight Mist — Airy morning pearl-mist canvas + subtle dawn warmth + crisp luminous frosted white glass */
 :root {
-  --bg: #aebbc9;
-  --surface: rgba(242, 247, 254, 0.34);
-  --surface-2: rgba(215, 225, 244, 0.48);
-  --ink: #202b3b;
-  --ink-2: #465467;
-  --muted: #5f6f84;
-  --line: rgba(243, 247, 254, 0.32);
-  --accent: #536ca3;
-  --accent-ink: #f4f8fc;
-  --accent-soft: #bac8e4;
-  --accent-text: #202b3b;
+  --bg: #edf1f7;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-2: #e7eef8;
+  --ink: #1c2432;
+  --ink-2: #4b586c;
+  --muted: #6e7b8f;
+  --line: rgba(28, 36, 50, 0.08);
+  --accent: #4d679b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e7eef8;
+  --accent-text: #1c2432;
   --status-ink: #121a24;
   --pad: 14px;
   --card-pad: 18px;
@@ -19,7 +19,7 @@
   --radius-btn: 999px;
   --radius-chip: 999px;
   --radius-input: 20px;
-  --card-border: 1px solid rgba(243, 247, 254, 0.30);
+  --card-border: 1px solid rgba(255, 255, 255, 0.94);
   --font: 'Inter', 'Alibaba PuHuiTi 3.0', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
   --font-heading: 'Inter', 'Alibaba PuHuiTi 3.0', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
   --font-display: 'Inter', 'Alibaba PuHuiTi 3.0', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
@@ -27,23 +27,23 @@
   --display-weight: 600;
   --title-size: 25px;
   --heading-size: 16px;
-  --grain: 0.08;
-  --shadow: 0 16px 34px -16px rgba(32, 43, 59, 0.22);
-  --tabbar-bg: rgba(232, 240, 251, 0.30);
-  --tab-active: #202b3b;
-  --chip-bg: rgba(249, 252, 255, 0.28);
-  --chip-active-bg: #bac8e4;
-  --chip-active-ink: #202b3b;
-  --input-bg: rgba(249, 252, 255, 0.30);
+  --grain: 0.04;
+  --shadow: 0 12px 28px -16px rgba(24, 35, 54, 0.14);
+  --tabbar-bg: rgba(255, 255, 255, 0.86);
+  --tab-active: #1c2432;
+  --chip-bg: rgba(255, 255, 255, 0.78);
+  --chip-active-bg: #e7eef8;
+  --chip-active-ink: #1c2432;
+  --input-bg: rgba(255, 255, 255, 0.84);
 }
 
 .screen {
-  background: linear-gradient(180deg, #b6c0ce 0%, #a8b8cd 63%, #a5b3c8 100%);
-  color: #202b3b;
+  background: linear-gradient(180deg, #f3f6fa 0%, #edf1f7 56%, #e8eef6 100%);
+  color: #1c2432;
   overflow: hidden;
 }
 
-/* Figma signature warm reflected light + lavender fringe ambient glows */
+/* Subtle sunlit dawn warmth + gentle mist glow */
 .screen::after {
   content: "";
   position: absolute;
@@ -51,8 +51,8 @@
   pointer-events: none;
   z-index: 1;
   background:
-    radial-gradient(150px 90px at 78% 76%, rgba(214, 186, 171, 0.42) 0%, rgba(214, 186, 171, 0) 100%),
-    radial-gradient(140px 95px at 88% 91%, rgba(197, 181, 214, 0.45) 0%, rgba(197, 181, 214, 0) 100%);
+    radial-gradient(180px 110px at 80% 74%, rgba(244, 222, 206, 0.42) 0%, rgba(244, 222, 206, 0) 100%),
+    radial-gradient(160px 110px at 86% 90%, rgba(212, 224, 245, 0.36) 0%, rgba(212, 224, 245, 0) 100%);
 }
 
 .statusbar, .page, .wl-dock {
@@ -60,10 +60,11 @@
   z-index: 5;
 }
 
-/* Frosted glass primitives matching Figma 1:39 & 1:149 */
+/* Crisp luminous frosted white glass primitives */
 .wl-glass {
-  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
-  border: 1px solid rgba(243, 247, 254, 0.30);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 254, 0.74) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 24px -16px rgba(24, 35, 54, 0.14);
   backdrop-filter: blur(20px) saturate(135%);
   -webkit-backdrop-filter: blur(20px) saturate(135%);
 }
@@ -75,13 +76,14 @@
   height: 38px;
   padding: 0 13px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
-  border: 1px solid rgba(243, 247, 254, 0.30);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 254, 0.78) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 16px -10px rgba(24, 35, 54, 0.14);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   font-size: 14px;
   font-weight: 500;
-  color: #202b3b;
+  color: #1c2432;
 }
 
 .wl-icon-btn {
@@ -90,8 +92,9 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
-  border: 1px solid rgba(243, 247, 254, 0.30);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 254, 0.78) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 16px -10px rgba(24, 35, 54, 0.14);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   flex: none;
@@ -101,18 +104,18 @@
   position: relative;
   border-radius: 40px;
   padding: 10px 22px 20px;
-  background: linear-gradient(180deg, rgba(202, 213, 231, 0.62) 0%, rgba(210, 218, 227, 0.64) 100%);
-  border: 1px solid rgba(243, 247, 254, 0.32);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 250, 254, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
-  box-shadow: 0 16px 32px -18px rgba(32, 43, 59, 0.18);
+  box-shadow: 0 14px 30px -16px rgba(24, 35, 54, 0.16);
 }
 
 .wl-handle {
   width: 39px;
   height: 5px;
   border-radius: 3px;
-  background: #7789a0;
+  background: #c7d1df;
   margin: 0 auto 14px;
 }
 
@@ -123,11 +126,11 @@
   height: 39px;
   padding: 0 4px 0 14px;
   border-radius: 21px;
-  background: rgba(214, 223, 238, 0.65);
-  border: 1px solid rgba(243, 247, 254, 0.32);
+  background: #eef3fa;
+  border: 1px solid rgba(77, 103, 155, 0.12);
   font-size: 13px;
   font-weight: 500;
-  color: #202b3b;
+  color: #1c2432;
   white-space: nowrap;
 }
 
@@ -135,8 +138,8 @@
   width: 31px;
   height: 31px;
   border-radius: 50%;
-  background: #536ca3;
-  color: #f4f8fc;
+  background: #4d679b;
+  color: #ffffff;
   display: grid;
   place-items: center;
   flex: none;
@@ -145,8 +148,9 @@
 .wl-tile {
   border-radius: 29px;
   padding: 14px 13px 13px;
-  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
-  border: 1px solid rgba(243, 247, 254, 0.30);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 254, 0.78) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 24px -16px rgba(24, 35, 54, 0.14);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   display: flex;
@@ -162,8 +166,9 @@
   height: 64px;
   padding: 3px;
   border-radius: 23px;
-  background: linear-gradient(180deg, rgba(249, 252, 255, 0.31) 0%, rgba(218, 229, 240, 0.20) 100%);
-  border: 1px solid rgba(243, 247, 254, 0.30);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 254, 0.76) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 20px -14px rgba(24, 35, 54, 0.12);
   align-items: center;
 }
 
@@ -195,7 +200,7 @@
 .wl-day.is-active::before { display: none; }
 .wl-day.is-active + .wl-day::before { display: none; }
 .wl-day.is-active {
-  background: rgba(215, 225, 244, 0.54);
+  background: #e7eef8;
 }
 .wl-day span {
   font-size: 12px;
@@ -228,7 +233,7 @@
   bottom: 29px;
   width: 2px;
   border-radius: 1px;
-  background: rgba(231, 239, 251, 0.68);
+  background: rgba(77, 103, 155, 0.22);
   z-index: 2;
   pointer-events: none;
 }
@@ -237,8 +242,9 @@
   height: 58px;
   padding: 0 16px 0 39px;
   border-radius: 25px;
-  background: linear-gradient(180deg, rgba(234, 242, 254, 0.30) 0%, rgba(234, 242, 254, 0.21) 100%);
-  border: 1px solid rgba(243, 247, 254, 0.27);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 254, 0.76) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 18px -14px rgba(24, 35, 54, 0.12);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -285,8 +291,9 @@
   height: 70px;
   padding: 6px;
   border-radius: 35px;
-  background: linear-gradient(180deg, rgba(242, 247, 254, 0.26) 0%, rgba(214, 228, 245, 0.32) 100%);
-  border: 1px solid rgba(243, 247, 254, 0.30);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(246, 249, 254, 0.82) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 12px 26px -14px rgba(24, 35, 54, 0.16);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   display: grid;
@@ -305,21 +312,23 @@
   gap: 5px;
   font-size: 12px;
   font-weight: 500;
-  color: #202b3b;
+  color: #4b586c;
 }
 .wl-tab.is-active {
-  background: #bac8e4;
+  background: #e7eef8;
+  color: #1c2432;
 }
 
 /* Generic ScreenBench project skinning compatibility */
 .card, .panel {
-  background: linear-gradient(180deg, rgba(249, 252, 255, 0.32) 0%, rgba(218, 229, 240, 0.22) 100%);
-  border: 1px solid rgba(243, 247, 254, 0.32);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 254, 0.78) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 24px -16px rgba(24, 35, 54, 0.14);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
 .btn-primary {
-  background: #536ca3;
-  color: #f4f8fc;
-  box-shadow: 0 10px 22px -8px rgba(56, 75, 125, 0.45);
+  background: #4d679b;
+  color: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(56, 75, 125, 0.36);
 }

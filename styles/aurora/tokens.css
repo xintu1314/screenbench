@@ -1,144 +1,180 @@
-/* Aurora Glass — midnight-to-cobalt-to-pearl atmospheric gradient + nested frosted glass cards */
+/* Aurora Glass · 弥散冰玻（AI 助眠 · 声景教练 · Native ScreenBench Shell） */
 :root {
   --bg: #eef2f8;
-  --surface: rgba(255,255,255,.74);
-  --surface-2: rgba(255,255,255,.46);
-  --ink: #0f172a;
-  --ink-2: #475569;
-  --muted: #7c8aa5;
-  --line: rgba(15,23,42,.08);
-  --accent: #131c31;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-2: rgba(255, 255, 255, 0.48);
+  --ink: #13213d;
+  --ink-2: #4b5b78;
+  --muted: #75849f;
+  --line: rgba(22, 42, 86, 0.08);
+  --accent: #14254a;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(77,116,232,.14);
-  --accent-text: #2f65f5;
-  --pad: 18px;
+  --accent-soft: rgba(70, 114, 240, 0.14);
+  --accent-text: #3b66e6;
+  --pad: 16px;
   --card-pad: 16px;
-  --section-gap: 16px;
-  --radius: 24px;
+  --section-gap: 12px;
+  --radius: 22px;
   --radius-btn: 999px;
   --radius-chip: 999px;
   --radius-input: 18px;
-  --card-border: 1px solid rgba(255,255,255,.8);
-  --line-style: solid;
-  --font: 'Inter', 'Alibaba PuHuiTi 3.0', -apple-system, 'PingFang SC', sans-serif;
-  --font-heading: 'Inter', 'Alibaba PuHuiTi 3.0', -apple-system, 'PingFang SC', sans-serif;
-  --grain: .14;
-  --specular: rgba(255,255,255,.85);
-  --heading-weight: 600;
-  --display-weight: 600;
-  --title-size: 24px;
-  --heading-size: 16px;
-  --shadow: 0 18px 42px -18px rgba(15,28,64,.22);
-  --font-display: -apple-system, 'SF Pro Display', 'PingFang SC', sans-serif;
-  --font-sans: -apple-system, 'SF Pro Text', 'PingFang SC', sans-serif;
+  --card-border: 1px solid rgba(255, 255, 255, 0.86);
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Inter', sans-serif;
+  --font-heading: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Inter', sans-serif;
+  --au-glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.74) 0%, rgba(242, 247, 255, 0.50) 100%);
+  --au-glass-strong: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(245, 249, 255, 0.62) 100%);
+  --au-glass-border: rgba(255, 255, 255, 0.86);
+  --au-glass-shadow: 0 12px 30px -12px rgba(20, 44, 98, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(164, 190, 238, 0.18);
 }
 
 .screen {
   background:
-    radial-gradient(120% 55% at 85% 4%, #060913 0%, #0d162c 36%, transparent 72%),
-    radial-gradient(95% 48% at 10% 34%, #2f65f5 0%, #5b8af7 34%, transparent 70%),
-    linear-gradient(180deg, #0b1222 0%, #24459c 26%, #9cb5e6 50%, #eef2f8 74%, #f5f7fb 100%);
-}
-.statusbar { color: #f8fafc; }
-
-.glass-shell {
-  border-radius: 30px;
-  background: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.52) 100%);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid rgba(255,255,255,.42);
-  padding: 14px 12px 16px;
-  box-shadow: 0 24px 48px -20px rgba(13,26,64,.28), inset 0 1px 0 rgba(255,255,255,.55);
-  display: flex; flex-direction: column; gap: 12px;
-}
-.glass-inner {
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(247,249,253,.86) 100%);
-  border: 1px solid rgba(255,255,255,.95);
-  padding: 20px;
-  box-shadow: 0 14px 32px -16px rgba(15,23,42,.16);
-  display: flex; flex-direction: column; gap: 14px;
-}
-.ring-stat {
-  width: 62px; height: 62px; border-radius: 999px;
-  background: conic-gradient(#f8fafc 0 78%, rgba(255,255,255,.16) 78% 100%);
-  padding: 2.5px; display: grid; place-items: center;
-}
-.ring-stat-in {
-  width: 100%; height: 100%; border-radius: 999px; background: #0a101f;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  color: #fff; line-height: 1.1;
-}
-.week-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; text-align: center; }
-.week-day { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
-.week-num {
-  width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center;
-  font-size: 13px; font-weight: 600; color: var(--ink);
-  background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9);
-}
-.week-day.is-active .week-num { background: #131c31; color: #fff; border-color: #131c31; }
-.week-dot { width: 4px; height: 4px; border-radius: 999px; background: #131c31; opacity: .75; }
-
-.voice-pill {
-  margin: auto auto 4px;
-  padding: 12px 28px; border-radius: 999px;
-  background: radial-gradient(circle at 50% 120%, rgba(91,138,247,.38), rgba(255,255,255,.88) 72%);
-  border: 1.5px solid rgba(255,255,255,.95);
-  box-shadow: 0 12px 28px -8px rgba(47,101,245,.32), inset 0 1px 0 #fff;
-  color: #243b6b; font-size: 13px; font-weight: 600;
-}
-.slider-track {
-  height: 8px; border-radius: 999px; background: rgba(15,23,42,.08); overflow: hidden;
-}
-.slider-fill {
-  height: 100%; border-radius: 999px;
-  background: linear-gradient(90deg, #3b6ef6, #7da5ff);
+    radial-gradient(110% 42% at 85% 4%, #060a16 0%, #0d162c 38%, transparent 74%),
+    radial-gradient(92% 42% at 10% 30%, rgba(59, 108, 235, 0.86) 0%, rgba(110, 149, 245, 0.52) 38%, transparent 72%),
+    radial-gradient(85% 34% at 88% 58%, rgba(154, 184, 252, 0.44) 0%, transparent 72%),
+    radial-gradient(80% 30% at 12% 84%, rgba(102, 146, 248, 0.28) 0%, transparent 72%),
+    linear-gradient(180deg, #0c152b 0%, #172a54 18%, #375ebf 34%, #9bb6f3 48%, #e7eef9 62%, #f2f6fc 100%) !important;
+  color: var(--ink) !important;
+  position: relative;
+  overflow: hidden;
 }
 
-/* ---- 通用项目换肤规则（午夜钴蓝弥散毛玻璃） ---- */
-:root {
-  --tabbar-bg: rgba(245,247,251,.78);
-  --tab-active: #2f65f5;
-  --chip-bg: rgba(255,255,255,.68);
-  --chip-active-bg: #131c31;
-  --chip-active-ink: #ffffff;
-  --input-bg: rgba(255,255,255,.72);
-  --cart-bg: #131c31;
-  --cart-ink: #ffffff;
+.statusbar {
+  color: #f8fafc !important;
+  background: transparent !important;
 }
-.appbar, .appbar-title, .t-display { color: #ffffff; }
-.card, .panel { background: rgba(255,255,255,.74); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255,255,255,.85); }
-.quick-ic { background: rgba(255,255,255,.78); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.92); color: #2f65f5; border-radius: 50%; }
-.btn-primary { background: #131c31; box-shadow: 0 10px 24px -8px rgba(19,28,49,.45); }
 
-/* 弥散冰玻专属悬浮毛玻璃底栏 */
-.aurora-dock {
-  position: sticky; bottom: 14px; z-index: 30;
-  margin: auto 16px 0; height: 60px; padding: 6px;
-  border-radius: 999px;
-  background: rgba(255,255,255,.76);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255,255,255,.94);
-  box-shadow: 0 16px 36px -14px rgba(24,52,118,.26), inset 0 1px 0 #fff;
-  display: flex; align-items: center; justify-content: space-around; gap: 4px;
+.au-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 14px 86px;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
 }
-.aurora-tab {
-  flex: 1; height: 46px; border-radius: 999px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  font-size: 10px; font-weight: 600; color: #64748b;
-  transition: transform .35s var(--spring), background-color .22s var(--ease), color .22s;
+
+/* ============ Glass Surfaces ============ */
+.au-glass {
+  background: var(--au-glass-bg);
+  backdrop-filter: blur(22px) saturate(1.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.55);
+  border: 1px solid var(--au-glass-border);
+  box-shadow: var(--au-glass-shadow);
+  border-radius: 20px;
 }
-.aurora-tab.is-active {
-  background: linear-gradient(135deg, #1b2a4a 0%, #131c31 100%);
+.au-glass-strong {
+  background: var(--au-glass-strong);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--au-glass-shadow);
+  border-radius: 22px;
+}
+.au-dark-pill {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 99px;
+  color: #f4f7ff;
+}
+
+/* ============ Header Row ============ */
+.au-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 4px;
+  color: #f6f8ff;
+  flex: none;
+}
+.au-hd-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: #f6f8ff;
+}
+.au-hd-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: rgba(226, 234, 252, 0.78);
+}
+
+/* ============ Primary Deep Navy CTA ============ */
+.au-btn-navy {
+  height: 40px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #1b305e 0%, #101e3e 100%);
   color: #ffffff;
-  box-shadow: 0 8px 18px -6px rgba(19,28,49,.42);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px -6px rgba(16, 30, 62, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
-.aurora-tab:active { transform: scale(.93); }
 
-/* AppBench Live Motion — 432Hz nocturnal sleep breathing ring & button glow */
-@keyframes abAuroraBreath { 0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(156,184,255,.48)} 50%{transform:scale(1.08);box-shadow:0 0 0 12px rgba(156,184,255,0)} }
-@keyframes abAuroraSheen { 0%{transform:translateX(-140%) skewX(-22deg)} 48%,100%{transform:translateX(260%) skewX(-22deg)} }
-.ring-stat { animation: abAuroraBreath 2.6s ease-in-out infinite; }
-.glass-inner .btn-primary { position:relative; overflow:hidden; }
-.glass-inner .btn-primary::after { content:""; position:absolute; inset:0; width:45%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent); pointer-events:none; animation:abAuroraSheen 3.4s ease-in-out infinite; }
+/* ============ Toggle Switch ============ */
+.au-switch {
+  width: 44px;
+  height: 25px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #527df6 0%, #3762e6 100%);
+  padding: 2.5px;
+  display: flex;
+  justify-content: flex-end;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  flex: none;
+}
+.au-switch::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(16, 30, 62, 0.25);
+}
+
+/* ============ Floating Frosted Glass Tabbar ============ */
+.au-tabbar-wrap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  z-index: 10;
+}
+.au-tabbar {
+  height: 58px;
+  border-radius: 29px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(244, 248, 255, 0.66) 100%);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 28px -10px rgba(18, 42, 96, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+}
+.au-tab {
+  height: 46px;
+  border-radius: 23px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #6b7b96;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.au-tab.is-on {
+  background: linear-gradient(180deg, #1a2f5d 0%, #101f41 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 14px -4px rgba(16, 31, 65, 0.42);
+}

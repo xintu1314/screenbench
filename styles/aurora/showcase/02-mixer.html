@@ -1,48 +1,127 @@
-<!-- title: 声景混音台 -->
-<header class="appbar" style="background:transparent;color:#fff">
-  <div class="appbar-left"><button class="icon-btn" style="background:rgba(255,255,255,.16);color:#fff"><i data-icon="chevron-left"></i></button></div>
-  <div class="appbar-title" style="color:#fff">声景混音台</div>
-  <div class="appbar-right"><button class="icon-btn" style="background:rgba(255,255,255,.16);color:#fff"><i data-icon="bookmark"></i></button></div>
-</header>
-<main class="page" style="gap:16px">
-  <div class="hscroll" style="gap:8px">
-    <button class="chip is-active" style="background:#fff;color:#0f172a">冰岛雨夜</button>
-    <button class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.25)">雪山木屋</button>
-    <button class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.25)">深海漂浮</button>
-    <button class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.25)">午后书店</button>
+<!-- title: 声景混音 -->
+<style>
+  .au-nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 10px; color: #f6f8ff; font-size: 16px; font-weight: 600; }
+  .au-scene-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 4px; }
+  .au-scene-pill { height: 34px; border-radius: 99px; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 500; color: rgba(240,245,255,0.9); background: rgba(255,255,255,0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.22); }
+  .au-scene-pill.is-on { background: rgba(255,255,255,0.94); color: #2b59da; font-weight: 600; box-shadow: 0 6px 16px -4px rgba(15,32,78,0.28); }
+  .au-mixer-card { padding: 4px 16px; display: flex; flex-direction: column; }
+  .au-ch-row { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; }
+  .au-ch-row:last-child { border-bottom: 0; }
+  .au-ch-mid { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+  .au-ch-hd { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .au-ch-pct { font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .au-slider { height: 5px; border-radius: 99px; background: rgba(150,168,204,0.28); position: relative; }
+  .au-slider-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, #527df6 0%, #3e6ae8 100%); }
+  .au-slider-thumb { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 17px; height: 17px; border-radius: 50%; background: #fff; border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 3px 10px rgba(24,52,120,0.26); }
+  .au-ch-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.9); color: var(--ink); display: grid; place-items: center; flex: none; }
+  .au-ch-btn.is-playing { background: rgba(70,114,240,0.14); border-color: rgba(70,114,240,0.35); color: #3e6ae8; }
+  .au-fade-card { padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .au-now-bar { padding: 11px 14px; border-radius: 99px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .au-play-circle { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #5c87fa 0%, #3e6ae8 100%); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 16px -4px rgba(62,106,232,0.5); flex: none; }
+</style>
+
+<main class="au-page">
+  <div class="au-nav-bar">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    <span>声景混音</span>
+    <span style="font-size:14px;font-weight:500;color:rgba(240,245,255,0.9);">保存</span>
   </div>
 
-  <div class="glass-shell">
-    <div class="glass-inner" style="gap:18px">
-      <div class="stack" style="--gap:8px">
-        <div class="spread"><span class="list-title">玻璃细雨 · Rain on Glass</span><b class="t-num t-caption">78%</b></div>
-        <div class="slider-track"><div class="slider-fill" style="width:78%"></div></div>
+  <div class="au-scene-pills">
+    <div class="au-scene-pill is-on">雨夜</div>
+    <div class="au-scene-pill">森林</div>
+    <div class="au-scene-pill">海浪</div>
+    <div class="au-scene-pill">自定义</div>
+  </div>
+
+  <section class="au-glass-strong au-mixer-card">
+    <div class="au-ch-row">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E3056" stroke-width="1.8" stroke-linecap="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242M8 19v2M12 17v4M16 19v2"/></svg>
+      <div class="au-ch-mid">
+        <div class="au-ch-hd"><span>玻璃细雨</span><span class="au-ch-pct">78%</span></div>
+        <div class="au-slider"><div class="au-slider-fill" style="width:78%;"></div><div class="au-slider-thumb" style="left:78%;"></div></div>
       </div>
-      <div class="stack" style="--gap:8px">
-        <div class="spread"><span class="list-title">雪松壁炉 · Cedar Crackling</span><b class="t-num t-caption">52%</b></div>
-        <div class="slider-track"><div class="slider-fill" style="width:52%"></div></div>
+      <div class="au-ch-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+    </div>
+
+    <div class="au-ch-row">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E3056" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      <div class="au-ch-mid">
+        <div class="au-ch-hd"><span>雪松壁炉</span><span class="au-ch-pct">52%</span></div>
+        <div class="au-slider"><div class="au-slider-fill" style="width:52%;"></div><div class="au-slider-thumb" style="left:52%;"></div></div>
       </div>
-      <div class="stack" style="--gap:8px">
-        <div class="spread"><span class="list-title">粉红噪音 · 432Hz Pink</span><b class="t-num t-caption">34%</b></div>
-        <div class="slider-track"><div class="slider-fill" style="width:34%"></div></div>
+      <div class="au-ch-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+    </div>
+
+    <div class="au-ch-row">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E3056" stroke-width="1.8" stroke-linecap="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+      <div class="au-ch-mid">
+        <div class="au-ch-hd"><span>远山松风</span><span class="au-ch-pct">20%</span></div>
+        <div class="au-slider"><div class="au-slider-fill" style="width:20%;"></div><div class="au-slider-thumb" style="left:20%;"></div></div>
       </div>
-      <div class="stack" style="--gap:8px">
-        <div class="spread"><span class="list-title">远山松风 · Midnight Pine</span><b class="t-num t-caption">20%</b></div>
-        <div class="slider-track"><div class="slider-fill" style="width:20%"></div></div>
+      <div class="au-ch-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+    </div>
+
+    <div class="au-ch-row">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E3056" stroke-width="1.8" stroke-linecap="round"><path d="M2 12h2M6 8v8M10 5v14M14 8v8M18 10v4M22 12h-2"/></svg>
+      <div class="au-ch-mid">
+        <div class="au-ch-hd"><span>粉红噪声</span><span class="au-ch-pct">34%</span></div>
+        <div class="au-slider"><div class="au-slider-fill" style="width:34%;"></div><div class="au-slider-thumb" style="left:34%;"></div></div>
+      </div>
+      <div class="au-ch-btn is-playing"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></div>
+    </div>
+  </section>
+
+  <section class="au-glass au-fade-card">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5B78" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--ink);">渐弱定时</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">入睡后逐渐降低音量</div>
       </div>
     </div>
-  </div>
+    <div style="display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink-2);font-weight:500;">
+      <span>45 分钟</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#75849F" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+    </div>
+  </section>
 
-  <div class="panel row" style="background:rgba(255,255,255,.72);backdrop-filter:blur(16px)">
-    <div class="grow stack" style="--gap:2px"><span class="list-title">智能渐弱定时</span><span class="t-caption">入睡后 10 分钟自动平滑静音</span></div>
-    <span class="tag">45m</span>
-  </div>
-
-  <button class="btn btn-primary btn-block" style="height:50px;background:#131c31">保存为我的专属配方</button>
+  <section class="au-glass au-now-bar">
+    <div class="au-play-circle">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+    </div>
+    <div style="flex:1;">
+      <div style="font-size:13.5px;font-weight:700;color:var(--ink);">正在试听 · 雨夜配方</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums;">12:36 / 45:00</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:3px;height:16px;">
+      <span style="width:2.5px;height:7px;border-radius:2px;background:#4672F0;"></span>
+      <span style="width:2.5px;height:14px;border-radius:2px;background:#4672F0;"></span>
+      <span style="width:2.5px;height:10px;border-radius:2px;background:#4672F0;"></span>
+      <span style="width:2.5px;height:16px;border-radius:2px;background:#4672F0;"></span>
+      <span style="width:2.5px;height:8px;border-radius:2px;background:#4672F0;"></span>
+    </div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5B78" stroke-width="1.8" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+  </section>
 </main>
-<nav class="aurora-dock">
-  <button class="aurora-tab"><i data-icon="moon" style="width:17px;height:17px"></i><span>今晚</span></button>
-  <button class="aurora-tab is-active"><i data-icon="sliders" style="width:17px;height:17px"></i><span>声景</span></button>
-  <button class="aurora-tab"><i data-icon="star" style="width:17px;height:17px"></i><span>报告</span></button>
-  <button class="aurora-tab"><i data-icon="sun" style="width:17px;height:17px"></i><span>唤醒</span></button>
-</nav>
+
+<div class="au-tabbar-wrap">
+  <nav class="au-tabbar">
+    <div class="au-tab">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span>今夜</span>
+    </div>
+    <div class="au-tab is-on">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+      <span>声景</span>
+    </div>
+    <div class="au-tab">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+      <span>报告</span>
+    </div>
+    <div class="au-tab">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+      <span>唤醒</span>
+    </div>
+  </nav>
+</div>

@@ -1,92 +1,108 @@
-<!-- title: 拆封预览页 -->
-<header class="appbar" style="background:transparent">
-  <div class="appbar-left"><button class="icon-btn" style="background:#eef0f5"><i data-icon="chevron-left"></i></button></div>
-  <div class="appbar-title">春日视觉参考</div>
-  <div class="appbar-right"><button class="icon-btn" style="background:#eef0f5"><i data-icon="share"></i></button></div>
-</header>
+<!-- title: 春日视觉参考 -->
+<style>
+  .fp-det-nav { display: flex; align-items: center; justify-content: space-between; padding: 2px 0 4px; }
+  .fp-stack-wrap { position: relative; padding-top: 14px; }
+  .fp-back-1 { position: absolute; left: 26px; right: 90px; top: 0; height: 42px; border-radius: 16px; background: #bce3d4; transform: rotate(-2.4deg); }
+  .fp-back-2 { position: absolute; left: 16px; right: 16px; top: 5px; height: 46px; border-radius: 18px; background: #f3e2b2; transform: rotate(1.4deg); }
+  .fp-cream-card { position: relative; z-index: 3; border-radius: 24px; background: #fdf6e4; border: 1px solid rgba(255,255,255,0.92); box-shadow: 0 14px 30px -14px rgba(32,28,18,0.16); padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+  .fp-sw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .fp-sw-box { height: 64px; border-radius: 14px; border: 1px solid rgba(24,28,36,0.06); }
+  .fp-sw-hex { text-align: center; font-size: 9.5px; font-weight: 600; color: #5b584e; margin-top: 6px; font-family: ui-monospace, monospace; }
+  .fp-tex-strip { height: 74px; border-radius: 14px; overflow: hidden; position: relative; }
+  .fp-tex-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fp-pager { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 13px; font-weight: 600; color: var(--ink); padding: 2px 0; }
+  .fp-dir-card { padding: 12px 15px; display: flex; flex-direction: column; gap: 10px; }
+  .fp-dir-thumbs { display: grid; grid-template-columns: 78px 1fr 1fr; gap: 10px; height: 44px; }
+  .fp-note-card { padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; }
+  .fp-det-actions { position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 10px; z-index: 20; }
+  .fp-act-btn { height: 44px; border-radius: 99px; background: #ffffff; border: 1px solid rgba(24,28,36,0.07); box-shadow: 0 6px 16px -8px rgba(20,24,34,0.12); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .fp-act-btn.is-dark { background: #1b1d22; color: #ffffff; border-color: transparent; }
+</style>
 
-<main class="page" style="gap:16px;padding-bottom:8px">
-  <!-- Clean Minimal Fanned Spread -->
-  <div style="position:relative;height:252px;padding-top:6px">
-    <div style="position:absolute;right:8px;top:18px;width:68%;height:198px;background:linear-gradient(145deg,#d6f5e5,#b7ebd0);border:2px solid #fff;border-radius:22px;padding:14px;transform:rotate(6deg);box-shadow:0 16px 32px -14px rgba(15,22,36,.18)">
-      <span style="font-size:10.5px;font-weight:750;opacity:.55">02 / 09</span>
+<main class="fp-page" style="padding-bottom:74px;gap:10px;">
+  <header class="fp-det-nav">
+    <div class="fp-ic-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
     </div>
+    <span style="font-size:15.5px;font-weight:700;color:var(--ink);">春日视觉参考</span>
+    <div class="fp-ic-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+    </div>
+  </header>
 
-    <article style="position:relative;z-index:2;width:82%;background:linear-gradient(155deg,#fce49c 0%,#f5cb65 100%);border:2.5px solid #fff;border-radius:24px;padding:18px;transform:rotate(-2deg);box-shadow:0 22px 40px -16px rgba(15,22,36,.24)">
-      <div class="spread">
-        <span style="font-size:10.5px;font-weight:750;letter-spacing:.05em;opacity:.55">01 / 09 · PALETTE</span>
-        <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.68)">置顶</span>
+  <!-- Stacked Color Swatch Card -->
+  <section class="fp-stack-wrap">
+    <div class="fp-back-1"></div>
+    <div class="fp-back-2"></div>
+    <div class="fp-cream-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:11.5px;font-weight:600;color:#7a7464;font-variant-numeric:tabular-nums;">01 / 09 · 配色</span>
+        <span style="padding:3px 10px;border-radius:99px;background:#ebeef4;color:#4f5561;font-size:11px;font-weight:600;">置顶</span>
       </div>
-      <h2 style="font-size:19px;font-weight:800;margin-top:10px;color:#171612">暖奶油与磨砂银</h2>
-      <p style="font-size:12px;color:rgba(23,22,18,.68);margin-top:4px;line-height:1.5">高明度毛玻璃前景搭配暖黄探出内页。</p>
 
-      <div class="grid-4" style="gap:8px;margin-top:16px">
-        <div style="height:38px;border-radius:10px;background:#FAFBFD;border:1.5px solid #fff"></div>
-        <div style="height:38px;border-radius:10px;background:#E7EAF0;border:1.5px solid #fff"></div>
-        <div style="height:38px;border-radius:10px;background:#F5CB65;border:1.5px solid #fff"></div>
-        <div style="height:38px;border-radius:10px;background:#111318;border:1.5px solid #fff"></div>
+      <div>
+        <div style="font-size:21px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);">暖奶油与磨砂银</div>
+        <div style="font-size:13px;color:#686357;margin-top:4px;">柔和留白里的明亮层次</div>
       </div>
-    </article>
-  </div>
 
-  <!-- Clean Minimal Card List inside Sleeve -->
-  <div class="spread" style="padding:2px 2px 0">
-    <b style="font-size:14px">袋内卡片</b>
-    <span style="font-size:12px;color:var(--muted)">共 9 张</span>
-  </div>
+      <div class="fp-sw-grid">
+        <div><div class="fp-sw-box" style="background:#f6d979;"></div><div class="fp-sw-hex">#F6D979</div></div>
+        <div><div class="fp-sw-box" style="background:#fff6e3;"></div><div class="fp-sw-hex">#FFF6E3</div></div>
+        <div><div class="fp-sw-box" style="background:#d8dbe0;"></div><div class="fp-sw-hex">#D8DBE0</div></div>
+        <div><div class="fp-sw-box" style="background:#2e2f33;"></div><div class="fp-sw-hex">#2E2F33</div></div>
+      </div>
 
-  <div class="panel is-list">
-    <div class="list">
-      <div class="list-item">
-        <span style="width:28px;height:34px;border-radius:8px;background:#fbe296;border:1.5px solid #fff;box-shadow:var(--shadow-sm);flex:none"></span>
-        <div class="list-main">
-          <span class="list-title">暖奶油与磨砂银对比色</span>
-          <span class="list-sub">4 组 HEX 色值 · 14:20</span>
-        </div>
-        <span class="cnt-pill">当前</span>
-      </div>
-      <div class="list-item">
-        <span style="width:28px;height:34px;border-radius:8px;background:#d6f5e4;border:1.5px solid #fff;box-shadow:var(--shadow-sm);flex:none"></span>
-        <div class="list-main">
-          <span class="list-title">弹簧回弹阻尼参数卡</span>
-          <span class="list-sub">cubic-bezier(.34, 1.56, .64, 1)</span>
-        </div>
-        <i data-icon="chevron-right" class="is-sm" style="color:var(--muted)"></i>
-      </div>
-      <div class="list-item">
-        <span style="width:28px;height:34px;border-radius:8px;background:#daebff;border:1.5px solid #fff;box-shadow:var(--shadow-sm);flex:none"></span>
-        <div class="list-main">
-          <span class="list-title">双层高光描边毛玻璃参数</span>
-          <span class="list-sub">blur(15px) · 1px 亮白内阴影</span>
-        </div>
-        <i data-icon="chevron-right" class="is-sm" style="color:var(--muted)"></i>
-      </div>
-      <div class="list-item">
-        <span style="width:28px;height:34px;border-radius:8px;background:#ffffff;border:1.5px solid #e5e7eb;box-shadow:var(--shadow-sm);flex:none"></span>
-        <div class="list-main">
-          <span class="list-title">卡片圆角与内边距规范</span>
-          <span class="list-sub">外框 22px · 内卡 12px</span>
-        </div>
-        <i data-icon="chevron-right" class="is-sm" style="color:var(--muted)"></i>
-      </div>
-      <div class="list-item">
-        <span style="width:28px;height:34px;border-radius:8px;background:#ffd4cb;border:1.5px solid #fff;box-shadow:var(--shadow-sm);flex:none"></span>
-        <div class="list-main">
-          <span class="list-title">留白呼吸与字阶对比表</span>
-          <span class="list-sub">外边距 18px · 标题 26px</span>
-        </div>
-        <i data-icon="chevron-right" class="is-sm" style="color:var(--muted)"></i>
+      <div class="fp-tex-strip">
+        <img src="/style-assets/paper/warm-cream.png" alt="Warm cream" />
       </div>
     </div>
+  </section>
+
+  <!-- Pagination -->
+  <div class="fp-pager">
+    <span style="color:var(--muted);">‹</span>
+    <span style="font-variant-numeric:tabular-nums;">1 / 9</span>
+    <span style="color:var(--muted);">›</span>
   </div>
+
+  <!-- Pocket Directory Card -->
+  <section class="fp-card fp-dir-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink);">
+      <span>袋内目录 · 9 张</span>
+      <span style="color:var(--muted);font-weight:400;">›</span>
+    </div>
+    <div class="fp-dir-thumbs">
+      <div style="border-radius:10px;background:#faf8f2;border:1px solid rgba(24,28,36,0.06);padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;">
+        <div style="border-radius:4px;background:#f6d979;"></div>
+        <div style="border-radius:4px;background:#fff6e3;"></div>
+        <div style="border-radius:4px;background:#d8dbe0;"></div>
+        <div style="border-radius:4px;background:#2e2f33;"></div>
+      </div>
+      <div style="border-radius:10px;overflow:hidden;"><img src="/style-assets/paper/blossom.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+      <div style="border-radius:10px;overflow:hidden;"><img src="/style-assets/paper/architecture.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+    </div>
+  </section>
+
+  <!-- Annotation Card -->
+  <section class="fp-card fp-note-card">
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--ink);">我的批注</div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:3px;">适合春日专题与轻量工作台。</div>
+    </div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f5561" stroke-width="1.9" stroke-linecap="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+  </section>
 </main>
 
-<!-- Pinned outside <main> so it stays locked to the bottom edge! -->
-<div class="liquid-dock-wrap">
-  <nav class="liquid-bar">
-    <button class="paper-tab is-active"><i data-icon="edit"></i><span>批注</span></button>
-    <button class="paper-tab"><i data-icon="tag"></i><span>贴纸</span></button>
-    <button class="paper-tab"><i data-icon="bookmark"></i><span>移出</span></button>
-    <button class="liquid-add-btn" aria-label="添加卡片"><i data-icon="plus" style="width:18px;height:18px"></i></button>
-  </nav>
+<div class="fp-det-actions">
+  <div class="fp-act-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+    <span>批注</span>
+  </div>
+  <div class="fp-act-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>收藏</span>
+  </div>
+  <div class="fp-act-btn is-dark">
+    <span>› 下一张</span>
+  </div>
 </div>

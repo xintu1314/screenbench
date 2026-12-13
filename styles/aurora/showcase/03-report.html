@@ -1,43 +1,118 @@
-<!-- title: 睡眠分析 -->
-<header class="appbar" style="background:transparent;color:#fff">
-  <div class="appbar-left"><button class="icon-btn" style="background:rgba(255,255,255,.16);color:#fff"><i data-icon="chevron-left"></i></button></div>
-  <div class="appbar-title" style="color:#fff">昨晚睡眠报告</div>
-  <div class="appbar-right"><span style="font-size:12px;color:#9cb5e6">11.20</span></div>
-</header>
-<main class="page" style="gap:16px">
-  <div class="glass-shell">
-    <div class="spread" style="padding:2px 8px;color:#fff">
-      <span style="font-size:12px">总睡眠时长</span>
-      <b class="t-num" style="font-size:16px">7h 48m</b>
-    </div>
-    <div class="glass-inner" style="gap:16px">
-      <div class="grid-3" style="text-align:center">
-        <div><b class="t-num" style="font-size:22px;color:#2f65f5">2h 14m</b><div class="t-caption">深度睡眠</div></div>
-        <div><b class="t-num" style="font-size:22px">1h 52m</b><div class="t-caption">快速眼动</div></div>
-        <div><b class="t-num" style="font-size:22px">54</b><div class="t-caption">静息心率</div></div>
-      </div>
-      <div class="stack" style="--gap:6px">
-        <div style="display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px">
-          <div style="width:16%;background:#94a3b8"></div>
-          <div style="width:30%;background:#2f65f5"></div>
-          <div style="width:24%;background:#7da5ff"></div>
-          <div style="width:18%;background:#2f65f5"></div>
-          <div style="width:12%;background:#cbd5e1"></div>
-        </div>
-        <div class="spread t-caption"><span>23:20 入睡</span><span>03:10 深睡峰值</span><span>07:08 醒来</span></div>
-      </div>
-    </div>
-  </div>
+<!-- title: 昨夜睡眠 -->
+<style>
+  .au-seg { display: flex; align-items: center; padding: 3px; border-radius: 99px; background: rgba(255,255,255,0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.22); gap: 2px; }
+  .au-seg span { width: 32px; height: 25px; border-radius: 99px; display: grid; place-items: center; font-size: 12px; color: rgba(240,245,255,0.85); font-weight: 500; }
+  .au-seg span.is-on { background: #fff; color: #16284e; font-weight: 600; }
+  .au-rep-card { padding: 15px 16px 13px; display: flex; flex-direction: column; gap: 11px; }
+  .au-rep-metrics { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 10px; border-top: 1px solid var(--line); gap: 8px; }
+  .au-insight-card { padding: 12px 15px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .au-7day-sec { padding: 12px 15px 10px; }
+  .au-bars { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; gap: 8px; height: 96px; margin-top: 8px; }
+  .au-bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .au-bar-val { font-size: 10px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .au-bar-pill { width: 17px; border-radius: 7px; background: linear-gradient(180deg, rgba(111,149,247,0.82) 0%, rgba(186,206,252,0.55) 100%); }
+  .au-bar-pill.is-hi { background: linear-gradient(180deg, #4672f0 0%, #7ba0fa 100%); box-shadow: 0 6px 14px -4px rgba(70,114,240,0.45); }
+  .au-bar-day { font-size: 10.5px; color: var(--muted); }
+</style>
 
-  <div class="panel stack" style="background:rgba(255,255,255,.72);backdrop-filter:blur(16px);--gap:10px">
-    <span class="list-title">AI 睡眠洞察</span>
-    <p class="t-caption" style="line-height:1.6">昨晚入睡耗时仅 9 分钟，比上周均值快 14 分钟。冰岛雨夜声景有效缩短了入睡潜伏期，建议今晚保持 23:15 前放下手机。</p>
-  </div>
-  <button class="voice-pill">向睡眠教练提问 ...</button>
+<main class="au-page">
+  <section class="au-hd">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+      <div>
+        <div style="font-size:18px;font-weight:600;line-height:1.15;">昨夜睡眠</div>
+        <div style="font-size:11.5px;color:rgba(226,234,252,0.75);margin-top:2px;">11月20日</div>
+      </div>
+    </div>
+    <div class="au-seg"><span class="is-on">日</span><span>周</span><span>月</span></div>
+  </section>
+
+  <section class="au-glass-strong au-rep-card">
+    <div>
+      <div style="font-size:11.5px;color:var(--muted);">总睡眠时长</div>
+      <div style="font-size:30px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin-top:1px;">7小时48分</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;height:94px;font-size:10px;color:var(--muted);">
+        <span>清醒</span><span>浅睡</span><span>深睡</span><span>快速眼动</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 264 94" width="100%" height="94" fill="none" aria-hidden="true">
+          <line x1="0" y1="10" x2="264" y2="10" stroke="rgba(22,42,86,0.06)" stroke-dasharray="3 3"/>
+          <line x1="0" y1="38" x2="264" y2="38" stroke="rgba(22,42,86,0.06)" stroke-dasharray="3 3"/>
+          <line x1="0" y1="66" x2="264" y2="66" stroke="rgba(22,42,86,0.06)" stroke-dasharray="3 3"/>
+          <line x1="0" y1="88" x2="264" y2="88" stroke="rgba(22,42,86,0.06)" stroke-dasharray="3 3"/>
+          <path d="M6 10 H18 V66 H34 V38 H54 V84 H86 V38 H98 V10 H112 V38 H132 V66 H150 V84 H168 V38 H190 V84 H208 V66 H224 V38 H242 V10 H258" stroke="#537EF6" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums;">
+          <span>23:20</span><span>01:00</span><span>03:00</span><span>05:00</span><span>07:08</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="au-rep-metrics">
+      <div>
+        <div style="font-size:11px;color:var(--muted);">深睡</div>
+        <div style="font-size:14px;font-weight:700;color:#3B66E6;margin-top:2px;">2小时14分</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);">快速眼动</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-top:2px;">1小时52分</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);">静息心率</div>
+        <div style="font-size:14px;font-weight:700;color:var(--ink);margin-top:2px;">54 bpm</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="au-glass au-insight-card">
+    <div style="display:flex;gap:10px;align-items:flex-start;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E3056" stroke-width="1.8" stroke-linecap="round" style="margin-top:2px;flex:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink);">睡眠洞察</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4;">昨晚入睡用时 9 分钟，比上周平均缩短 5 分钟。</div>
+      </div>
+    </div>
+    <span style="font-size:11px;color:var(--muted);white-space:nowrap;">展开 ⌄</span>
+  </section>
+
+  <section class="au-glass au-7day-sec">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-size:14px;font-weight:700;color:var(--ink);">近七日睡眠</span>
+      <span style="font-size:11.5px;font-weight:600;color:#3E6AE8;">问问睡眠助手 →</span>
+    </div>
+
+    <div class="au-bars">
+      <div class="au-bar-col"><span class="au-bar-val">7:22</span><div class="au-bar-pill" style="height:48px;"></div><span class="au-bar-day">周一</span></div>
+      <div class="au-bar-col"><span class="au-bar-val">6:48</span><div class="au-bar-pill" style="height:40px;"></div><span class="au-bar-day">周二</span></div>
+      <div class="au-bar-col"><span class="au-bar-val">7:36</span><div class="au-bar-pill" style="height:52px;"></div><span class="au-bar-day">周三</span></div>
+      <div class="au-bar-col"><span class="au-bar-val">7:10</span><div class="au-bar-pill" style="height:45px;"></div><span class="au-bar-day">周四</span></div>
+      <div class="au-bar-col"><span class="au-bar-val">7:48</span><div class="au-bar-pill" style="height:58px;"></div><span class="au-bar-day">周五</span></div>
+      <div class="au-bar-col"><span class="au-bar-val">7:20</span><div class="au-bar-pill" style="height:47px;"></div><span class="au-bar-day">周六</span></div>
+      <div class="au-bar-col"><span class="au-bar-val" style="color:#3B66E6;font-weight:600;">7:48</span><div class="au-bar-pill is-hi" style="height:60px;"></div><span class="au-bar-day" style="color:var(--ink);font-weight:600;">周日</span></div>
+    </div>
+  </section>
 </main>
-<nav class="aurora-dock">
-  <button class="aurora-tab"><i data-icon="moon" style="width:17px;height:17px"></i><span>今晚</span></button>
-  <button class="aurora-tab"><i data-icon="sliders" style="width:17px;height:17px"></i><span>声景</span></button>
-  <button class="aurora-tab is-active"><i data-icon="star" style="width:17px;height:17px"></i><span>报告</span></button>
-  <button class="aurora-tab"><i data-icon="sun" style="width:17px;height:17px"></i><span>唤醒</span></button>
-</nav>
+
+<div class="au-tabbar-wrap">
+  <nav class="au-tabbar">
+    <div class="au-tab">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span>今夜</span>
+    </div>
+    <div class="au-tab">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+      <span>声景</span>
+    </div>
+    <div class="au-tab is-on">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+      <span>报告</span>
+    </div>
+    <div class="au-tab">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+      <span>唤醒</span>
+    </div>
+  </nav>
+</div>

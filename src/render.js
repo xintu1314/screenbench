@@ -158,9 +158,14 @@ export function renderScreen({ styleId, fragment, interactive = false, project =
   const tok = splitFontImports(styleFile(styleId, 'tokens.css'));
   const safeStyleComment = String(styleId || '').replace(/[^a-z0-9_-]/gi, '');
   let platform = 'mobile';
+  let viewport = '';
   try {
     const metaRaw = styleFile(styleId, 'meta.json');
-    if (metaRaw) platform = JSON.parse(metaRaw)?.platform || 'mobile';
+    if (metaRaw) {
+      const parsed = JSON.parse(metaRaw);
+      platform = parsed?.platform || 'mobile';
+      viewport = parsed?.viewport || '';
+    }
   } catch {}
   if (platform === 'watch') {
     return `<!doctype html>
@@ -177,7 +182,41 @@ ${sanitizeCssBlock(expanded.css)}
 html,body{width:410px;height:502px;overflow:hidden;margin:0;padding:0}</style></head>
 <body>${body}${MICRO_JS}${CANVAS_BRIDGE}${interactive ? INSPECTOR : ''}</body></html>`;
   }
-  if (['dashboard', 'web', 'game', 'datascreen'].includes(platform)) {
+  if (platform === 'fold') {
+    const isUnfolded = viewport === '1180x900' || body.includes('class="fu-shell"');
+    const isFlex = !isUnfolded && body.includes('class="ff-shell"');
+    const fw = isUnfolded ? 1180 : isFlex ? 590 : 466;
+    const fh = isUnfolded ? 900 : 678;
+    return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${tok.links}
+<style>${sanitizeCssBlock(baseCss())}
+/* ---- style: ${safeStyleComment} (fold ${fw}x${fh}) ---- */
+${tok.css}
+/* ---- project custom tokens ---- */
+${customTokens}
+/* ---- components css ---- */
+${sanitizeCssBlock(expanded.css)}
+html,body{width:${fw}px;height:${fh}px;overflow:hidden;margin:0;padding:0}</style></head>
+<body>${body}${MICRO_JS}${CANVAS_BRIDGE}${interactive ? INSPECTOR : ''}</body></html>`;
+  }
+  if (platform === 'web') {
+    return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+${tok.links}
+<style>${sanitizeCssBlock(baseCss())}
+/* ---- style: ${safeStyleComment} (web) ---- */
+${tok.css}
+/* ---- project custom tokens ---- */
+${customTokens}
+/* ---- components css ---- */
+${sanitizeCssBlock(expanded.css)}
+html,body{width:1280px;min-height:800px;height:auto;overflow-x:hidden;margin:0;padding:0}</style></head>
+<body>${body}${MICRO_JS}${CANVAS_BRIDGE}${interactive ? INSPECTOR : ''}</body></html>`;
+  }
+  if (['dashboard', 'game', 'datascreen'].includes(platform)) {
     return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

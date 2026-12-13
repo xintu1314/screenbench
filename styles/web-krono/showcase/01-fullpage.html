@@ -1,0 +1,964 @@
+<!-- title: KRONO · 声学黑胶高定摄影动效长页 -->
+<style>
+html.is-reel, html.is-reel body {
+  height: 800px !important;
+  overflow: hidden !important;
+}
+html.is-reel .kr-page { will-change: transform; }
+
+/* ===== 01 · FULL-BLEED CINEMA HERO (860px) ===== */
+.h-sec {
+  position: relative;
+  width: 1280px;
+  height: 860px;
+  overflow: hidden;
+  --bg: #0A0A0C;
+  --fg: #F5F2EA;
+  --sub: rgba(245, 242, 234, 0.56);
+  --acc: #DFB958;
+  --rule: rgba(245, 242, 234, 0.16);
+  background: var(--bg);
+  color: var(--fg);
+  transition: color 0.35s ease;
+}
+.h-sec.is-light {
+  --bg: #F3EFE6;
+  --fg: #121214;
+  --sub: rgba(18, 18, 20, 0.54);
+  --acc: #121214;
+  --rule: rgba(18, 18, 20, 0.14);
+}
+.h-photo-wrap {
+  position: absolute;
+  inset: -24px;
+  z-index: 2;
+  will-change: transform;
+}
+.h-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  transition: opacity 0.4s ease, transform 1.2s var(--kr-ease-expo);
+}
+.h-photo.is-alt { opacity: 0; object-fit: contain; padding: 64px 120px 80px; background: #F3EFE6; }
+.h-sec.is-light .h-photo.is-main { opacity: 0; }
+.h-sec.is-light .h-photo.is-alt { opacity: 1; }
+
+.h-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10,10,12,0.58) 0%, rgba(10,10,12,0.02) 28%, rgba(10,10,12,0.06) 62%, rgba(10,10,12,0.82) 100%);
+  transition: opacity 0.4s ease;
+}
+.h-sec.is-light .h-scrim { opacity: 0; }
+
+/* Sculptural background ghost wordmark */
+.h-ghost {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  font-family: var(--kr-disp);
+  font-size: 310px;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 242, 234, 0.13);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.h-sec.is-light .h-ghost {
+  -webkit-text-stroke-color: rgba(18, 18, 20, 0.09);
+}
+
+#krWave {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  width: 1280px;
+  height: 860px;
+  pointer-events: none;
+}
+
+.h-front {
+  position: relative;
+  z-index: 24;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.h-nav {
+  height: 76px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.h-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--kr-disp);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+.h-links {
+  display: flex;
+  gap: 36px;
+  font-family: var(--kr-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.h-links a { color: inherit; text-decoration: none; opacity: 0.72; }
+.h-links a:hover { opacity: 1; }
+.h-acts { display: flex; gap: 10px; align-items: center; }
+.h-btn {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--kr-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.22s, color 0.22s, border-color 0.22s;
+}
+.h-btn.is-solid {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.h-bottom {
+  padding: 0 48px 34px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.h-word-hit {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--fg);
+  cursor: pointer;
+}
+.h-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--kr-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acc);
+  margin-bottom: 8px;
+}
+.h-eyebrow i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+.h-bigword {
+  display: block;
+  font-family: var(--kr-disp);
+  font-size: 128px;
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transition: transform 0.35s var(--kr-ease-expo);
+}
+.h-word-hit:hover .h-bigword { transform: translateX(6px); }
+
+.h-meta-right {
+  text-align: right;
+  font-family: var(--kr-mono);
+  font-size: 11.5px;
+  line-height: 1.8;
+  letter-spacing: 0.1em;
+  color: var(--sub);
+  padding-bottom: 6px;
+}
+.h-meta-right strong { color: var(--fg); font-weight: 500; }
+
+/* ===== 02 · FULL-BLEED MACRO CRAFT CINEMA (860px) ===== */
+.m-sec {
+  position: relative;
+  width: 1280px;
+  height: 860px;
+  overflow: hidden;
+  background: #080809;
+  color: #F5F2EA;
+}
+.m-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  transition: transform 0.9s var(--kr-ease-expo), object-position 0.9s var(--kr-ease-expo);
+}
+.m-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8,8,9,0.92) 0%, rgba(8,8,9,0.68) 42%, rgba(8,8,9,0.12) 76%, rgba(8,8,9,0.28) 100%);
+}
+.m-content {
+  position: relative;
+  z-index: 6;
+  height: 100%;
+  padding: 68px 56px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 590px;
+}
+.m-kicker {
+  font-family: var(--kr-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #DFB958;
+  text-transform: uppercase;
+}
+.m-title {
+  margin-top: 16px;
+  font-family: var(--kr-disp);
+  font-size: 94px;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.m-serif {
+  margin-top: 18px;
+  font-family: var(--kr-serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.5;
+  color: rgba(245, 242, 234, 0.72);
+  max-width: 440px;
+}
+.m-specs {
+  border-top: 1px solid rgba(245, 242, 234, 0.18);
+}
+.m-spec-btn {
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(245, 242, 234, 0.14);
+  background: none;
+  color: rgba(245, 242, 234, 0.56);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s, padding-left 0.3s var(--kr-ease-expo);
+}
+.m-spec-btn:hover,
+.m-spec-btn.is-on {
+  color: #F5F2EA;
+  padding-left: 10px;
+}
+.m-spec-btn.is-on .m-spec-idx { color: #DFB958; }
+.m-spec-idx {
+  font-family: var(--kr-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  margin-right: 14px;
+}
+.m-spec-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.m-spec-val {
+  font-family: var(--kr-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* ===== 03 · ARCHIVAL LOOKBOOK & MOTION-BLUR RAIL (860px) ===== */
+.g-sec {
+  position: relative;
+  width: 1280px;
+  height: 860px;
+  overflow: hidden;
+  background: #F3EFE6;
+  color: #141515;
+  padding: 54px 0 36px;
+}
+.g-head {
+  padding: 0 56px 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.g-kicker {
+  font-family: var(--kr-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(20, 21, 21, 0.48);
+}
+.g-title {
+  margin-top: 8px;
+  font-family: var(--kr-disp);
+  font-size: 68px;
+  line-height: 0.9;
+}
+.g-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--kr-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(20, 21, 21, 0.56);
+}
+.g-arr {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 21, 21, 0.22);
+  background: transparent;
+  color: #141515;
+  cursor: pointer;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+.g-arr:hover { background: #141515; color: #F3EFE6; }
+
+.g-viewport {
+  position: relative;
+  width: 1280px;
+  height: 616px;
+  overflow: hidden;
+  cursor: grab;
+  padding: 0 56px;
+}
+.g-viewport.is-drag { cursor: grabbing; }
+.g-track {
+  display: flex;
+  gap: 36px;
+  will-change: transform;
+}
+.g-track.is-blur { filter: url('#krBlurX'); }
+
+/* Borderless Studio Lookbook Plate — NO clunky white card boxes! */
+.g-plate {
+  flex: none;
+  width: 520px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.g-img-frame {
+  width: 520px;
+  height: 468px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background: #ECE7DC;
+}
+.g-img-frame.is-dark { background: #0A0A0C; }
+.g-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--kr-ease-expo);
+}
+.g-plate:hover .g-img-frame img { transform: scale(1.045); }
+.g-plate-bar {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(20, 21, 21, 0.16);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.g-plate-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.g-plate-sub {
+  font-family: var(--kr-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: rgba(20, 21, 21, 0.56);
+}
+
+/* OFFFORM-grade Editorial Spec Drawer */
+.g-drawer-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(14, 14, 16, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.g-drawer-bg.is-open { opacity: 1; pointer-events: auto; }
+.g-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  width: 460px;
+  background: #FFFFFF;
+  color: #141515;
+  padding: 36px 38px;
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.65s var(--kr-ease-drawer);
+}
+.g-drawer.is-open { transform: translate3d(0, 0, 0); }
+.g-dr-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--kr-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.g-dr-close { border: 0; background: none; font: inherit; cursor: pointer; color: #141515; }
+.g-dr-name { margin-top: 34px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+.g-dr-price { margin-top: 6px; font-family: var(--kr-mono); font-size: 19px; }
+.g-dr-desc { margin-top: 18px; font-size: 14px; line-height: 1.7; color: #4A4A48; }
+.g-dr-specs { margin-top: 26px; border-top: 1px solid rgba(20, 21, 21, 0.14); }
+.g-dr-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(20, 21, 21, 0.1);
+  font-size: 13px;
+}
+.g-dr-row span { color: #6B6B68; font-family: var(--kr-mono); font-size: 11px; }
+.g-dr-add {
+  margin-top: auto;
+  height: 50px;
+  border: 0;
+  background: #141515;
+  color: #F3EFE6;
+  font-family: var(--kr-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ===== 04 · ARCHITECTURAL FINALE & SWISS FOOTER (860px) ===== */
+.f-sec {
+  position: relative;
+  width: 1280px;
+  height: 860px;
+  overflow: hidden;
+  background: #0A0A0C;
+  color: #F5F2EA;
+  display: flex;
+  flex-direction: column;
+}
+.f-top {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+.f-photo-col {
+  position: relative;
+  overflow: hidden;
+  background: #0A0A0C;
+}
+.f-photo-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease, transform 0.8s var(--kr-ease-expo);
+}
+.f-photo-col.is-paper { background: #F3EFE6; }
+.f-photo-col.is-paper img { object-fit: contain; padding: 26px 40px; }
+.f-order-col {
+  padding: 52px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid rgba(245, 242, 234, 0.12);
+}
+.f-title {
+  font-family: var(--kr-disp);
+  font-size: 58px;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.f-rows {
+  margin-top: 24px;
+  border-top: 1px solid rgba(245, 242, 234, 0.16);
+}
+.f-row-btn {
+  width: 100%;
+  padding: 15px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(245, 242, 234, 0.14);
+  background: none;
+  color: rgba(245, 242, 234, 0.54);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 14.5px;
+  transition: color 0.2s;
+}
+.f-row-btn.is-on { color: #F5F2EA; }
+.f-row-btn.is-on b { color: #DFB958; }
+.f-cta {
+  margin-top: 24px;
+  height: 52px;
+  width: 100%;
+  border: 0;
+  background: #DFB958;
+  color: #0A0A0C;
+  font-family: var(--kr-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.f-footer {
+  height: 350px;
+  background: #F3EFE6;
+  color: #141515;
+  padding: 36px 56px 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.f-f-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 32px;
+}
+.f-manifesto {
+  font-family: var(--kr-serif);
+  font-size: 17px;
+  line-height: 1.58;
+  color: #222322;
+  max-width: 360px;
+}
+.f-col h3 {
+  font-family: var(--kr-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.f-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #4A4B49;
+}
+.f-news {
+  display: flex;
+  border-bottom: 1.5px solid #141515;
+  padding-bottom: 6px;
+  margin-top: 8px;
+}
+.f-news input {
+  flex: 1;
+  border: 0;
+  background: none;
+  outline: none;
+  font-family: var(--kr-mono);
+  font-size: 11.5px;
+  color: #141515;
+}
+.f-news button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--kr-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.f-bot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-top: 1px solid rgba(20, 21, 21, 0.14);
+  padding-top: 14px;
+}
+.f-wordmark {
+  font-family: var(--kr-disp);
+  font-size: 82px;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+}
+.f-legal {
+  font-family: var(--kr-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #555654;
+  text-align: right;
+}
+</style>
+
+<div class="kr-page" id="krPage">
+  <!-- 01 · FULL-BLEED STUDIO HERO -->
+  <section class="h-sec" id="hero">
+    <div class="h-photo-wrap" id="hPhotoWrap">
+      <img class="h-photo is-main" src="/style-assets/web-krono/hero-obsidian.webp" alt="KRONO Obsidian Turntable">
+      <img class="h-photo is-alt" src="/style-assets/web-krono/titanium.webp" alt="KRONO Brushed Titanium Turntable">
+    </div>
+    <div class="h-ghost" aria-hidden="true">KRONO 01</div>
+    <div class="h-scrim"></div>
+    <canvas id="krWave" width="1280" height="860"></canvas>
+
+    <div class="h-front">
+      <header class="h-nav">
+        <div class="h-brand"><span>KRONO®</span></div>
+        <nav class="h-links">
+          <a href="#macro">CRAFT</a>
+          <a href="#gallery">EDITIONS</a>
+          <a href="#order">RESERVE</a>
+        </nav>
+        <div class="h-acts">
+          <button type="button" class="h-btn" id="hInvertBtn">INVERT · 液态反相</button>
+          <button type="button" class="h-btn is-solid" id="hResTop">EDITION 001 →</button>
+        </div>
+      </header>
+
+      <div class="h-bottom">
+        <button type="button" class="h-word-hit" id="hWordHit" title="点击触发液态波浪切昼夜">
+          <span class="h-eyebrow"><i></i><span id="hSubTag">SERIES 01 · CLICK TO INVERT FINISH</span></span>
+          <span class="h-bigword" id="hBigWord">OBSIDIAN</span>
+        </button>
+        <div class="h-meta-right">
+          <div><strong>CNC 6061-T6 SOLID BILLET</strong> · 14.2 KG</div>
+          <div>33⅓ / 45 RPM · 108 dB SNR · <strong>¥12,800</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="kr-grain"></div>
+  </section>
+
+  <!-- 02 · FULL-BLEED MACRO CRAFT -->
+  <section class="m-sec" id="macro">
+    <img class="m-photo" id="mPhoto" src="/style-assets/web-krono/macro-arm.webp" alt="Precision CNC Tonearm Macro">
+    <div class="m-scrim"></div>
+    <div class="m-content">
+      <div>
+        <div class="m-kicker">02 / ACOUSTIC ENGINEERING</div>
+        <h2 class="m-title">ZERO<br>RESONANCE.</h2>
+        <p class="m-serif">Machined from a single 32kg block of aerospace aluminum. Every micron tuned for analog silence.</p>
+      </div>
+      <div class="m-specs" id="mSpecs">
+        <button type="button" class="m-spec-btn is-on" data-pos="62% 50%" data-scale="1.02">
+          <span><em class="m-spec-idx">01</em><span class="m-spec-name">蓝宝石万向节与实心黄铜套环</span></span>
+          <span class="m-spec-val">0.8G TRACKING</span>
+        </button>
+        <button type="button" class="m-spec-btn" data-pos="42% 62%" data-scale="1.18">
+          <span><em class="m-spec-idx">02</em><span class="m-spec-name">高惯量阻尼唱盘与微沟槽拾音</span></span>
+          <span class="m-spec-val">0.02% WOW</span>
+        </button>
+        <button type="button" class="m-spec-btn" data-pos="76% 36%" data-scale="1.22">
+          <span><em class="m-spec-idx">03</em><span class="m-spec-name">内置 60W 全分立甲类模拟唱放</span></span>
+          <span class="m-spec-val">108 dB SNR</span>
+        </button>
+      </div>
+    </div>
+    <div class="kr-grain"></div>
+  </section>
+
+  <!-- 03 · WARM ARCHIVAL LOOKBOOK + MOTION BLUR -->
+  <section class="g-sec" id="gallery">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="krBlurX" x="-15%" y="0%" width="130%" height="100%">
+        <feGaussianBlur id="krBlurNode" stdDeviation="0 0"/>
+      </filter>
+    </svg>
+    <div class="g-head">
+      <div>
+        <div class="g-kicker">03 / ARCHIVE EDITIONS · KINETIC MOTION BLUR</div>
+        <h2 class="g-title">THREE FINISHES.</h2>
+      </div>
+      <div class="g-ctrl">
+        <span id="gBagStat">RESERVATIONS (0)</span>
+        <button type="button" class="g-arr" id="gPrev">←</button>
+        <button type="button" class="g-arr" id="gNext">→</button>
+      </div>
+    </div>
+    <div class="g-viewport" id="gViewport">
+      <div class="g-track" id="gTrack"></div>
+    </div>
+    <div class="g-drawer-bg" id="gDrawerBg"></div>
+    <aside class="g-drawer" id="gDrawer">
+      <div class="g-dr-top"><span id="gDrCode">EDITION 01</span><button type="button" class="g-dr-close" id="gDrClose">CLOSE ×</button></div>
+      <h3 class="g-dr-name" id="gDrName"></h3>
+      <div class="g-dr-price" id="gDrPrice"></div>
+      <p class="g-dr-desc" id="gDrDesc"></p>
+      <div class="g-dr-specs" id="gDrSpecs"></div>
+      <button type="button" class="g-dr-add" id="gDrAdd">加入预约清单 · ADD TO LIST</button>
+    </aside>
+  </section>
+
+  <!-- 04 · ARCHITECTURAL FINALE & SWISS FOOTER -->
+  <section class="f-sec" id="order">
+    <div class="f-top">
+      <div class="f-photo-col" id="fPhotoCol">
+        <img id="fPreviewImg" src="/style-assets/web-krono/hero-obsidian.webp" alt="Selected KRONO Edition">
+      </div>
+      <div class="f-order-col">
+        <div>
+          <div class="m-kicker">04 / BESPOKE ALLOCATION</div>
+          <h2 class="f-title" style="margin-top:10px">SERIES 01.<br>500 NUMBERED.</h2>
+          <div class="f-rows" id="fRows">
+            <button type="button" class="f-row-btn is-on" data-img="/style-assets/web-krono/hero-obsidian.webp" data-paper="0" data-price="¥12,800">
+              <span>01 · 曜石黑阳极铝 Obsidian</span><b>¥12,800</b>
+            </button>
+            <button type="button" class="f-row-btn" data-img="/style-assets/web-krono/titanium.webp" data-paper="1" data-price="¥14,800">
+              <span>02 · 拉丝暖钛金 Titanium</span><b>¥14,800</b>
+            </button>
+            <button type="button" class="f-row-btn" data-img="/style-assets/web-krono/porcelain.webp" data-paper="1" data-price="¥13,800">
+              <span>03 · 微弧陶瓷白 Porcelain</span><b>¥13,800</b>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="f-cta" id="fCtaBtn">RESERVE EDITION 001 — ¥12,800 →</button>
+      </div>
+    </div>
+
+    <footer class="f-footer">
+      <span class="kr-cross" style="left:20px;top:20px;color:#141515"></span>
+      <span class="kr-cross" style="right:20px;top:20px;color:#141515"></span>
+      <div class="f-f-grid">
+        <p class="f-manifesto">We don't build disposable gadgets. KRONO crafts heirloom acoustic instruments meant to be heard, touched, and passed down.</p>
+        <div class="f-col"><h3>ACOUSTICS</h3><ul><li>Series 01 Monolith</li><li>Sapphire Tonearm</li><li>Lab Measurements</li></ul></div>
+        <div class="f-col"><h3>ATELIER</h3><ul><li>Tokyo Listening Room</li><li>Zürich Engineering</li><li>Private Audition</li></ul></div>
+        <div class="f-col">
+          <h3>DISPATCH LIST</h3>
+          <form class="f-news" id="fNewsForm">
+            <input id="fEmail" type="email" placeholder="YOUR EMAIL ADDRESS">
+            <button type="submit">JOIN →</button>
+          </form>
+        </div>
+      </div>
+      <div class="f-bot">
+        <div class="f-wordmark">KRONO®</div>
+        <div class="f-legal"><div>© 2026 KRONO ACOUSTICS AG · ALL RIGHTS RESERVED</div><div style="margin-top:4px">SCREENBENCH WEB DESIGN SYSTEM · FREE</div></div>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<script>
+(() => {
+  const isReel = new URLSearchParams(location.search).get('reel') === '1';
+  if (isReel) document.documentElement.classList.add('is-reel');
+  const page = document.getElementById('krPage');
+
+  // ===== 1. HERO PARALLAX + LIQUID WAVE PHASE INVERSION =====
+  const heroSec = document.getElementById('hero');
+  const photoWrap = document.getElementById('hPhotoWrap');
+  const wcv = document.getElementById('krWave');
+  const wctx = wcv.getContext('2d');
+  const bigWord = document.getElementById('hBigWord');
+  let isLight = false, wave = null, px = 0, py = 0, tx = 0, ty = 0;
+
+  function applyPhase(light) {
+    isLight = light;
+    heroSec.classList.toggle('is-light', light);
+    bigWord.textContent = light ? 'TITANIUM' : 'OBSIDIAN';
+  }
+  function triggerWave() {
+    if (wave) return;
+    const nextLight = !isLight;
+    wave = { start: performance.now(), dur: 880, nextLight, flipped: false, color: nextLight ? '#F3EFE6' : '#0A0A0C' };
+  }
+  document.getElementById('hWordHit').addEventListener('click', triggerWave);
+  document.getElementById('hInvertBtn').addEventListener('click', triggerWave);
+  heroSec.addEventListener('pointermove', (e) => {
+    const r = heroSec.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 18;
+    ty = ((e.clientY - r.top) / r.height - 0.5) * 14;
+  });
+
+  function easeIO(t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function drawWave(now) {
+    wctx.clearRect(0, 0, 1280, 860);
+    if (!wave) return;
+    const p = Math.min(1, (now - wave.start) / wave.dur);
+    if (!wave.flipped && p >= 0.48) { wave.flipped = true; applyPhase(wave.nextLight); }
+    const lead = Math.min(1, p / 0.54), trail = p > 0.46 ? (p - 0.46) / 0.54 : 0;
+    const xL = easeIO(lead) * 1440 - 80, xT = easeIO(trail) * 1440 - 80;
+    wctx.fillStyle = wave.color; wctx.beginPath();
+    for (let y = 0; y <= 860; y += 20) {
+      const x = xL + Math.sin(y * 0.0085 + p * 7.2) * 48 * Math.sin(lead * Math.PI);
+      if (y === 0) wctx.moveTo(x, y); else wctx.lineTo(x, y);
+    }
+    for (let y = 860; y >= 0; y -= 20) {
+      wctx.lineTo(xT + Math.sin(y * 0.009 - p * 6.4) * 44 * Math.sin(trail * Math.PI), y);
+    }
+    wctx.closePath(); wctx.fill();
+    if (p >= 1) wave = null;
+  }
+
+  // ===== 2. MACRO LENS FOCUS SWITCHER =====
+  const mPhoto = document.getElementById('mPhoto');
+  document.querySelectorAll('.m-spec-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.m-spec-btn').forEach((b) => b.classList.toggle('is-on', b === btn));
+      mPhoto.style.objectPosition = btn.dataset.pos;
+      mPhoto.style.transform = `scale(${btn.dataset.scale})`;
+    });
+  });
+
+  // ===== 3. ARCHIVAL LOOKBOOK RAIL + DIRECTIONAL MOTION BLUR =====
+  const EDITIONS = [
+    { code: 'ED.01', name: 'Brushed Titanium · 暖钛金', sub: 'SWISS LINEAR BRUSH · 500 UNITS', price: '¥14,800', img: '/style-assets/web-krono/titanium.webp', dark: false, finish: '手工直线拉丝暖钛金', weight: '14.6 kg', desc: '整块 6061-T6 铝合金经瑞士钟表级直线拉丝，在自然光下呈现温润香槟金属光泽。' },
+    { code: 'ED.02', name: 'Porcelain Ceramic · 陶瓷白', sub: 'MICRO-ARC MATTE CERAMIC', price: '¥13,800', img: '/style-assets/web-krono/porcelain.webp', dark: false, finish: '微弧氧化哑光陶瓷', weight: '14.3 kg', desc: '哑光骨瓷质感与拉丝原色铝顶板碰撞，完美融入极简建筑居住空间。' },
+    { code: 'ED.03', name: 'Obsidian Anodized · 曜石黑', sub: '220-GRIT BEAD BLASTED', price: '¥12,800', img: '/style-assets/web-krono/hero-obsidian.webp', dark: true, finish: '硬质阳极曜石黑', weight: '14.2 kg', desc: '深邃吸光的暗黑工业雕塑，配备实心黄铜中心镇压器与碳纤维 S 型唱臂。' },
+  ];
+  const track = document.getElementById('gTrack');
+  const viewport = document.getElementById('gViewport');
+  const blurNode = document.getElementById('krBlurNode');
+  const drawer = document.getElementById('gDrawer');
+  const drawerBg = document.getElementById('gDrawerBg');
+  let bagCount = 0;
+
+  EDITIONS.forEach((ed, i) => {
+    const el = document.createElement('article');
+    el.className = 'g-plate'; el.dataset.idx = String(i);
+    el.innerHTML = `<div class="g-img-frame${ed.dark ? ' is-dark' : ''}"><img src="${ed.img}" alt="${ed.name}" draggable="false"></div>
+      <div class="g-plate-bar"><div><div class="g-plate-name">${ed.name}</div><div class="g-plate-sub">${ed.sub}</div></div><strong>${ed.price}</strong></div>`;
+    track.appendChild(el);
+  });
+
+  let curX = 0, tgtX = 0, velX = 0, dragging = false, startX = 0, baseTgt = 0, moved = false;
+  viewport.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || isReel) return;
+    dragging = true; moved = false; startX = e.clientX; baseTgt = tgtX;
+    viewport.classList.add('is-drag'); viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX; if (Math.abs(dx) > 6) moved = true;
+    tgtX = Math.max(-520, Math.min(0, baseTgt + dx * 1.15));
+  });
+  function endDrag(e) {
+    if (!dragging) return; dragging = false; viewport.classList.remove('is-drag');
+    if (!moved) { const p = e.target.closest('.g-plate'); if (p) openDrawer(Number(p.dataset.idx)); }
+  }
+  viewport.addEventListener('pointerup', endDrag); viewport.addEventListener('pointercancel', endDrag);
+  document.getElementById('gPrev').addEventListener('click', () => { tgtX = Math.min(0, tgtX + 460); });
+  document.getElementById('gNext').addEventListener('click', () => { tgtX = Math.max(-520, tgtX - 460); });
+
+  function openDrawer(idx) {
+    const ed = EDITIONS[idx];
+    document.getElementById('gDrCode').textContent = `${ed.code} · KRONO SERIES 01`;
+    document.getElementById('gDrName').textContent = ed.name;
+    document.getElementById('gDrPrice').textContent = ed.price;
+    document.getElementById('gDrDesc').textContent = ed.desc;
+    document.getElementById('gDrSpecs').innerHTML = `<div class="g-dr-row"><span>FINISH</span><b>${ed.finish}</b></div><div class="g-dr-row"><span>WEIGHT</span><b>${ed.weight}</b></div><div class="g-dr-row"><span>AMPLIFIER</span><b>60W × 2 Pure Class-A</b></div>`;
+    drawer.classList.add('is-open'); drawerBg.classList.add('is-open');
+  }
+  function closeDrawer() { drawer.classList.remove('is-open'); drawerBg.classList.remove('is-open'); }
+  document.getElementById('gDrClose').addEventListener('click', closeDrawer);
+  drawerBg.addEventListener('click', closeDrawer);
+  document.getElementById('gDrAdd').addEventListener('click', (e) => {
+    bagCount += 1; document.getElementById('gBagStat').textContent = `RESERVATIONS (${bagCount})`;
+    e.currentTarget.textContent = `ADDED · 已加入预约 (${bagCount}) ✓`;
+    setTimeout(() => { e.currentTarget.textContent = '加入预约清单 · ADD TO LIST'; }, 1600);
+  });
+
+  // ===== 4. FINALE EDITION SWITCHER =====
+  const fCol = document.getElementById('fPhotoCol');
+  const fImg = document.getElementById('fPreviewImg');
+  const fCta = document.getElementById('fCtaBtn');
+  document.querySelectorAll('.f-row-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.f-row-btn').forEach((b) => b.classList.toggle('is-on', b === btn));
+      fImg.src = btn.dataset.img;
+      fCol.classList.toggle('is-paper', btn.dataset.paper === '1');
+      fCta.textContent = `RESERVE EDITION 001 — ${btn.dataset.price} →`;
+    });
+  });
+
+  // ===== CINEMATIC REEL MODE (?reel=1 for #web Gallery Cards) =====
+  let reelStart = performance.now(), step = -1, curY = 0;
+  function updateReel(now) {
+    if (!isReel) return;
+    const t = ((now - reelStart) / 1000) % 11.4;
+    let tgtY = 0;
+    if (t < 2.8) {
+      tgtY = 0;
+      if (t > 1.1 && step !== 1) { step = 1; triggerWave(); }
+    } else if (t < 5.6) {
+      tgtY = easeIO(Math.min(1, (t - 2.8) / 0.85)) * 860;
+      if (t > 3.7 && step !== 2) { step = 2; mPhoto.style.transform = 'scale(1.16)'; }
+    } else if (t < 8.6) {
+      tgtY = 860 + easeIO(Math.min(1, (t - 5.6) / 0.85)) * 860;
+      if (t > 6.3 && step !== 3) { step = 3; tgtX = -480; }
+      if (t > 7.5 && step !== 31) { step = 31; tgtX = -40; }
+    } else if (t < 10.6) {
+      tgtY = 1720 + easeIO(Math.min(1, (t - 8.6) / 0.85)) * 920;
+      if (step !== 4) { step = 4; if (isLight) applyPhase(false); mPhoto.style.transform = 'scale(1.02)'; }
+    } else {
+      tgtY = (1 - easeIO(Math.min(1, (t - 10.6) / 0.8))) * 2640;
+      if (step !== 0) { step = 0; tgtX = 0; }
+    }
+    curY += (tgtY - curY) * 0.14;
+    page.style.transform = `translate3d(0, ${-curY.toFixed(1)}px, 0)`;
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    updateReel(now);
+
+    // Subtle cinema Ken Burns + pointer parallax on Hero photo
+    px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+    const kb = 1.03 + 0.025 * Math.sin(now * 0.00055);
+    photoWrap.style.transform = `translate3d(${-px.toFixed(1)}px, ${-py.toFixed(1)}px, 0) scale(${kb.toFixed(4)})`;
+    drawWave(now);
+
+    // 240Hz spring + directional motion blur on Lookbook rail
+    const gk = dragging ? 260 : 88, gc = dragging ? 30 : 16;
+    for (let left = dt; left > 0; left -= 1 / 240) {
+      const h = Math.min(1 / 240, left);
+      velX += (-gk * (curX - tgtX) - gc * velX) * h;
+      curX += velX * h;
+    }
+    track.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
+    const blurAmt = Math.min(8, Math.abs(velX) / 240);
+    if (blurAmt > 0.35) { blurNode.setAttribute('stdDeviation', `${blurAmt.toFixed(1)} 0`); track.classList.add('is-blur'); }
+    else track.classList.remove('is-blur');
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>

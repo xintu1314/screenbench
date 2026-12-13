@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#232;&#180;&#180;&#231;&#186;&#184; / Camera" filter="url(#filter0_d_0_96)">
+<path id="Vector" d="M7 17H19L23 10H41L45 17H57V51H7V17Z" fill="#E9AAA0"/>
+<path id="Vector_2" d="M11 21H53V47H11V21Z" fill="#F7C5B7"/>
+<path id="Vector_3" d="M57 22H7V31H57V22Z" fill="#BE766E"/>
+<path id="Vector_4" d="M33 47C39.6274 47 45 41.6274 45 35C45 28.3726 39.6274 23 33 23C26.3726 23 21 28.3726 21 35C21 41.6274 26.3726 47 33 47Z" fill="#FFF7E8"/>
+<path id="Vector_5" d="M33 43C37.4183 43 41 39.4183 41 35C41 30.5817 37.4183 27 33 27C28.5817 27 25 30.5817 25 35C25 39.4183 28.5817 43 33 43Z" fill="#424C56"/>
+<path id="Vector_6" d="M30 35C31.6569 35 33 33.6569 33 32C33 30.3431 31.6569 29 30 29C28.3431 29 27 30.3431 27 32C27 33.6569 28.3431 35 30 35Z" fill="#A6C3CB"/>
+<path id="Vector_7" d="M50 22H45C44.4477 22 44 22.4477 44 23V26C44 26.5523 44.4477 27 45 27H50C50.5523 27 51 26.5523 51 26V23C51 22.4477 50.5523 22 50 22Z" fill="#FFF3DB"/>
+</g>
+<defs>
+<filter id="filter0_d_0_96" x="-3" y="-1" width="70" height="70" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.27 0 0 0 0 0.24 0 0 0 0 0.28 0 0 0 0.12 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_96"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_96" result="shape"/>
+</filter>
+</defs>
+</svg>

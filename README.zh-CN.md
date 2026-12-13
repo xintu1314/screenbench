@@ -91,7 +91,7 @@ screenbench mcp   [--dir ./design]           # 启动标准 stdio MCP 服务
 screenbench projects                         # 查看与管理本地多个独立原型项目
 screenbench styles                           # 列出当前已安装的全部视觉风格
 screenbench update                           # 一键升级至最新 npm 版本
-screenbench activate <PRO-KEY>               # 输入专属授权码离线解锁 17 套商业 Pro 风格
+screenbench activate <PRO-KEY>               # 输入专属授权码离线解锁 38 套商业 Pro 风格与 42 个 Pro 动效
 ```
 
 ---
@@ -103,8 +103,8 @@ screenbench activate <PRO-KEY>               # 输入专属授权码离线解锁
 | **本地多屏画布 + 18 个 MCP 工具** | ✅ 永久免费 | ✅ 永久包含 |
 | **多项目管理 / 按 `C` 批注 / 扫码真机** | ✅ 永久免费 | ✅ 永久包含 |
 | **官网云空间同步与在线分享链接** | **免费同步 1 个项目** | **扩容至 20 个云端项目** |
-| **多屏 UI 设计系统源码** | **24 套完整免费风格** | **全部 41 套风格（含 17 套高定商业旗舰 Pro）** |
-| **原生弹簧物理微交互动效** | **8 个精选免费动效** | **全部 36 个微动效源码与 AI 复刻提示词** |
+| **多屏 UI 设计系统源码** | **29 套完整免费风格** | **全部 67 套风格（含 38 套高定商业旗舰 Pro）** |
+| **原生弹簧与 WebGL2 液态玻璃动效** | **8 个精选免费动效** | **全部 50 个微动效源码与 AI 复刻提示词（含 14 个液态玻璃动效）** |
 | **获取方式** | `npm i -g screenbench` | 前往 [**screenbench.dev**](https://screenbench.dev/#pricing) 一次买断终身更新 |
 
 ---
