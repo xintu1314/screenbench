@@ -1141,9 +1141,9 @@ body.is-dark .top-buy-btn{background:#f5f6f8;color:#0b0b0d}
 .auth-btn.is-user{height:32px;padding:2px 8px 2px 3px;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .auth-btn.is-user:hover{border-color:var(--line-2);background:rgba(127,127,127,.06);opacity:1}
 .auth-avatar{width:25px;height:25px;border-radius:50%;object-fit:cover;background:#141518;color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:-.02em}
-img.auth-avatar,img.adm-av{filter:grayscale(1) brightness(.74) contrast(1.9);box-shadow:0 0 0 1px rgba(20,21,24,.12)}
+img.auth-avatar,img.adm-av{box-shadow:0 0 0 1px rgba(20,21,24,.12)}
 body.is-dark .auth-avatar{background:#f4f4f2;color:#0d0e10}
-body.is-dark img.auth-avatar,body.is-dark img.adm-av{filter:grayscale(1) brightness(.82) contrast(1.75);box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+body.is-dark img.auth-avatar,body.is-dark img.adm-av{box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 .auth-tier-pill{padding:2px 6px;border-radius:999px;background:rgba(127,127,127,.12);color:var(--muted);font-size:9.5px;font-weight:750;letter-spacing:.05em}
 .auth-tier-pill.is-pro{background:#111113;color:#ffe066}
 body.is-dark .auth-tier-pill.is-pro{background:#ffe066;color:#111113}
