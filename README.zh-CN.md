@@ -26,6 +26,8 @@
 
 </div>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-xintu1314-screenbench-fba8ca1c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-xintu1314-screenbench-fba8ca1c)
+
 ---
 
 ## 目录导航
